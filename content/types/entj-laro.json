@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENTJ-LARO",
+  "slug": "entj-laro",
+  "mbti": "ENTJ",
+  "loveTypeCode": "LARO",
+  "loveTypeName": "憧れの先輩",
+  "title": "ENTJ×憧れの先輩の性格と恋愛傾向",
+  "description": "ENTJ×憧れの先輩は、頼もしさと余裕で相手を導く理想のリーダータイプ。有能さとおおらかな包容力を兼ね備えた恋愛観を考察します。",
+  "catchCopy": "背中で導く、誰もが憧れる頼れるリーダー",
+  "summary": "目標達成力とリーダーシップにすぐれ、周りから自然と頼られる人。恋愛では相手をリードしながらも、相手のペースや自由を尊重する余裕があります。現実的で楽観的なので、困難にも動じず、相手を安心させる大人の包容力を持つタイプです。",
+  "coreTraits": [
+    "頼もしい",
+    "余裕がある",
+    "有能",
+    "おおらか",
+    "現実的"
+  ],
+  "relationshipValues": [
+    "お互いの成長",
+    "自立した大人の関係",
+    "信頼して任せ合えること",
+    "前向きな未来"
+  ],
+  "strengths": [
+    "相手を安心させられる",
+    "相手の成長を応援できる",
+    "困難にも冷静に対処できる",
+    "束縛しない"
+  ],
+  "challenges": [
+    "弱さを見せにくい",
+    "相手に完璧を求めているように見える",
+    "忙しさで恋愛が後回しになりがち"
+  ],
+  "communicationTraits": [
+    "落ち着いて的確に話す",
+    "アドバイスが具体的",
+    "相手を褒めて伸ばす",
+    "冗談で場を和ませる"
+  ],
+  "compatibilityHints": [
+    "アドバイスの前に、まず相手の頑張りを認める一言を添えると◎。",
+    "忙しいときこそ、短い連絡で想いを伝えてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

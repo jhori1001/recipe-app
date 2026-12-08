@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENTJ-LCPE",
+  "slug": "entj-lcpe",
+  "mbti": "ENTJ",
+  "loveTypeCode": "LCPE",
+  "loveTypeName": "ツンデレヤンキー",
+  "title": "ENTJ×ツンデレヤンキーの性格と恋愛傾向",
+  "description": "ENTJ×ツンデレヤンキーは、強気な態度の裏に一途な情熱を隠すタイプ。素直になれない不器用さと、本気で向き合う恋愛観を考察します。",
+  "catchCopy": "強気な口調に隠した、まっすぐな本気",
+  "summary": "意志が強く、自分の信念をはっきり持つ頼もしい人。恋愛では強気な態度をとりがちですが、その裏には一途で熱い想いが隠れています。甘えたいのに素直になれず、照れ隠しでぶっきらぼうになる、不器用で情の深いタイプです。",
+  "coreTraits": [
+    "意志が強い",
+    "負けず嫌い",
+    "一途",
+    "情に厚い",
+    "照れ屋"
+  ],
+  "relationshipValues": [
+    "本気で向き合うこと",
+    "裏表のない関係",
+    "ひとりの人を守ること",
+    "信頼し合えること"
+  ],
+  "strengths": [
+    "好きな人を全力で守る",
+    "一度決めたら揺るがない",
+    "嘘をつかない",
+    "いざというとき行動が早い"
+  ],
+  "challenges": [
+    "言い方がきつくなりやすい",
+    "素直に甘えられない",
+    "嫉妬を強い態度で示しがち"
+  ],
+  "communicationTraits": [
+    "言い切る口調",
+    "照れると命令口調になる",
+    "本音は短い言葉で",
+    "怒るとストレート"
+  ],
+  "compatibilityHints": [
+    "強い言い方になったと感じたら、あとから「言い方きつかった、ごめん」と一言を。",
+    "甘えたいときは、命令ではなくお願いの形にしてみると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
