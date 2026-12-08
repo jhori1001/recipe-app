@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFP-LCRE",
+  "slug": "infp-lcre",
+  "mbti": "INFP",
+  "loveTypeCode": "LCRE",
+  "loveTypeName": "隠れベイビー",
+  "title": "INFP×隠れベイビーの性格と恋愛傾向",
+  "description": "INFP×隠れベイビーは、まじめに相手を支えようとしながら、本当は誰よりも甘えたいタイプ。繊細で一途な恋愛観を考察します。",
+  "catchCopy": "健気にがんばる心の奥に、甘えたい気持ちがいっぱい",
+  "summary": "やさしく繊細で、大切な人のために健気にがんばれる人。恋愛では相手をリードしよう、支えようと責任感を持つ一方、心の奥では誰よりも甘えたい気持ちを抱えています。慎重で誠実なので、心から信頼できる相手にだけ、甘えん坊な素顔を見せるタイプです。",
+  "coreTraits": [
+    "健気",
+    "繊細",
+    "誠実",
+    "甘えたがり",
+    "責任感がある"
+  ],
+  "relationshipValues": [
+    "心から安心できること",
+    "素顔を受け入れてもらうこと",
+    "誠実な愛情",
+    "穏やかな信頼"
+  ],
+  "strengths": [
+    "大切な人のために一生懸命になれる",
+    "一途で誠実",
+    "相手の気持ちに寄り添える",
+    "関係を大切に育てられる"
+  ],
+  "challenges": [
+    "甘えを我慢しがち",
+    "がんばりすぎて疲れやすい",
+    "不安を抱え込みやすい"
+  ],
+  "communicationTraits": [
+    "言葉がやさしく丁寧",
+    "本音は少しずつ",
+    "二人きりでは甘えた口調に",
+    "気持ちを手紙にしたい"
+  ],
+  "compatibilityHints": [
+    "がんばりすぎたときは、「甘えたい」と素直に言ってみて。",
+    "不安を感じたら、ひとりで抱えず言葉にすると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

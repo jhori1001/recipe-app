@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFP-LCPE",
+  "slug": "infp-lcpe",
+  "mbti": "INFP",
+  "loveTypeCode": "LCPE",
+  "loveTypeName": "ツンデレヤンキー",
+  "title": "INFP×ツンデレヤンキーの性格と恋愛傾向",
+  "description": "INFP×ツンデレヤンキーは、繊細で傷つきやすい心を強がりで隠す、一途なタイプ。素直になれないけれど深い愛情を持つ恋愛観を考察します。",
+  "catchCopy": "やわらかすぎる心を、とげで守る一途な人",
+  "summary": "感受性が強く、自分の価値観を大切にする繊細な人。恋愛では傷つくことを恐れて、強がったりそっけなくしたりしがちですが、その奥には一途で深い愛情が隠れています。甘えたいのに素直になれない、不器用で情の深いタイプです。",
+  "coreTraits": [
+    "繊細",
+    "一途",
+    "強がり",
+    "情に厚い",
+    "正直"
+  ],
+  "relationshipValues": [
+    "本気で向き合うこと",
+    "傷つけ合わない関係",
+    "心を許せる相手",
+    "嘘のない愛情"
+  ],
+  "strengths": [
+    "好きな人に一途",
+    "相手の痛みに寄り添える",
+    "嘘がつけない",
+    "大切な人を全力で守る"
+  ],
+  "challenges": [
+    "強がって本音を隠しがち",
+    "素直に甘えられない",
+    "傷つくと殻にこもる"
+  ],
+  "communicationTraits": [
+    "照れるとそっけなくなる",
+    "本音はぽつりと言う",
+    "感情が態度に出やすい",
+    "怒ると黙り込む"
+  ],
+  "compatibilityHints": [
+    "強がりそうになったら、「本当はうれしい」と一言添えてみて。",
+    "傷ついたときは、殻にこもる前に気持ちを伝えると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFP-FCRO",
+  "slug": "infp-fcro",
+  "mbti": "INFP",
+  "loveTypeCode": "FCRO",
+  "loveTypeName": "ロマンスマジシャン",
+  "title": "INFP×ロマンスマジシャンの性格と恋愛傾向",
+  "description": "INFP×ロマンスマジシャンは、夢見るような雰囲気と気まぐれな甘え方で相手を魅了するタイプ。ふわりと自由な恋愛観を考察します。",
+  "catchCopy": "ふわりと漂い心をさらう、夢見る魔法使い",
+  "summary": "豊かな想像力と独特の雰囲気を持ち、どこか夢の中にいるような不思議な魅力のある人。恋愛では相手にリードを任せながら、気まぐれに甘えて相手の心をとらえます。現実的で楽観的な面もあり、恋に溺れすぎず、自分のペースでふわりと恋を楽しむタイプです。",
+  "coreTraits": [
+    "夢見がち",
+    "不思議な魅力",
+    "マイペース",
+    "甘え上手",
+    "感性豊か"
+  ],
+  "relationshipValues": [
+    "自分のペースを大切にできること",
+    "心地よい自由",
+    "二人だけの世界",
+    "やさしい時間"
+  ],
+  "strengths": [
+    "相手を惹きつける雰囲気がある",
+    "重くなりすぎない",
+    "甘え方がかわいらしい",
+    "相手の個性を楽しめる"
+  ],
+  "challenges": [
+    "本気度が伝わりにくい",
+    "気分で態度が変わる",
+    "現実的な話を避けがち"
+  ],
+  "communicationTraits": [
+    "ふわっとした話し方",
+    "独特の言葉選び",
+    "返信は気分次第",
+    "甘えるときは素直"
+  ],
+  "compatibilityHints": [
+    "気まぐれに見られやすいので、ときどき「好き」を言葉にしてみて。",
+    "現実的な話も、少しずつ一緒に考えてみると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

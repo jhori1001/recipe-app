@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFP-FCRE",
+  "slug": "infp-fcre",
+  "mbti": "INFP",
+  "loveTypeCode": "FCRE",
+  "loveTypeName": "ちゃっかりうさぎ",
+  "title": "INFP×ちゃっかりうさぎの性格と恋愛傾向",
+  "description": "INFP×ちゃっかりうさぎは、繊細さと賢さで安心できる愛を見つける、甘え上手なタイプ。慎重で愛らしい恋愛観を考察します。",
+  "catchCopy": "繊細な心を守りながら、上手に愛を受け取る人",
+  "summary": "繊細でやさしく、自分の心を大切にする人。恋愛では相手にリードを任せつつ、信頼できる相手には上手に甘えて愛情を受け取ります。現実的で慎重なので、傷つかないよう相手をよく見極め、安心できる関係を大切に育てるタイプです。",
+  "coreTraits": [
+    "繊細",
+    "甘え上手",
+    "慎重",
+    "やさしい",
+    "現実的"
+  ],
+  "relationshipValues": [
+    "心から安心できること",
+    "大切にされている実感",
+    "誠実な相手",
+    "穏やかな日常"
+  ],
+  "strengths": [
+    "相手を見極める感覚がある",
+    "甘え方が上手で愛されやすい",
+    "相手にやさしく寄り添える",
+    "穏やかな関係を築ける"
+  ],
+  "challenges": [
+    "心を開くまで時間がかかる",
+    "不安をため込みやすい",
+    "傷つくのを恐れて距離をとりがち"
+  ],
+  "communicationTraits": [
+    "やわらかい言葉選び",
+    "甘えるときは素直",
+    "相手の反応をよく見る",
+    "本音は少しずつ"
+  ],
+  "compatibilityHints": [
+    "不安を感じたら、ため込まずに「ちょっと不安」と伝えてみて。",
+    "甘え上手なぶん、感謝の気持ちもたっぷり言葉に。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

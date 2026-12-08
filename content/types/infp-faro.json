@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFP-FARO",
+  "slug": "infp-faro",
+  "mbti": "INFP",
+  "loveTypeCode": "FARO",
+  "loveTypeName": "不思議生命体",
+  "title": "INFP×不思議生命体の性格と恋愛傾向",
+  "description": "INFP×不思議生命体は、豊かな空想の世界に住みながら、自然体で恋をするタイプ。誰も縛らず縛られない、ゆるやかな恋愛観を考察します。",
+  "catchCopy": "空想の森に住む、やさしい不思議ちゃん",
+  "summary": "豊かな空想の世界と独自の感性を持ち、マイペースに生きる人。恋愛では相手にリードを任せ、相手のありのままをやさしく受け止める寛容さがあります。現実的で楽観的なので恋に振り回されず、ゆるやかで自然体な関係を楽しむタイプです。",
+  "coreTraits": [
+    "空想好き",
+    "マイペース",
+    "寛容",
+    "やさしい",
+    "独自の感性"
+  ],
+  "relationshipValues": [
+    "自然体でいられること",
+    "お互いの世界を尊重すること",
+    "ゆるやかなつながり",
+    "やさしい時間"
+  ],
+  "strengths": [
+    "相手のありのままを受け入れられる",
+    "一緒にいて癒やされる",
+    "相手を縛らない",
+    "独特の楽しさをくれる"
+  ],
+  "challenges": [
+    "気持ちが見えにくい",
+    "自分の世界にこもりがち",
+    "連絡がまばらになりやすい"
+  ],
+  "communicationTraits": [
+    "ふんわりした話し方",
+    "独特な言葉選び",
+    "返信はのんびり",
+    "好きな話題では饒舌"
+  ],
+  "compatibilityHints": [
+    "空想の世界にいるときは、一言伝えておくと相手は安心しやすいかも。",
+    "心地よいと感じたら、その気持ちを言葉にしてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
