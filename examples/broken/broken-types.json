@@ -1,0 +1,5 @@
+[
+  { "id": "ENFP-XXXX", "slug": "enfp-xxxx", "mbti": "ENFP", "loveTypeCode": "XXXX", "loveTypeName": "ボス猫", "status": "unproduced", "updatedAt": "2026-12-08", "contentVersion": "1.0.0" },
+  { "id": "ENFJ-LCRO", "slug": "enfj-lcro", "mbti": "ENFJ", "loveTypeCode": "LCRO", "loveTypeName": "ボス猫", "status": "produced", "updatedAt": "2026-12-08", "contentVersion": "1.0.0", "noteStatus": "published", "noteUrl": "http://example.com/abc" },
+  { "id": "ENFJ-LCRO", "slug": "enfj-lcro", "mbti": "ENFJ", "loveTypeCode": "LCRO", "loveTypeName": "ボス猫", "status": "unproduced", "updatedAt": "2026-12-08", "contentVersion": "1.0.0" }
+]

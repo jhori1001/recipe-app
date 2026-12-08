@@ -1,0 +1,78 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://koi-type-lab.local/schemas/compatibility-axes.schema.json",
+  "title": "CompatibilityAxes",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "updatedAt",
+    "axes"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "contentVersion": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "axes": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mbti_energy",
+        "mbti_perception",
+        "mbti_judgement",
+        "mbti_lifestyle",
+        "love_lead",
+        "love_cuddle",
+        "love_passion",
+        "love_outlook"
+      ],
+      "patternProperties": {
+        "^(mbti|love)_[a-z]+$": {
+          "type": "object",
+          "required": [
+            "same",
+            "sameCaution",
+            "different"
+          ],
+          "properties": {
+            "same": {
+              "type": "object",
+              "additionalProperties": {
+                "type": "string",
+                "minLength": 10
+              }
+            },
+            "sameCaution": {
+              "type": "string",
+              "minLength": 10
+            },
+            "different": {
+              "type": "object",
+              "required": [
+                "understanding",
+                "hint"
+              ],
+              "properties": {
+                "understanding": {
+                  "type": "string"
+                },
+                "hint": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

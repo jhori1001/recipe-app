@@ -1,0 +1,51 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INTJ-FAPE",
+  "slug": "intj-fape",
+  "mbti": "INTJ",
+  "loveTypeCode": "FAPE",
+  "loveTypeName": "最後の恋人",
+  "title": "INTJ×最後の恋人の性格と恋愛傾向【サンプル】",
+  "description": "【開発確認用サンプル】INTJ×最後の恋人タイプを好きな人として理解するための、性格・距離感・愛情表現の傾向をまとめたサンプル記事です。",
+  "catchCopy": "静かに深く、未来まで考えて愛する人",
+  "summary": "物事を長い目で見て、じっくり考えてから行動するタイプ。恋愛でも軽いノリより信頼関係を大切にし、心を開いた相手には深く誠実に向き合おうとする傾向があります。クールに見えても、内側には大切な人への強い想いを秘めていることも。",
+  "coreTraits": [
+    "冷静",
+    "計画的",
+    "誠実",
+    "こだわりが強い"
+  ],
+  "relationshipValues": [
+    "信頼できること",
+    "長く続く関係",
+    "お互いの成長"
+  ],
+  "strengths": [
+    "約束を大切にする",
+    "相手の将来まで考えられる",
+    "感情に振り回されにくい"
+  ],
+  "challenges": [
+    "気持ちが表情に出にくい",
+    "心を開くまで時間がかかる",
+    "正論で返してしまうことがある"
+  ],
+  "communicationTraits": [
+    "要点をまとめて話す",
+    "興味のある話題では饒舌になる",
+    "連絡は用件中心になりがち"
+  ],
+  "compatibilityHints": [
+    "返信が短くても、気持ちが少ないとは限らないかも。",
+    "将来や目標の話題は、心の距離を縮めるきっかけになりやすいかも。"
+  ],
+  "noteUrl": "https://note.com/example/n/n0000000intj",
+  "noteTitle": "【サンプル】INTJ×最後の恋人へのアプローチ",
+  "notePrice": 500,
+  "noteStatus": "url_registered",
+  "status": "reviewed",
+  "isSample": true,
+  "updatedAt": "2026-12-08",
+  "contentVersion": "0.1.0"
+}

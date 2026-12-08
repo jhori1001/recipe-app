@@ -1,16 +1,48 @@
 {
-  "name": "recipe-app",
+  "name": "koi-type-lab",
+  "version": "0.1.0",
   "private": true,
+  "description": "恋のタイプ分析室 - MBTI×ラブタイプ 256通りの性格・恋愛タイプ分析Webサービス",
   "scripts": {
-    "dev": "vite",
-    "build": "vite build"
+    "dev": "next dev",
+    "build": "next build",
+    "start": "node scripts/serve.mjs",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "content:validate": "tsx scripts/validate-content.ts",
+    "content:import": "tsx scripts/import-content.ts",
+    "content:status": "tsx scripts/content-status.ts",
+    "content:master": "tsx scripts/generate-master.ts",
+    "check": "npm run content:validate && npm run typecheck && npm run lint && npm run test && npm run build",
+    "e2e": "node scripts/e2e/check.mjs",
+    "e2e:shots": "node scripts/e2e/check.mjs --shots",
+    "og": "node scripts/e2e/make-og.mjs",
+    "schemas": "tsx scripts/build-schemas.ts"
   },
   "dependencies": {
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0"
+    "@fontsource/zen-maru-gothic": "^5.3.2",
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "gray-matter": "^4.0.3",
+    "marked": "^18.4.1",
+    "next": "^16.5.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "recharts": "^3.11.3"
   },
   "devDependencies": {
-    "vite": "^5.0.0",
-    "@vitejs/plugin-react": "^4.0.0"
+    "@eslint/eslintrc": "^3.3.7",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@types/node": "^26.6.11",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "eslint": "^9.39.5",
+    "eslint-config-next": "^16.5.1",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
   }
 }

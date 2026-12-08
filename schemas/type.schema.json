@@ -1,0 +1,330 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://koi-type-lab.local/schemas/type.schema.json",
+  "title": "TypeContent",
+  "description": "MBTI×ラブタイプ 1組み合わせ分の分析データ（content/types/{slug}.json）。仕様バージョン 1.0.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "slug",
+    "mbti",
+    "loveTypeCode",
+    "loveTypeName",
+    "status",
+    "updatedAt",
+    "contentVersion"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "準拠するデータ仕様バージョン"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[A-Z]{4}-[A-Z]{4}$",
+      "description": "例: ENFP-LCRO"
+    },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z]{4}-[a-z]{4}$",
+      "description": "例: enfp-lcro"
+    },
+    "mbti": {
+      "type": "string",
+      "enum": [
+        "INTJ",
+        "INTP",
+        "ENTJ",
+        "ENTP",
+        "INFJ",
+        "INFP",
+        "ENFJ",
+        "ENFP",
+        "ISTJ",
+        "ISFJ",
+        "ESTJ",
+        "ESFJ",
+        "ISTP",
+        "ISFP",
+        "ESTP",
+        "ESFP"
+      ]
+    },
+    "loveTypeCode": {
+      "type": "string",
+      "enum": [
+        "LCRO",
+        "LCRE",
+        "LCPO",
+        "LCPE",
+        "LARO",
+        "LARE",
+        "LAPO",
+        "LAPE",
+        "FCRO",
+        "FCRE",
+        "FCPO",
+        "FCPE",
+        "FARO",
+        "FARE",
+        "FAPO",
+        "FAPE"
+      ]
+    },
+    "loveTypeName": {
+      "type": "string",
+      "enum": [
+        "ボス猫",
+        "隠れベイビー",
+        "主役体質",
+        "ツンデレヤンキー",
+        "憧れの先輩",
+        "カリスマバランサー",
+        "パーフェクトカメレオン",
+        "キャプテンライオン",
+        "ロマンスマジシャン",
+        "ちゃっかりうさぎ",
+        "恋愛モンスター",
+        "忠犬ハチ公",
+        "不思議生命体",
+        "敏腕マネージャー",
+        "デビル天使",
+        "最後の恋人"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 8,
+      "maxLength": 40,
+      "description": "ページタイトル（検索結果にも表示）"
+    },
+    "description": {
+      "type": "string",
+      "minLength": 50,
+      "maxLength": 160,
+      "description": "meta description・一覧の説明文"
+    },
+    "catchCopy": {
+      "type": "string",
+      "minLength": 6,
+      "maxLength": 40,
+      "description": "タイプのキャッチコピー"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 80,
+      "maxLength": 400,
+      "description": "性格の概要（未設定時は description を表示）"
+    },
+    "imagePath": {
+      "type": "string",
+      "pattern": "^/images/types/[a-z0-9\\-]+\\.(webp|png|jpg|jpeg)$"
+    },
+    "imageAlt": {
+      "type": "string",
+      "maxLength": 80
+    },
+    "selfArticlePath": {
+      "type": "string",
+      "pattern": "^content/articles/self/[a-z0-9\\-]+\\.md$"
+    },
+    "partnerArticlePath": {
+      "type": "string",
+      "pattern": "^content/articles/partner/[a-z0-9\\-]+\\.md$"
+    },
+    "coreTraits": {
+      "type": "array",
+      "description": "性格のキーワード",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 30
+      }
+    },
+    "relationshipValues": {
+      "type": "array",
+      "description": "恋愛で大切にする価値観",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      }
+    },
+    "strengths": {
+      "type": "array",
+      "description": "恋愛における長所",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      }
+    },
+    "challenges": {
+      "type": "array",
+      "description": "恋愛でつまずきやすい点",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      }
+    },
+    "communicationTraits": {
+      "type": "array",
+      "description": "コミュニケーションの特徴",
+      "minItems": 3,
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 40
+      }
+    },
+    "compatibilityHints": {
+      "type": "array",
+      "description": "相性分析結果に表示するヒント",
+      "minItems": 2,
+      "maxItems": 5,
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 80
+      }
+    },
+    "relatedSlugs": {
+      "type": "array",
+      "maxItems": 6,
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z]{4}-[a-z]{4}$"
+      }
+    },
+    "noteUrl": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "noteTitle": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80
+    },
+    "notePrice": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 100,
+      "maximum": 50000
+    },
+    "noteStatus": {
+      "type": "string",
+      "enum": [
+        "unproduced",
+        "produced",
+        "url_registered",
+        "published"
+      ],
+      "default": "unproduced"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unproduced",
+        "produced",
+        "reviewed",
+        "published"
+      ]
+    },
+    "isSample": {
+      "type": "boolean",
+      "default": false,
+      "description": "開発確認用サンプル（常に noindex）"
+    },
+    "updatedAt": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "contentVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "enum": [
+              "produced",
+              "reviewed",
+              "published"
+            ]
+          }
+        }
+      },
+      "then": {
+        "required": [
+          "title",
+          "description",
+          "catchCopy",
+          "coreTraits",
+          "relationshipValues",
+          "strengths",
+          "challenges",
+          "communicationTraits",
+          "compatibilityHints"
+        ]
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "noteStatus": {
+            "enum": [
+              "url_registered",
+              "published"
+            ]
+          }
+        },
+        "required": [
+          "noteStatus"
+        ]
+      },
+      "then": {
+        "required": [
+          "noteUrl",
+          "noteTitle",
+          "notePrice"
+        ],
+        "properties": {
+          "noteUrl": {
+            "type": "string"
+          },
+          "noteTitle": {
+            "type": "string",
+            "minLength": 4
+          },
+          "notePrice": {
+            "type": "integer"
+          }
+        }
+      }
+    }
+  ]
+}

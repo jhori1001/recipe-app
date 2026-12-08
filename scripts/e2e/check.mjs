@@ -1,0 +1,206 @@
+/* eslint-disable @typescript-eslint/no-unused-expressions */
+/**
+ * 静的書き出し（out/）をブラウザで巡回して確認する。
+ *   npm run build && node scripts/e2e/check.mjs [--shots]
+ * - 各画面幅で横スクロール（はみ出し）・コンソールエラーを検出
+ * - 主要な操作フロー（検索タブ→遷移、相性チェック、詳細チェック、シェア画像生成、タイプ保存/削除）
+ * - out/ 内の内部リンク切れを検出
+ * - --shots で reports/screenshots/ に画面キャプチャを保存
+ */
+import { createRequire } from "node:module";
+import http from "node:http";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const require = createRequire(import.meta.url);
+const { chromium, devices } = require("playwright");
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const out = path.join(root, "out");
+const shots = process.argv.includes("--shots");
+const shotDir = path.join(root, "reports/screenshots");
+if (shots) fs.mkdirSync(shotDir, { recursive: true });
+
+const MIME = { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".svg": "image/svg+xml", ".png": "image/png", ".webp": "image/webp", ".txt": "text/plain", ".xml": "application/xml", ".woff2": "font/woff2", ".woff": "font/woff", ".json": "application/json" };
+const server = http.createServer((req, res) => {
+  let p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  let f = path.join(out, p);
+  if (!f.startsWith(out)) return res.writeHead(403).end();
+  if (fs.existsSync(f) && fs.statSync(f).isDirectory()) f = path.join(f, "index.html");
+  if (!fs.existsSync(f) && fs.existsSync(f + ".html")) f += ".html";
+  if (!fs.existsSync(f)) {
+    res.writeHead(404, { "content-type": MIME[".html"] });
+    return res.end(fs.readFileSync(path.join(out, "404.html")));
+  }
+  res.writeHead(200, { "content-type": MIME[path.extname(f)] ?? "application/octet-stream" });
+  res.end(fs.readFileSync(f));
+});
+await new Promise((r) => server.listen(4173, r));
+const BASE = "http://localhost:4173";
+
+const results = [];
+const fail = (m) => results.push({ ok: false, m });
+const pass = (m) => results.push({ ok: true, m });
+
+// ---------- 内部リンク切れ ----------
+function walk(dir) {
+  return fs.readdirSync(dir, { withFileTypes: true }).flatMap((d) => (d.isDirectory() ? walk(path.join(dir, d.name)) : d.name.endsWith(".html") ? [path.join(dir, d.name)] : []));
+}
+const htmlFiles = walk(out);
+const broken = new Set();
+for (const f of htmlFiles) {
+  const html = fs.readFileSync(f, "utf8");
+  for (const m of html.matchAll(/href="(\/[^"#?]*)/g)) {
+    const href = m[1];
+    if (href.startsWith("/_next")) continue;
+    const t = path.join(out, href);
+    if (!(fs.existsSync(t) && (fs.statSync(t).isFile() || fs.existsSync(path.join(t, "index.html"))))) broken.add(`${href} (in ${path.relative(out, f)})`);
+  }
+}
+broken.size ? fail(`内部リンク切れ ${broken.size}件: ${[...broken].slice(0, 5).join(", ")}`) : pass(`内部リンク切れなし（${htmlFiles.length} HTML）`);
+
+// ---------- 画面幅ごとの表示確認 ----------
+const browser = await chromium.launch();
+const PAGES = [
+  ["top", "/"],
+  ["types", "/types/"],
+  ["search", "/search/"],
+  ["type-self-sample", "/types/enfp-lcro/"],
+  ["type-partner-sample", "/types/intj-fape/partner/"],
+  ["type-note", "/types/infp-fcpe/"],
+  ["type-pending", "/types/istj-lcro/"],
+  ["type-pending-partner", "/types/istj-lcro/partner/"],
+  ["compat-input", "/compatibility/"],
+  ["compat-result", "/compatibility/result/?self=enfp-lcro&partner=intj-fape&sa=35241&pa=24_32&ps=guess"],
+  ["compat-result-full", "/compatibility/result/?self=infp-fcpe&partner=enfp-lcro&sa=35241&pa=24432&ps=partner"],
+  ["method", "/method/"],
+  ["about", "/about/"],
+  ["privacy", "/privacy/"],
+  ["terms", "/terms/"],
+  ["contact", "/contact/"],
+  ["404", "/no-such-page/"],
+];
+const WIDTHS = [320, 375, 390, 430, 768, 1280];
+for (const w of WIDTHS) {
+  const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
+  const page = await ctx.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (msg) => msg.type() === "error" && !/404|favicon/.test(msg.text()) && errors.push(msg.text()));
+  for (const [name, url] of PAGES) {
+    await page.goto(BASE + url, { waitUntil: "networkidle" });
+    const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (overflow > 1) fail(`[${w}px] ${name}: 横にはみ出し ${overflow}px`);
+    // 小さいタップ領域（ボタン・リンク）
+    if (w === 375) {
+      const small = await page.evaluate(() =>
+        [...document.querySelectorAll("main button, main .btn-primary, main .btn-secondary")]
+          .filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.height < 32; })
+          .map((e) => e.textContent?.trim().slice(0, 12)),
+      );
+      if (small.length) results.push({ ok: true, m: `[info] ${name}: 高さ32px未満のボタン ${small.join(" / ")}` });
+    }
+    if (shots && [320, 390, 1280].includes(w)) await page.screenshot({ path: path.join(shotDir, `${w}-${name}.png`), fullPage: true });
+  }
+  errors.length ? fail(`[${w}px] コンソールエラー: ${[...new Set(errors)].slice(0, 3).join(" | ")}`) : pass(`[${w}px] ${PAGES.length}ページ表示・はみ出し確認`);
+  await ctx.close();
+}
+
+// タブレット
+{
+  const ctx = await browser.newContext({ ...devices["iPad (gen 7)"] });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+  overflow > 1 ? fail(`タブレット: はみ出し ${overflow}px`) : pass("タブレット表示（iPad）");
+  if (shots) await page.screenshot({ path: path.join(shotDir, `tablet-top.png`) });
+  await ctx.close();
+}
+
+// ---------- 操作フロー ----------
+{
+  const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, acceptDownloads: true });
+  const page = await ctx.newPage();
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+
+  // 自分を知りたい
+  await page.getByLabel("自分のMBTI").selectOption("ENFP");
+  await page.getByLabel("自分のラブタイプ").selectOption("LCRO");
+  await page.getByLabel("自分のタイプをこのブラウザに保存する").check();
+  await page.getByRole("button", { name: "私の恋愛タイプを見る（無料）" }).click();
+  await page.waitForURL("**/types/enfp-lcro/");
+  pass("自分を知りたい → /types/enfp-lcro/ に遷移");
+  const saved = await page.evaluate(() => localStorage.getItem("ktl:my-type:v1"));
+  saved?.includes("ENFP") ? pass("自分のタイプをローカルストレージに保存") : fail("タイプ保存に失敗");
+
+  // 好きな人を知りたい
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByRole("tab", { name: /好きな人を知りたい/ }).click();
+  await page.getByLabel("相手のMBTI").selectOption("INTJ");
+  await page.getByLabel("相手のラブタイプ").selectOption("FAPE");
+  await page.getByRole("button", { name: "好きな人の恋愛タイプを見る（無料）" }).click();
+  await page.waitForURL("**/types/intj-fape/partner/");
+  pass("好きな人を知りたい → /types/intj-fape/partner/ に遷移");
+  (await page.getByRole("link", { name: /noteで詳しく見る/ }).count()) === 0 ? pass("note URL登録済み（未公開）では購入ボタン非表示") : fail("未公開noteのボタンが表示されている");
+
+  // 2人の相性（保存したタイプが自動入力される）
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByRole("tab", { name: /2人の相性を知りたい/ }).click();
+  const selfVal = await page.getByLabel("自分のMBTI").inputValue();
+  selfVal === "ENFP" ? pass("保存した自分のタイプが自動入力される") : fail(`保存タイプが復元されない: ${selfVal}`);
+  await page.getByLabel("相手のMBTI").selectOption("ISTJ");
+  await page.getByLabel("相手のラブタイプ").selectOption("FAPE");
+  await page.getByRole("button", { name: "2人の相性をチェックする（無料）" }).click();
+  await page.waitForURL("**/compatibility/result/**");
+  const ring = await page.getByRole("img", { name: /8つの分類軸の一致度/ }).getAttribute("aria-label");
+  ring?.includes("0%") ? pass(`相性結果: ENFP-LCRO × ISTJ-FAPE = ${ring}`) : fail(`相性スコアが想定外: ${ring}`);
+
+  // シェア画像
+  await page.getByRole("button", { name: /シェア用画像を作る/ }).click();
+  await page.getByRole("img", { name: "相性結果のシェア用画像" }).waitFor({ timeout: 15000 });
+  const dim = await page.getByRole("img", { name: "相性結果のシェア用画像" }).evaluate((img) => [img.naturalWidth, img.naturalHeight]);
+  dim[0] === 1080 && dim[1] === 1920 ? pass("シェア画像 1080×1920 を生成") : fail(`シェア画像サイズ不正: ${dim}`);
+  if (shots) {
+    const src = await page.getByRole("img", { name: "相性結果のシェア用画像" }).getAttribute("src");
+    const buf = await page.evaluate(async (u) => Array.from(new Uint8Array(await (await fetch(u)).arrayBuffer())), src);
+    fs.writeFileSync(path.join(shotDir, "share-image.png"), Buffer.from(buf));
+  }
+
+  // 詳細チェック（未回答あり → 総合非表示）
+  await page.goto(BASE + "/compatibility/?self=enfp-lcro&partner=istj-fape", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "回答する" }).click();
+  for (let i = 0; i < 5; i++) {
+    await page.locator(`input[name^="sa-"]`).nth(i * 5 + 2).check({ force: true });
+    if (i < 4) await page.locator(`input[name^="pa-"]`).nth(i * 5 + 4).check({ force: true });
+  }
+  await page.getByRole("button", { name: "2人の相性をチェックする（無料）" }).click();
+  await page.waitForURL("**/compatibility/result/**");
+  (await page.getByText(/現在 4 \/ 5 項目/).count()) ? pass("未回答項目があると総合一致度を表示しない") : fail("未回答時の表示が不正");
+  (await page.locator(".recharts-surface").count()) >= 2 ? pass("レーダーチャート・項目別グラフを表示") : fail("グラフが表示されない");
+
+  // 保存タイプの削除
+  await page.goto(BASE + "/", { waitUntil: "networkidle" });
+  await page.getByRole("button", { name: "保存したタイプを削除" }).click();
+  (await page.evaluate(() => localStorage.getItem("ktl:my-type:v1"))) === null ? pass("保存したタイプを削除できる") : fail("保存タイプが削除されない");
+
+  // 公開済みnote → ボタン表示（サンプル）
+  await page.goto(BASE + "/types/infp-fcpe/partner/", { waitUntil: "networkidle" });
+  (await page.getByRole("link", { name: /noteで詳しく見る/ }).count()) === 1 ? pass("note公開済みのとき購入ボタンを表示") : fail("公開済みnoteのボタンがない");
+
+  // 準備中
+  await page.goto(BASE + "/types/istj-lcro/", { waitUntil: "networkidle" });
+  (await page.getByText("この組み合わせの分析記事は準備中です").count()) ? pass("未制作タイプは準備中表示") : fail("準備中表示がない");
+  const robots = await page.locator('meta[name="robots"]').getAttribute("content");
+  robots?.includes("noindex") ? pass(`準備中ページは noindex（${robots}）`) : fail("準備中ページが index 可能");
+
+  await ctx.close();
+}
+
+await browser.close();
+server.close();
+const failed = results.filter((r) => !r.ok);
+for (const r of results) console.log(`${r.ok ? "✓" : "✗"} ${r.m}`);
+console.log(`\n${results.length - failed.length} passed / ${failed.length} failed`);
+fs.mkdirSync(path.join(root, "reports"), { recursive: true });
+fs.writeFileSync(path.join(root, "reports/e2e-result.txt"), results.map((r) => `${r.ok ? "PASS" : "FAIL"} ${r.m}`).join("\n") + `\n\n${results.length - failed.length} passed / ${failed.length} failed\n`);
+process.exit(failed.length ? 1 : 0);

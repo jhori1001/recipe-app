@@ -1,0 +1,67 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://koi-type-lab.local/schemas/compatibility-detailed.schema.json",
+  "title": "CompatibilityDetailed",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "updatedAt",
+    "items",
+    "unanswered",
+    "guessNote"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "contentVersion": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "items": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "values",
+        "conversation",
+        "distance",
+        "affection",
+        "frequency"
+      ],
+      "patternProperties": {
+        "^[a-z]+$": {
+          "type": "object",
+          "required": [
+            "close",
+            "middle",
+            "far"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "close": {
+              "type": "string"
+            },
+            "middle": {
+              "type": "string"
+            },
+            "far": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "unanswered": {
+      "type": "string"
+    },
+    "guessNote": {
+      "type": "string"
+    }
+  }
+}

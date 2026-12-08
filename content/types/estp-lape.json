@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-LAPE",
+  "slug": "estp-lape",
+  "mbti": "ESTP",
+  "loveTypeCode": "LAPE",
+  "loveTypeName": "キャプテンライオン",
+  "title": "ESTP×キャプテンライオンの基本データ【サンプル】",
+  "description": "【開発確認用サンプル】基本データのみ登録され、記事本文が未制作の状態を確認するためのサンプルです。本文は「準備中」と表示されます。",
+  "catchCopy": "行動で守る、頼れる切り込み隊長",
+  "coreTraits": ["行動派", "頼りがいがある", "決断が早い"],
+  "relationshipValues": ["一緒に楽しむこと", "守りたい人がいること", "正直であること"],
+  "strengths": ["困ったときにすぐ動ける", "デートを盛り上げられる", "気持ちをストレートに伝えられる"],
+  "challenges": ["勢いで決めてしまうことがある", "細かい気持ちの変化を見落としがち", "じっと待つのが苦手"],
+  "communicationTraits": ["結論から話す", "会って話すのが好き", "冗談で場を和ませる"],
+  "compatibilityHints": ["スピード感の違いを感じたら、相手の「考える時間」も尊重してみて。", "頼られるのがうれしい反面、頼ることも関係を深めるきっかけになるかも。"],
+  "noteStatus": "unproduced",
+  "status": "reviewed",
+  "isSample": true,
+  "updatedAt": "2026-12-08",
+  "contentVersion": "0.1.0"
+}

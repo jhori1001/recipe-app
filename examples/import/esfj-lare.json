@@ -1,0 +1,23 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESFJ-LARE",
+  "slug": "esfj-lare",
+  "mbti": "ESFJ",
+  "loveTypeCode": "LARE",
+  "loveTypeName": "カリスマバランサー",
+  "title": "ESFJ×カリスマバランサーの性格と恋愛傾向【取り込み例】",
+  "description": "【取り込み例】一括取り込みスクリプトの動作確認用データです。ESFJ×カリスマバランサーの基本データのみを含みます。",
+  "catchCopy": "みんなの笑顔を守る、気配り上手なまとめ役",
+  "coreTraits": ["気配り上手", "面倒見がいい", "バランス感覚"],
+  "relationshipValues": ["安心できる関係", "周りの人とも仲良くできること", "感謝を伝え合うこと"],
+  "strengths": ["相手の変化にすぐ気づく", "2人の予定を上手に整えられる", "記念日を大切にできる"],
+  "challenges": ["頑張りすぎて疲れてしまう", "相手の評価を気にしすぎる", "本音を後回しにしがち"],
+  "communicationTraits": ["相手の話にしっかり相づちを打つ", "こまめに連絡をとる", "場の空気を読んで話題を選ぶ"],
+  "compatibilityHints": ["気配りのお返しが少なくても、相手なりの表現を探してみて。", "ときには「今日は甘えたい」と伝えてみるのもおすすめ。"],
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "isSample": true,
+  "updatedAt": "2026-12-08",
+  "contentVersion": "0.1.0"
+}

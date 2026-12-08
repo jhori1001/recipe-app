@@ -1,0 +1,84 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://koi-type-lab.local/schemas/compatibility-scenes.schema.json",
+  "title": "CompatibilityScenes",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "contentVersion",
+    "updatedAt",
+    "scenes",
+    "sameAll"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "contentVersion": {
+      "type": "string"
+    },
+    "updatedAt": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string"
+    },
+    "scenes": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "axes",
+          "whenDifferent",
+          "hint"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z0-9\\-]+$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "axes": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "string",
+              "enum": [
+                "mbti_energy",
+                "mbti_perception",
+                "mbti_judgement",
+                "mbti_lifestyle",
+                "love_lead",
+                "love_cuddle",
+                "love_passion",
+                "love_outlook"
+              ]
+            }
+          },
+          "whenDifferent": {
+            "type": "string",
+            "minLength": 10
+          },
+          "hint": {
+            "type": "string",
+            "minLength": 10
+          }
+        }
+      }
+    },
+    "sameAll": {
+      "type": "object",
+      "required": [
+        "title",
+        "text",
+        "hint"
+      ]
+    }
+  }
+}
