@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISTJ-FCPE",
+  "slug": "istj-fcpe",
+  "mbti": "ISTJ",
+  "loveTypeCode": "FCPE",
+  "loveTypeName": "忠犬ハチ公",
+  "title": "ISTJ×忠犬ハチ公の性格と恋愛傾向",
+  "description": "ISTJ×忠犬ハチ公は、誠実で律儀な性格そのままに、好きな人を何年でも待ち、一途に想い続けるタイプ。ぶれない愛情を持つ恋愛観を考察します。",
+  "catchCopy": "約束の場所で、いつまでも待っている誠実な人",
+  "summary": "律儀で誠実、約束を何より大切にする人。恋愛では相手にリードを任せ、好きな人を信じて待ちながら、一途に想い続けます。情熱的な想いを静かに秘め、相手のために尽くすことを惜しまない一方、自分の気持ちを後回しにしやすいタイプです。",
+  "coreTraits": [
+    "律儀",
+    "誠実",
+    "一途",
+    "献身的",
+    "辛抱強い"
+  ],
+  "relationshipValues": [
+    "約束を守り合うこと",
+    "一途に想い合うこと",
+    "信じて待てる関係",
+    "変わらない絆"
+  ],
+  "strengths": [
+    "約束を必ず守る",
+    "気持ちが揺らぎにくい",
+    "相手のために尽くせる",
+    "辛抱強く関係を育てられる"
+  ],
+  "challenges": [
+    "自分の気持ちを後回しにしやすい",
+    "寂しさを我慢しがち",
+    "相手に合わせすぎる"
+  ],
+  "communicationTraits": [
+    "丁寧で律儀な連絡",
+    "気持ちは控えめに伝える",
+    "相手の予定を優先する",
+    "わがままは言わない"
+  ],
+  "compatibilityHints": [
+    "相手を待つだけでなく、ときには「会いたい」と伝えてみて。",
+    "自分の希望を言うことも、相手を大切にすることのひとつです。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

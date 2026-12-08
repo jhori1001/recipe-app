@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISTJ-FAPE",
+  "slug": "istj-fape",
+  "mbti": "ISTJ",
+  "loveTypeCode": "FAPE",
+  "loveTypeName": "最後の恋人",
+  "title": "ISTJ×最後の恋人の性格と恋愛傾向",
+  "description": "ISTJ×最後の恋人は、慎重に見極めた一人を、誠実に一生かけて愛し抜くタイプ。堅実で揺るがない、深い愛情を持つ恋愛観を考察します。",
+  "catchCopy": "じっくり選んだ一人と、堅実に一生を歩む",
+  "summary": "慎重で誠実、物事をじっくり見極めてから決める人。恋愛でも相手を時間をかけて選び、一度選んだ人とは、一生をかけて堅実に関係を築こうとします。相手をまるごと受け止める包容力と、静かで深い情熱を持つ、揺るがないタイプです。",
+  "coreTraits": [
+    "慎重",
+    "誠実",
+    "一途",
+    "包容力がある",
+    "堅実"
+  ],
+  "relationshipValues": [
+    "生涯続く絆",
+    "堅実な将来",
+    "ありのままを受け入れ合うこと",
+    "揺るがない信頼"
+  ],
+  "strengths": [
+    "一度決めたら揺るがない",
+    "相手をまるごと受け止められる",
+    "将来を堅実に考えられる",
+    "約束を守り続けられる"
+  ],
+  "challenges": [
+    "相手選びに時間がかかる",
+    "将来の話が重く感じられやすい",
+    "気持ちを言葉にするのが控えめ"
+  ],
+  "communicationTraits": [
+    "言葉は少なめでも誠実",
+    "将来の話を真剣にする",
+    "相手の話をじっくり聞く",
+    "本音は信頼してから"
+  ],
+  "compatibilityHints": [
+    "将来の話は、相手のペースに合わせて少しずつ進めてみて。",
+    "気持ちは行動だけでなく、ときどき言葉でも伝えると安心されやすいかも。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
