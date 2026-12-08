@@ -6,7 +6,6 @@ import { SITE } from "@config/site";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { TypeIllustration } from "./TypeIllustration";
 import { MbtiBadge, LoveBadge, groupClasses } from "./GroupBadge";
-import { Disclaimer } from "./Disclaimer";
 import { ShareButtons } from "./ShareButtons";
 import { NoteCta } from "./NoteCta";
 import { TrackView } from "./TrackView";
@@ -198,10 +197,6 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
             )}
           </>
         )}
-
-        <div className="mt-5">
-          <Disclaimer compact />
-        </div>
 
         {/* ページ下部の導線 */}
         <section className="mt-8 space-y-4" aria-label="次にできること">

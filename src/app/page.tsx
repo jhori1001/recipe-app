@@ -5,7 +5,6 @@ import { MBTI_GROUPS } from "@config/mbti";
 import { SearchTabs } from "@/components/SearchTabs";
 import { TypeIllustration } from "@/components/TypeIllustration";
 import { TypeCard } from "@/components/TypeCard";
-import { Disclaimer } from "@/components/Disclaimer";
 import { GROUP_CLASSES } from "@/components/GroupBadge";
 import { getAllSummaries } from "@/lib/content/loader";
 import { buildMetadata } from "@/lib/seo";
@@ -119,9 +118,6 @@ export default function Home() {
         </div>
       </section>
 
-      <div className="mx-auto mt-10 max-w-2xl px-4">
-        <Disclaimer />
-      </div>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteLd) }} />
     </>
   );

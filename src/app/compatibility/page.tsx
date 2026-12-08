@@ -1,7 +1,6 @@
 import { Suspense } from "react";
 import { Breadcrumbs } from "@/components/Breadcrumbs";
 import { CompatForm } from "@/components/compat/CompatForm";
-import { Disclaimer } from "@/components/Disclaimer";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -21,9 +20,6 @@ export default function CompatibilityPage() {
           <Suspense fallback={<div className="card h-96 animate-pulse" />}>
             <CompatForm />
           </Suspense>
-        </div>
-        <div className="mt-6">
-          <Disclaimer compact />
         </div>
       </div>
     </>

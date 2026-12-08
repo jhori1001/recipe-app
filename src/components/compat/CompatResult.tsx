@@ -18,7 +18,6 @@ import { TypeIllustration } from "../TypeIllustration";
 import { MbtiBadge, LoveBadge } from "../GroupBadge";
 import { ShareButtons } from "../ShareButtons";
 import { NoteCta } from "../NoteCta";
-import { Disclaimer } from "../Disclaimer";
 import type { TypeSummary } from "@/lib/content/types";
 
 function Section({ title, children, emoji }: { title: string; children: React.ReactNode; emoji?: string }) {
@@ -294,7 +293,6 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
       <div className="text-center">
         <Link href="/compatibility/" className="btn-secondary">別の組み合わせを調べる</Link>
       </div>
-      <Disclaimer compact />
     </div>
   );
 }
