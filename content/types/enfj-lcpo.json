@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENFJ-LCPO",
+  "slug": "enfj-lcpo",
+  "mbti": "ENFJ",
+  "loveTypeCode": "LCPO",
+  "loveTypeName": "主役体質",
+  "title": "ENFJ×主役体質の性格と恋愛傾向",
+  "description": "ENFJ×主役体質は、華やかな存在感と情熱で恋をドラマチックに盛り上げるタイプ。人を感動させたい、愛されたい恋愛観を考察します。",
+  "catchCopy": "感動を演出する、恋の舞台の座長",
+  "summary": "人を感動させることが好きで、華やかな存在感を持つ人。恋愛では主役として相手をリードし、記憶に残るサプライズや言葉で恋をドラマチックに盛り上げます。楽観的で情熱的なので行動が早く、相手からの反応や感謝を素直に求める、甘えたい一面もあるタイプです。",
+  "coreTraits": [
+    "華やか",
+    "情熱的",
+    "感動屋",
+    "表現力がある",
+    "前向き"
+  ],
+  "relationshipValues": [
+    "感動を分かち合うこと",
+    "自分の想いが届くこと",
+    "ドラマチックな思い出",
+    "愛を言葉にし合うこと"
+  ],
+  "strengths": [
+    "恋を感動的に演出できる",
+    "想いを言葉にするのが上手",
+    "相手を前向きにできる",
+    "行動が早い"
+  ],
+  "challenges": [
+    "反応が薄いと落ち込みやすい",
+    "演出に力が入りすぎる",
+    "相手の控えめな好意を見落としがち"
+  ],
+  "communicationTraits": [
+    "熱く想いを語る",
+    "感謝の言葉をよく使う",
+    "表情が豊か",
+    "褒められると張り切る"
+  ],
+  "compatibilityHints": [
+    "大きな演出だけでなく、日常の小さな「ありがとう」も大切にすると◎。",
+    "相手の控えめな愛情表現にも目を向けてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

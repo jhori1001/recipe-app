@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENFJ-FCPO",
+  "slug": "enfj-fcpo",
+  "mbti": "ENFJ",
+  "loveTypeCode": "FCPO",
+  "loveTypeName": "恋愛モンスター",
+  "title": "ENFJ×恋愛モンスターの性格と恋愛傾向",
+  "description": "ENFJ×恋愛モンスターは、人を愛するエネルギーのすべてを好きな人に注ぐタイプ。温かく情熱的で、全力で愛し愛されたい恋愛観を考察します。",
+  "catchCopy": "愛するエネルギーが止まらない、全力の恋人",
+  "summary": "人を思いやる温かさと、あふれる情熱を持った人。恋愛では、そのエネルギーのすべてを好きな人に注ぎ、全力で愛そうとします。相手にリードを任せて思い切り甘えたい気持ちも強く、楽観的に恋に夢中になるタイプです。",
+  "coreTraits": [
+    "情熱的",
+    "愛情深い",
+    "甘えん坊",
+    "温かい",
+    "前向き"
+  ],
+  "relationshipValues": [
+    "全力で愛し愛されること",
+    "たくさんの時間を共有すること",
+    "気持ちを伝え合うこと",
+    "二人で幸せになること"
+  ],
+  "strengths": [
+    "好きな人に全力で愛情を注げる",
+    "相手を明るく励ませる",
+    "愛情表現が豊か",
+    "恋を前向きに楽しめる"
+  ],
+  "challenges": [
+    "恋に夢中になりすぎる",
+    "相手の反応に一喜一憂しやすい",
+    "他の人間関係がおろそかになりがち"
+  ],
+  "communicationTraits": [
+    "気持ちを全部言葉にする",
+    "連絡がこまめ",
+    "表情や声に感情が出る",
+    "甘えるときは全開"
+  ],
+  "compatibilityHints": [
+    "夢中なときほど、相手のペースを確認する一言を忘れずに。",
+    "恋人以外の大切な人との時間も、意識して作ってみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

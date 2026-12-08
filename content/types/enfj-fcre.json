@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENFJ-FCRE",
+  "slug": "enfj-fcre",
+  "mbti": "ENFJ",
+  "loveTypeCode": "FCRE",
+  "loveTypeName": "ちゃっかりうさぎ",
+  "title": "ENFJ×ちゃっかりうさぎの性格と恋愛傾向",
+  "description": "ENFJ×ちゃっかりうさぎは、人の気持ちを読む力で、上手に愛される立場をつくるタイプ。気配り上手で甘え上手な、現実的な恋愛観を考察します。",
+  "catchCopy": "気配りと甘え上手を両立する、愛され名人",
+  "summary": "人の気持ちを読むのが上手く、相手が喜ぶことを自然に察せる人。恋愛では相手にリードを任せつつ、気配りと甘え上手のバランスで愛される立場をつくります。現実的で慎重なので、相手の誠実さをしっかり見極めてから心を開くタイプです。",
+  "coreTraits": [
+    "気配り上手",
+    "甘え上手",
+    "人の気持ちを読む",
+    "慎重",
+    "現実的"
+  ],
+  "relationshipValues": [
+    "大切にされている実感",
+    "誠実な相手",
+    "お互いを思いやる関係",
+    "安心できる将来"
+  ],
+  "strengths": [
+    "相手が喜ぶことを察せる",
+    "甘え方が上手で愛されやすい",
+    "相手を見極められる",
+    "関係を穏やかに保てる"
+  ],
+  "challenges": [
+    "相手の反応を気にしすぎる",
+    "計算的に見られることがある",
+    "本音を後回しにしがち"
+  ],
+  "communicationTraits": [
+    "相手が喜ぶ言葉を選ぶ",
+    "お願い上手",
+    "相手の表情をよく見る",
+    "本音は信頼してから"
+  ],
+  "compatibilityHints": [
+    "相手の反応を気にしすぎず、自分の気持ちを素直に伝えてみて。",
+    "甘え上手なぶん、感謝もしっかり言葉にすると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
