@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFJ-FAPE",
+  "slug": "infj-fape",
+  "mbti": "INFJ",
+  "loveTypeCode": "FAPE",
+  "loveTypeName": "最後の恋人",
+  "title": "INFJ×最後の恋人の性格と恋愛傾向",
+  "description": "INFJ×最後の恋人は、魂でつながる相手を探し、出会えたら生涯愛し続けるタイプ。深い理想と包容力のある恋愛観を考察します。",
+  "catchCopy": "魂でつながる人を待ち、生涯をかけて愛する人",
+  "summary": "深い洞察力と理想を持ち、人生に意味やつながりを求める人。恋愛では魂でつながれる相手を慎重に探し、出会えたら生涯をかけて愛し続けようとします。相手をまるごと受け止める包容力と静かな情熱を持ち、一生ものの絆を大切にするタイプです。",
+  "coreTraits": [
+    "理想が深い",
+    "一途",
+    "包容力がある",
+    "誠実",
+    "慎重"
+  ],
+  "relationshipValues": [
+    "魂のつながり",
+    "生涯続く絆",
+    "ありのままを受け入れ合うこと",
+    "深い信頼"
+  ],
+  "strengths": [
+    "相手をまるごと受け止められる",
+    "気持ちが揺らぎにくい",
+    "相手を深く理解できる",
+    "長く関係を育てられる"
+  ],
+  "challenges": [
+    "相手を見極めるまで時間がかかる",
+    "理想が高く見えやすい",
+    "気持ちを言葉にするのが遅い"
+  ],
+  "communicationTraits": [
+    "深い話を好む",
+    "言葉を丁寧に選ぶ",
+    "相手の本質を見ようとする",
+    "本音は信頼してから"
+  ],
+  "compatibilityHints": [
+    "慎重に考えている途中でも、「大切に思ってる」と伝えると相手は安心しやすいかも。",
+    "理想の形を求めすぎず、二人で関係を育てていく意識を。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

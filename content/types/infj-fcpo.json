@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFJ-FCPO",
+  "slug": "infj-fcpo",
+  "mbti": "INFJ",
+  "loveTypeCode": "FCPO",
+  "loveTypeName": "恋愛モンスター",
+  "title": "INFJ×恋愛モンスターの性格と恋愛傾向",
+  "description": "INFJ×恋愛モンスターは、深い感受性と情熱で、好きな人に心のすべてを捧げるタイプ。運命の恋を求める、熱く一途な恋愛観を考察します。",
+  "catchCopy": "心のすべてを捧げて愛する、情熱の夢追い人",
+  "summary": "深い感受性と豊かな想像力を持ち、心が動くものに強く惹かれる人。恋愛では好きな人に心のすべてを捧げるように夢中になり、全力で愛情を注ぎます。相手にリードを任せて甘えたい気持ちも強く、楽観的で情熱的に恋に没頭するタイプです。",
+  "coreTraits": [
+    "感受性が豊か",
+    "情熱的",
+    "夢見がち",
+    "甘えん坊",
+    "一途"
+  ],
+  "relationshipValues": [
+    "魂が通じ合う恋",
+    "たっぷり愛し愛されること",
+    "心の深い部分の共有",
+    "運命を感じる関係"
+  ],
+  "strengths": [
+    "好きな人に全身全霊で向き合える",
+    "愛情表現が深く豊か",
+    "相手の心に寄り添える",
+    "恋を美しく彩れる"
+  ],
+  "challenges": [
+    "恋に没頭しすぎてしまう",
+    "相手との温度差に傷つきやすい",
+    "理想を相手に重ねがち"
+  ],
+  "communicationTraits": [
+    "気持ちを情熱的に伝える",
+    "深い話を好む",
+    "連絡がこまめ",
+    "甘えるときは全開"
+  ],
+  "compatibilityHints": [
+    "夢中になったときほど、相手のペースを確認する一言を。",
+    "恋以外の自分の世界も大切にすると、心のバランスがとりやすくなるはず。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFJ-FCRE",
+  "slug": "infj-fcre",
+  "mbti": "INFJ",
+  "loveTypeCode": "FCRE",
+  "loveTypeName": "ちゃっかりうさぎ",
+  "title": "INFJ×ちゃっかりうさぎの性格と恋愛傾向",
+  "description": "INFJ×ちゃっかりうさぎは、鋭い洞察力で相手を見極め、上手に甘えて愛されるタイプ。慎重さと愛らしさを両立した恋愛観を考察します。",
+  "catchCopy": "心を見抜く目で、愛される場所を見つける人",
+  "summary": "人の本質を見抜く洞察力を持ち、慎重に人間関係を築く人。恋愛では相手にリードを任せつつ、信頼できる相手には上手に甘えて愛情を受け取ります。現実的で誠実なので、勢いより安心感を重視し、心から信頼できる関係を大切にするタイプです。",
+  "coreTraits": [
+    "洞察力がある",
+    "慎重",
+    "甘え上手",
+    "誠実",
+    "繊細"
+  ],
+  "relationshipValues": [
+    "心から安心できること",
+    "誠実な相手",
+    "大切にされている実感",
+    "穏やかな関係"
+  ],
+  "strengths": [
+    "相手の誠実さを見極められる",
+    "甘え方が上手",
+    "相手の気持ちを察せる",
+    "穏やかな関係を築ける"
+  ],
+  "challenges": [
+    "心を開くまで時間がかかる",
+    "不安を胸にため込みやすい",
+    "相手を試すような行動をとることがある"
+  ],
+  "communicationTraits": [
+    "相手の反応をよく観察する",
+    "甘えるときは素直",
+    "本音は少しずつ",
+    "言葉選びが丁寧"
+  ],
+  "compatibilityHints": [
+    "不安を感じたら、試すより素直に「ちょっと不安」と伝えてみて。",
+    "甘え上手なぶん、感謝の言葉もたっぷり伝えると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

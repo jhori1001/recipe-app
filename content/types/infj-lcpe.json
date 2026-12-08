@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INFJ-LCPE",
+  "slug": "infj-lcpe",
+  "mbti": "INFJ",
+  "loveTypeCode": "LCPE",
+  "loveTypeName": "ツンデレヤンキー",
+  "title": "INFJ×ツンデレヤンキーの性格と恋愛傾向",
+  "description": "INFJ×ツンデレヤンキーは、繊細な心を守るために強がってしまう、一途で情熱的なタイプ。不器用な愛情と、真剣な恋愛観を考察します。",
+  "catchCopy": "傷つきやすい心を、強がりの鎧で守る人",
+  "summary": "人の気持ちに敏感で、深い感受性を持つ繊細な人。恋愛では傷つくことを恐れて強がった態度をとりがちですが、その奥には一途で熱い想いが秘められています。甘えたいのに素直になれない、不器用で情の深いタイプです。",
+  "coreTraits": [
+    "繊細",
+    "一途",
+    "情熱を秘める",
+    "照れ屋",
+    "正義感が強い"
+  ],
+  "relationshipValues": [
+    "本気で向き合うこと",
+    "心を守り合える関係",
+    "裏切らないこと",
+    "深い信頼"
+  ],
+  "strengths": [
+    "好きな人に誠実で一途",
+    "相手の痛みに敏感",
+    "大切な人を全力で守る",
+    "嘘をつかない"
+  ],
+  "challenges": [
+    "強がって本音を隠しがち",
+    "素直に甘えられない",
+    "傷つくと心を閉ざしやすい"
+  ],
+  "communicationTraits": [
+    "照れると言葉がそっけなくなる",
+    "本音は短く言う",
+    "相手の気持ちをよく察する",
+    "怒るとストレート"
+  ],
+  "compatibilityHints": [
+    "強がりそうになったら、「本当はうれしい」と一言だけ付け加えてみて。",
+    "傷ついたときは、心を閉ざす前に気持ちを伝えると◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
