@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISFJ-FCPE",
+  "slug": "isfj-fcpe",
+  "mbti": "ISFJ",
+  "loveTypeCode": "FCPE",
+  "loveTypeName": "忠犬ハチ公",
+  "title": "ISFJ×忠犬ハチ公の性格と恋愛傾向",
+  "description": "ISFJ×忠犬ハチ公は、優しさと誠実さで、好きな人のそばに寄り添い、支え続けるタイプ。健気で献身的、一途な恋愛観を考察します。",
+  "catchCopy": "いつもの場所で、温かいご飯を用意して待っている",
+  "summary": "優しく誠実で、大切な人を支えることに喜びを感じる人。恋愛では相手にリードを任せ、好きな人の帰りを待ちながら、温かく献身的に寄り添います。情熱的で誠実なので、一度大切だと決めた人には生涯尽くそうとする一方、自分の気持ちを後回しにしやすいタイプです。",
+  "coreTraits": [
+    "献身的",
+    "誠実",
+    "健気",
+    "一途",
+    "家庭的"
+  ],
+  "relationshipValues": [
+    "一途に支え合うこと",
+    "安心して帰れる場所",
+    "誠実な約束",
+    "変わらない日常"
+  ],
+  "strengths": [
+    "相手を温かく支えられる",
+    "気持ちが揺らぎにくい",
+    "家庭的で安心感がある",
+    "約束を大切にする"
+  ],
+  "challenges": [
+    "自分の気持ちを後回しにしやすい",
+    "寂しさを我慢しがち",
+    "尽くしすぎて疲れる"
+  ],
+  "communicationTraits": [
+    "「おかえり」を大切にする",
+    "相手の体調を気づかう",
+    "わがままは言わない",
+    "寂しさは口にしない"
+  ],
+  "compatibilityHints": [
+    "相手を待つだけでなく、ときには自分の「会いたい」も伝えてみて。",
+    "尽くすことと同じくらい、自分の心と体も大切にしてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
