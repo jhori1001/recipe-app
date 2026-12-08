@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "INTP-FCPE",
+  "slug": "intp-fcpe",
+  "mbti": "INTP",
+  "loveTypeCode": "FCPE",
+  "loveTypeName": "忠犬ハチ公",
+  "title": "INTP×忠犬ハチ公の性格と恋愛傾向",
+  "description": "INTP×忠犬ハチ公は、不器用ながら好きな人をひたむきに想い続けるタイプ。表現は控えめでも深い忠誠心と、真剣な恋愛観を考察します。",
+  "catchCopy": "言葉は少なくても、想いはずっと変わらない",
+  "summary": "一人の時間や自分の世界を大切にする、内向的な理論派。恋愛では表現は控えめですが、一度好きになった人をひたむきに想い続ける一途さを持っています。相手を信じて待てる誠実さと、愛情をたっぷり受け取りたい気持ちをあわせ持つタイプです。",
+  "coreTraits": [
+    "一途",
+    "誠実",
+    "内向的",
+    "献身的",
+    "不器用"
+  ],
+  "relationshipValues": [
+    "変わらない信頼",
+    "誠実でいること",
+    "安心できる居場所",
+    "長く一緒にいること"
+  ],
+  "strengths": [
+    "好きな人を長く大切にできる",
+    "浮気心を持ちにくい",
+    "相手を信じて待てる",
+    "約束を守る"
+  ],
+  "challenges": [
+    "気持ちを言葉にするのが苦手",
+    "相手に依存しやすい面がある",
+    "傷ついても我慢しがち"
+  ],
+  "communicationTraits": [
+    "口数は少なめ",
+    "相手の話をじっくり聞く",
+    "大事なことは手紙や文章で伝えたい",
+    "素直な一言がまっすぐ"
+  ],
+  "compatibilityHints": [
+    "言葉が苦手なら、短いメッセージでもいいので気持ちを伝える習慣を。",
+    "我慢しすぎず、「少しさみしい」と伝えるのも大切です。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
