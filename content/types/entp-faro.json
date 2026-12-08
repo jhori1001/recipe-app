@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENTP-FARO",
+  "slug": "entp-faro",
+  "mbti": "ENTP",
+  "loveTypeCode": "FARO",
+  "loveTypeName": "不思議生命体",
+  "title": "ENTP×不思議生命体の性格と恋愛傾向",
+  "description": "ENTP×不思議生命体は、奇抜な発想と自由な感性で、恋も自分流に楽しむタイプ。型にはまらない、おおらかな恋愛観を考察します。",
+  "catchCopy": "発想も恋も規格外、自由すぎる宇宙人",
+  "summary": "奇抜な発想と旺盛な好奇心を持ち、常識にとらわれずに生きる自由人。恋愛では相手にリードを任せ、相手を否定せずに受け止めるおおらかさがあります。現実的で楽観的なので恋に振り回されず、自分流のゆるやかな関係を楽しむタイプです。",
+  "coreTraits": [
+    "奇抜",
+    "自由人",
+    "好奇心旺盛",
+    "おおらか",
+    "自然体"
+  ],
+  "relationshipValues": [
+    "自由でいられること",
+    "お互いの個性を面白がること",
+    "縛り合わない関係",
+    "自然体の居心地"
+  ],
+  "strengths": [
+    "相手の個性を面白がれる",
+    "恋で相手を縛らない",
+    "一緒にいて気楽",
+    "予想外の楽しさをくれる"
+  ],
+  "challenges": [
+    "恋愛への関心が薄く見える",
+    "連絡や予定がゆるい",
+    "何を考えているか読みにくい"
+  ],
+  "communicationTraits": [
+    "話が予想外の方向に飛ぶ",
+    "興味のある話には熱中",
+    "返信はマイペース",
+    "冗談が独特"
+  ],
+  "compatibilityHints": [
+    "自分の世界に没頭するときは、一言伝えておくと相手は安心しやすいかも。",
+    "相手が大事にしている日やイベントは、メモしておくと◎。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

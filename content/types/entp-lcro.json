@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ENTP-LCRO",
+  "slug": "entp-lcro",
+  "mbti": "ENTP",
+  "loveTypeCode": "LCRO",
+  "loveTypeName": "ボス猫",
+  "title": "ENTP×ボス猫の性格と恋愛傾向",
+  "description": "ENTP×ボス猫は、機転と自信で恋の主導権を握る、話し上手なタイプ。軽やかなリードの裏にある甘えたい気持ちと、自由な恋愛観を考察します。",
+  "catchCopy": "口のうまさで恋を制する、自信家のボス",
+  "summary": "頭の回転が速く、議論や新しいアイデアを楽しむ自信家。恋愛でも会話と機転で相手を惹きつけ、主導権を握って関係を進めます。現実的で楽観的なので恋を気楽に楽しみつつ、気に入った相手にはちゃっかり甘える一面もあるタイプです。",
+  "coreTraits": [
+    "機転が利く",
+    "自信家",
+    "話し上手",
+    "負けず嫌い",
+    "楽観的"
+  ],
+  "relationshipValues": [
+    "会話の楽しさ",
+    "対等に言い合える関係",
+    "自由と主導権",
+    "甘えられる安心感"
+  ],
+  "strengths": [
+    "会話で相手を楽しませられる",
+    "アプローチに迷いがない",
+    "場の空気を明るくできる",
+    "問題を機転で乗り切れる"
+  ],
+  "challenges": [
+    "議論で勝とうとしてしまう",
+    "相手の意見を茶化しがち",
+    "主導権を譲るのが苦手"
+  ],
+  "communicationTraits": [
+    "テンポよく話す",
+    "冗談と本音を混ぜる",
+    "反論を楽しむ",
+    "甘えるときも口がうまい"
+  ],
+  "compatibilityHints": [
+    "言い合いを楽しむときも、相手が本気で傷ついていないか確認すると◎。",
+    "たまには主導権を相手に渡してみると、新しい発見があるかも。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
