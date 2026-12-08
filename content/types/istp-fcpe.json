@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISTP-FCPE",
+  "slug": "istp-fcpe",
+  "mbti": "ISTP",
+  "loveTypeCode": "FCPE",
+  "loveTypeName": "忠犬ハチ公",
+  "title": "ISTP×忠犬ハチ公の性格と恋愛傾向",
+  "description": "ISTP×忠犬ハチ公は、言葉は少ないけれど、好きな人のためにひたすら手を動かし、黙って尽くし続けるタイプ。寡黙で誠実な恋愛観を考察します。",
+  "catchCopy": "言葉は少なく、手はいつも好きな人のために",
+  "summary": "寡黙で、口より手が先に動く誠実な人。恋愛では相手にリードを任せ、好きな人のために黙って手を動かし、尽くし続けます。情熱的で誠実なので、一度大切だと決めた人には揺るがない想いを持ちますが、言葉にしないぶん、想いが見えにくいタイプです。",
+  "coreTraits": [
+    "寡黙",
+    "誠実",
+    "手先が器用",
+    "一途",
+    "献身的"
+  ],
+  "relationshipValues": [
+    "行動で支え合うこと",
+    "揺るがない信頼",
+    "静かな絆",
+    "相手の役に立てること"
+  ],
+  "strengths": [
+    "黙って相手のために動ける",
+    "気持ちが揺らぎにくい",
+    "実用的なサポートが得意",
+    "約束を守る"
+  ],
+  "challenges": [
+    "想いを言葉にしない",
+    "自分の希望を言わない",
+    "尽くしすぎて疲れる"
+  ],
+  "communicationTraits": [
+    "口数が少ない",
+    "頼まれる前に手を動かす",
+    "気持ちは行動で示す",
+    "わがままは言わない"
+  ],
+  "compatibilityHints": [
+    "行動だけでなく、ときには「好きだよ」とひとこと言ってみて。",
+    "尽くすだけでなく、自分のしたいことも伝えてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

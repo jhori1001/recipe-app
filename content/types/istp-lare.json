@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISTP-LARE",
+  "slug": "istp-lare",
+  "mbti": "ISTP",
+  "loveTypeCode": "LARE",
+  "loveTypeName": "カリスマバランサー",
+  "title": "ISTP×カリスマバランサーの性格と恋愛傾向",
+  "description": "ISTP×カリスマバランサーは、冷静な判断と公平さで、恋と自分の時間を上手に両立させるタイプ。ぶれない落ち着きを持つ恋愛観を考察します。",
+  "catchCopy": "冷静に判断して、恋も自分の時間もうまく回す",
+  "summary": "冷静で判断が的確、感情に流されず物事を整理できる人。恋愛では自然にリードしつつ、恋人との時間と自分の趣味や仕事の時間を、無理なく上手に両立させます。現実的で誠実なので、約束はきちんと守り、穏やかで安定した関係を育てるタイプです。",
+  "coreTraits": [
+    "冷静",
+    "判断が的確",
+    "公平",
+    "誠実",
+    "マイペース"
+  ],
+  "relationshipValues": [
+    "恋と自分の時間の両立",
+    "公平な関係",
+    "約束を守り合うこと",
+    "穏やかな安定"
+  ],
+  "strengths": [
+    "感情的にならず話し合える",
+    "恋と生活を両立できる",
+    "約束を守る",
+    "公平に物事を判断できる"
+  ],
+  "challenges": [
+    "感情表現が控えめ",
+    "合理的すぎると思われやすい",
+    "気持ちの共有が少なくなりがち"
+  ],
+  "communicationTraits": [
+    "落ち着いた短い言葉",
+    "事実をもとに話す",
+    "予定はシンプルに決める",
+    "感情の話は少なめ"
+  ],
+  "compatibilityHints": [
+    "合理的な判断の前に、相手の気持ちもひとこと聞いてみて。",
+    "たまには理由のないデートや寄り道も楽しんでみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

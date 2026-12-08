@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISTP-FAPE",
+  "slug": "istp-fape",
+  "mbti": "ISTP",
+  "loveTypeCode": "FAPE",
+  "loveTypeName": "最後の恋人",
+  "title": "ISTP×最後の恋人の性格と恋愛傾向",
+  "description": "ISTP×最後の恋人は、軽々しく恋をしないぶん、心を決めた相手とは静かに、そして長く寄り添い続けるタイプ。無口で深い愛情を持つ恋愛観を考察します。",
+  "catchCopy": "簡単には恋しない。決めたら、静かにずっと",
+  "summary": "慎重で、人をよく観察してから心を開く無口な人。恋愛では相手にリードを任せつつ、軽々しく恋をしないぶん、心を決めた相手とは静かに長く寄り添い続けます。情熱的で誠実なので、派手な言葉はなくても、生活の中で揺るがない愛情を示すタイプです。",
+  "coreTraits": [
+    "慎重",
+    "無口",
+    "観察力がある",
+    "情に厚い",
+    "一途"
+  ],
+  "relationshipValues": [
+    "長く続く関係",
+    "言葉より積み重ね",
+    "静かな信頼",
+    "相手を守ること"
+  ],
+  "strengths": [
+    "一度決めた相手を大切にし続ける",
+    "浮つかない",
+    "行動で誠実さを示す",
+    "いざというとき頼れる"
+  ],
+  "challenges": [
+    "心を開くまで時間がかかる",
+    "愛情を言葉にしない",
+    "過去の恋を引きずりやすい"
+  ],
+  "communicationTraits": [
+    "口数は少ない",
+    "大事なことは短くはっきり言う",
+    "気持ちは日々の行動で示す",
+    "不満は飲み込みがち"
+  ],
+  "compatibilityHints": [
+    "心を開くまでの時間を、焦らず相手にも伝えてみて。",
+    "大事な想いは、年に何度かでも言葉にしてみると深く届くかも。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
