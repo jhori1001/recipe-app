@@ -141,7 +141,7 @@ for (const w of WIDTHS) {
   await page.getByRole("button", { name: "好きな人の恋愛タイプを見る（無料）" }).click();
   await page.waitForURL("**/types/intj-fape/partner/");
   pass("好きな人を知りたい → /types/intj-fape/partner/ に遷移");
-  (await page.getByRole("link", { name: /noteで詳しく見る/ }).count()) === 0 ? pass("note URL登録済み（未公開）では購入ボタン非表示") : fail("未公開noteのボタンが表示されている");
+  (await page.getByRole("link", { name: /noteで詳しく見る/ }).count()) === 0 ? pass("note未公開のタイプでは購入ボタン非表示") : fail("未公開noteのボタンが表示されている");
 
   // 2人の相性（保存したタイプが自動入力される）
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
@@ -183,15 +183,17 @@ for (const w of WIDTHS) {
   await page.getByRole("button", { name: "保存したタイプを削除" }).click();
   (await page.evaluate(() => localStorage.getItem("ktl:my-type:v1"))) === null ? pass("保存したタイプを削除できる") : fail("保存タイプが削除されない");
 
-  // 公開済みnote → ボタン表示（サンプル）
-  await page.goto(BASE + "/types/infp-fcpe/partner/", { waitUntil: "networkidle" });
-  (await page.getByRole("link", { name: /noteで詳しく見る/ }).count()) === 1 ? pass("note公開済みのとき購入ボタンを表示") : fail("公開済みnoteのボタンがない");
+  // 自己分析ページ：好きな相手のタイプを選ぶ → 相手ページ・専用note枠
+  await page.goto(BASE + "/types/enfp-lcro/", { waitUntil: "networkidle" });
+  await page.locator("#pnp-mbti").selectOption("INTJ");
+  await page.locator("#pnp-love").selectOption("FAPE");
+  (await page.getByRole("link", { name: "好きな人（INTJ×最後の恋人）の恋愛傾向を見る" }).count()) === 1 ? pass("自己分析ページで好きな相手のタイプを選んで誘導") : fail("相手タイプ選択の導線がない");
 
-  // 準備中
+  // 記事の表示状態（ビルド設定によって「公開」または「準備中」）
   await page.goto(BASE + "/types/istj-lcro/", { waitUntil: "networkidle" });
-  (await page.getByText("この組み合わせの分析記事は準備中です").count()) ? pass("未制作タイプは準備中表示") : fail("準備中表示がない");
+  const pending = await page.getByText("この組み合わせの分析記事は準備中です").count();
   const robots = await page.locator('meta[name="robots"]').getAttribute("content");
-  robots?.includes("noindex") ? pass(`準備中ページは noindex（${robots}）`) : fail("準備中ページが index 可能");
+  pending ? (robots?.includes("noindex") ? pass(`未公開記事は準備中表示・noindex（${robots}）`) : fail("準備中ページが index 可能")) : pass("記事を表示（プレビュー有効のビルド）");
 
   await ctx.close();
 }

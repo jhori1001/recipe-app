@@ -86,6 +86,13 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
     fs.writeFileSync(path.join(tmp, "public/images/types/isfj-fare.png"), "x");
     const md = fs.readFileSync(path.join(ROOT, "content/articles/self/enfp-lcro.md"), "utf8").replace("id: ENFP-LCRO", "id: ISFJ-FARE");
     fs.writeFileSync(path.join(tmp, "content/articles/self/isfj-fare.md"), md);
+    // note URL登録済み（未公開）とサンプルの検証用データ
+    const reg = { ...readJson("content/types/intj-fape.json"), noteStatus: "url_registered", noteUrl: "https://note.com/someone/n/n9999", noteTitle: "未公開のnote", notePrice: 500 };
+    fs.writeFileSync(path.join(tmp, "content/types/intj-fape.json"), JSON.stringify(reg));
+    const sample = { ...readJson("content/types/enfp-lcro.json"), isSample: true, status: "reviewed" };
+    fs.writeFileSync(path.join(tmp, "content/types/enfp-lcro.json"), JSON.stringify(sample));
+    fs.rmSync(path.join(tmp, "content/types/istj-lcro.json"), { force: true });
+    fs.rmSync(path.join(tmp, "content/articles/self/istj-lcro.md"), { force: true });
     process.chdir(tmp);
     vi.resetModules();
     loader = await import("@/lib/content/loader");

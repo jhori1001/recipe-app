@@ -7,7 +7,7 @@
  *  - type_view      : 個別分析ページ表示   { mode, mbti, love_type, type_id }
  *  - compat_check   : 相性チェック実行     { self_type, partner_type, pair, kind: quick|detailed }
  *  - share          : 共有機能の利用       { method: native|x|line|copy|image, content_type, item_id }
- *  - note_click     : note への遷移        { type_id, source: partner_page|self_page|compat_result }
+ *  - note_click     : note への遷移        { type_id, source: partner_page|self_page_picker|compat_result }
  * ※ note_click はサイト内のクリック数であり、note上の購入数ではありません。
  */
 import { SITE } from "@config/site";

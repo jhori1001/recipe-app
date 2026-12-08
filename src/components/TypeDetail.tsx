@@ -8,9 +8,10 @@ import { TypeIllustration } from "./TypeIllustration";
 import { MbtiBadge, LoveBadge, groupClasses } from "./GroupBadge";
 import { ShareButtons } from "./ShareButtons";
 import { NoteCta } from "./NoteCta";
+import { PartnerNotePicker } from "./PartnerNotePicker";
 import { TrackView } from "./TrackView";
 import { TypeCard } from "./TypeCard";
-import { loadArticle, getRelated, toSummary } from "@/lib/content/loader";
+import { loadArticle, getRelated, toSummary, publishedNotes } from "@/lib/content/loader";
 import { renderMarkdown } from "@/lib/content/markdown";
 import { absoluteUrl } from "@/lib/seo";
 import type { TypeView } from "@/lib/content/types";
@@ -211,13 +212,11 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
             </Link>
           </div>
 
-          <NoteCta
-            note={view.note}
-            typeId={master.id}
-            typeLabel={master.label}
-            source={mode === "partner" ? "partner_page" : "self_page"}
-            isSample={view.isSample}
-          />
+          {mode === "partner" ? (
+            <NoteCta note={view.note} typeId={master.id} typeLabel={master.label} source="partner_page" isSample={view.isSample} />
+          ) : (
+            <PartnerNotePicker notes={publishedNotes()} />
+          )}
 
           <div className="card p-5 text-center">
             <p className="text-sm font-bold">この結果をシェアする</p>

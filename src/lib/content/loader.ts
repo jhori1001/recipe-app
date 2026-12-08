@@ -144,3 +144,10 @@ export function getRelated(view: TypeView, limit = 6): TypeView[] {
 export function hasArticle(slug: string, mode: ArticleMode): boolean {
   return loadArticle(slug, mode) != null;
 }
+
+/** 公開済み（購入ボタンを表示してよい）noteだけを slug → note で返す */
+export function publishedNotes(): Record<string, import("./types").NoteLink> {
+  const out: Record<string, import("./types").NoteLink> = {};
+  for (const v of getAllTypeViews()) if (v.note) out[v.master.slug] = v.note;
+  return out;
+}
