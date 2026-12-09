@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-LARO",
+  "slug": "estp-laro",
+  "mbti": "ESTP",
+  "loveTypeCode": "LARO",
+  "loveTypeName": "憧れの先輩",
+  "title": "ESTP×憧れの先輩の性格と恋愛傾向",
+  "description": "ESTP×憧れの先輩は、場慣れした余裕と頼もしさで、どんな場面でも恋人をスマートにリードするタイプ。経験豊富で大人な恋愛観を考察します。",
+  "catchCopy": "どんな場面も余裕でこなす、頼れる兄貴・姉御",
+  "summary": "場慣れしていて、初めての場所でも物怖じせずスマートに動ける人。恋愛では、豊富な経験と行動力で恋人をリードし、相手の甘えを余裕をもって受け止めます。現実的で楽観的なので、トラブルも笑い話に変え、頼もしく大人な恋を楽しむタイプです。",
+  "coreTraits": [
+    "場慣れしている",
+    "頼もしい",
+    "余裕がある",
+    "行動派",
+    "面倒見がいい"
+  ],
+  "relationshipValues": [
+    "余裕のある関係",
+    "相手が楽しめること",
+    "頼り合える信頼",
+    "気楽さ"
+  ],
+  "strengths": [
+    "どんな場面でもリードできる",
+    "トラブルに強い",
+    "相手の甘えを受け止められる",
+    "一緒にいて安心感がある"
+  ],
+  "challenges": [
+    "弱さを見せにくい",
+    "何でも一人で決めがち",
+    "気持ちの話を流しがち"
+  ],
+  "communicationTraits": [
+    "話がスマートで頼もしい",
+    "冗談で場を和ませる",
+    "相談には具体的に答える",
+    "深刻な話は軽くかわしがち"
+  ],
+  "compatibilityHints": [
+    "ときには相手に頼って、弱いところも見せてみて。",
+    "気持ちの話は、軽く流さずに一度じっくり聞いてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

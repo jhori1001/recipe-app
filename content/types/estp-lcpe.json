@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-LCPE",
+  "slug": "estp-lcpe",
+  "mbti": "ESTP",
+  "loveTypeCode": "LCPE",
+  "loveTypeName": "ツンデレヤンキー",
+  "title": "ESTP×ツンデレヤンキーの性格と恋愛傾向",
+  "description": "ESTP×ツンデレヤンキーは、強気で口は悪いけれど、恋人のことになると体を張って守る熱いタイプ。勝ち気で一途な恋愛観を考察します。",
+  "catchCopy": "口は悪いが、恋人のためなら体を張る",
+  "summary": "強気で負けず嫌い、思ったことはずばっと言う勝ち気な人。恋愛では、照れくささから口調はぶっきらぼうでも、恋人のことになると体を張って守り、ぐいぐい引っ張ります。甘えたい気持ちも隠し持ち、情熱的で誠実なので、一度惚れた相手には一途に向き合うタイプです。",
+  "coreTraits": [
+    "強気",
+    "負けず嫌い",
+    "照れ屋",
+    "情に厚い",
+    "一途"
+  ],
+  "relationshipValues": [
+    "守り合う関係",
+    "まっすぐな気持ち",
+    "一途さ",
+    "裏表のない付き合い"
+  ],
+  "strengths": [
+    "恋人を体を張って守れる",
+    "裏表がない",
+    "一途で浮つかない",
+    "行動力がある"
+  ],
+  "challenges": [
+    "口が悪く誤解されやすい",
+    "素直に甘えられない",
+    "嫉妬が強く出やすい"
+  ],
+  "communicationTraits": [
+    "言葉はぶっきらぼう",
+    "照れると強い口調になる",
+    "本音は行動で示す",
+    "けんかは真正面から"
+  ],
+  "compatibilityHints": [
+    "照れ隠しの強い言葉のあとは、ひとこと「ありがとう」を添えてみて。",
+    "嫉妬を感じたら、怒る前に「不安になった」と伝えてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

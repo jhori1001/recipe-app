@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-FCRE",
+  "slug": "estp-fcre",
+  "mbti": "ESTP",
+  "loveTypeCode": "FCRE",
+  "loveTypeName": "ちゃっかりうさぎ",
+  "title": "ESTP×ちゃっかりうさぎの性格と恋愛傾向",
+  "description": "ESTP×ちゃっかりうさぎは、明るく要領がよく、好きな人の前ではちゃっかり甘えて世話を焼かれてしまうタイプ。人懐っこく誠実な恋愛観を考察します。",
+  "catchCopy": "要領よく甘えて、ちゃっかり愛される",
+  "summary": "明るく要領がよく、どこでもうまく立ち回れる人。恋愛では相手にリードを任せ、好きな人の前ではちゃっかり甘えて世話を焼かれてしまいます。現実的で誠実なので、甘え上手でも根はまじめで、一度付き合った相手とはまっすぐ向き合うタイプです。",
+  "coreTraits": [
+    "明るい",
+    "要領がいい",
+    "人懐っこい",
+    "甘え上手",
+    "誠実"
+  ],
+  "relationshipValues": [
+    "素直に甘えられること",
+    "一緒に笑える関係",
+    "誠実さ",
+    "安心感"
+  ],
+  "strengths": [
+    "甘え上手で愛されやすい",
+    "場を明るくできる",
+    "誠実でまっすぐ",
+    "感謝を素直に伝えられる"
+  ],
+  "challenges": [
+    "頼りすぎてしまう",
+    "面倒なことを後回しにしがち",
+    "寂しがり"
+  ],
+  "communicationTraits": [
+    "明るく人懐っこい話し方",
+    "おねだりが上手",
+    "「ありがとう」をすぐ言う",
+    "寂しいと連絡が増える"
+  ],
+  "compatibilityHints": [
+    "甘えるぶん、ときには相手の役に立つことを自分から引き受けてみて。",
+    "面倒なことも、二人で一緒に片づけると絆が深まるかも。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

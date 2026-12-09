@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-FARE",
+  "slug": "estp-fare",
+  "mbti": "ESTP",
+  "loveTypeCode": "FARE",
+  "loveTypeName": "敏腕マネージャー",
+  "title": "ESTP×敏腕マネージャーの性格と恋愛傾向",
+  "description": "ESTP×敏腕マネージャーは、交渉力と段取り力で、恋人の困りごとを即座に片づけてしまう実務派タイプ。頼れる参謀のような恋愛観を考察します。",
+  "catchCopy": "交渉も段取りもお手のもの、恋人の頼れる参謀",
+  "summary": "頭の回転が速く、交渉ごとや段取りをてきぱきこなす実務派の人。恋愛では相手にリードを任せつつ、恋人の困りごとを即座に片づけ、予定や手配を手際よく整える参謀役を担います。現実的で誠実なので、派手な言葉より、具体的な成果で愛情を示すタイプです。",
+  "coreTraits": [
+    "頭の回転が速い",
+    "交渉上手",
+    "てきぱき",
+    "現実的",
+    "誠実"
+  ],
+  "relationshipValues": [
+    "問題をすぐ解決すること",
+    "頼り合える関係",
+    "誠実さ",
+    "無駄のない日常"
+  ],
+  "strengths": [
+    "トラブルにすぐ対応できる",
+    "段取りが早く確実",
+    "交渉ごとに強い",
+    "約束を守る"
+  ],
+  "challenges": [
+    "結果を急ぎがち",
+    "気持ちより効率を優先しやすい",
+    "世話を焼きすぎる"
+  ],
+  "communicationTraits": [
+    "要点を素早くまとめる",
+    "相談には具体策で返す",
+    "電話一本で片づける",
+    "感情表現は控えめ"
+  ],
+  "compatibilityHints": [
+    "すぐに解決する前に、相手の気持ちをひとこと受け止めてみて。",
+    "効率よく片づけたあとは、のんびりする時間も一緒に楽しんでみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

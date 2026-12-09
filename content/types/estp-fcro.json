@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-FCRO",
+  "slug": "estp-fcro",
+  "mbti": "ESTP",
+  "loveTypeCode": "FCRO",
+  "loveTypeName": "ロマンスマジシャン",
+  "title": "ESTP×ロマンスマジシャンの性格と恋愛傾向",
+  "description": "ESTP×ロマンスマジシャンは、軽快なトークと大胆なふるまいで、気づけば相手の心をさらってしまうタイプ。遊び心たっぷりで魅惑的な恋愛観を考察します。",
+  "catchCopy": "軽快なトークと大胆さで、心をさらう",
+  "summary": "話し上手で人懐っこく、初対面でもすぐに距離を縮められる人。恋愛では相手にリードを任せつつ、軽快なトークや大胆なボディタッチ、絶妙な駆け引きで、気づけば相手の心をさらってしまいます。現実的で楽観的なので、恋をゲームのように軽やかに楽しむタイプです。",
+  "coreTraits": [
+    "話し上手",
+    "人懐っこい",
+    "大胆",
+    "遊び心がある",
+    "軽やか"
+  ],
+  "relationshipValues": [
+    "楽しいやりとり",
+    "ときめきのある駆け引き",
+    "自由",
+    "気楽さ"
+  ],
+  "strengths": [
+    "会話で相手を楽しませられる",
+    "距離を縮めるのが早い",
+    "重くならない",
+    "相手を笑顔にできる"
+  ],
+  "challenges": [
+    "軽く見られやすい",
+    "本気度が伝わりにくい",
+    "束縛を嫌う"
+  ],
+  "communicationTraits": [
+    "テンポのいい会話",
+    "冗談と本音を混ぜる",
+    "自然なボディタッチ",
+    "甘えるときは大胆"
+  ],
+  "compatibilityHints": [
+    "駆け引きも楽しいけれど、ときにはまっすぐ本音を伝えてみて。",
+    "軽く見られたくない相手には、行動で誠実さを示してみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

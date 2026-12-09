@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-LCRO",
+  "slug": "estp-lcro",
+  "mbti": "ESTP",
+  "loveTypeCode": "LCRO",
+  "loveTypeName": "ボス猫",
+  "title": "ESTP×ボス猫の性格と恋愛傾向",
+  "description": "ESTP×ボス猫は、ノリと行動力で場を仕切り、恋愛でも主導権を握りつつ、気が向けば遠慮なく甘えるタイプ。自由で豪快な恋愛観を考察します。",
+  "catchCopy": "ノリで仕切って、甘えたいときは遠慮なし",
+  "summary": "行動力があり、その場のノリで周りを動かしてしまう人。恋愛でも自然と主導権を握り、デートの行き先も展開も自分で決めていきます。一方で、甘えたいときは遠慮なく甘える自由さも。現実的で楽観的なので、細かいことは気にせず、恋を豪快に楽しむタイプです。",
+  "coreTraits": [
+    "行動派",
+    "豪快",
+    "ノリがいい",
+    "自由",
+    "甘え上手"
+  ],
+  "relationshipValues": [
+    "一緒に楽しむこと",
+    "気をつかいすぎない関係",
+    "自由さ",
+    "その場のノリ"
+  ],
+  "strengths": [
+    "決断が早い",
+    "デートを盛り上げられる",
+    "気をつかわせない",
+    "素直に甘えられる"
+  ],
+  "challenges": [
+    "相手のペースを置き去りにしがち",
+    "気分屋に見える",
+    "細かい気配りが抜けやすい"
+  ],
+  "communicationTraits": [
+    "話がテンポよく進む",
+    "思いついたら即提案",
+    "甘えるときはストレート",
+    "堅苦しい話は苦手"
+  ],
+  "compatibilityHints": [
+    "決める前に、相手の「今日の気分」をひとこと聞いてみて。",
+    "勢いだけでなく、ときどき静かに向き合う時間もつくってみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESTP-LCRE",
+  "slug": "estp-lcre",
+  "mbti": "ESTP",
+  "loveTypeCode": "LCRE",
+  "loveTypeName": "隠れベイビー",
+  "title": "ESTP×隠れベイビーの性格と恋愛傾向",
+  "description": "ESTP×隠れベイビーは、外では強気で頼れるリーダーなのに、恋人の前では甘えん坊になるタイプ。タフさと甘えのギャップが魅力の恋愛観を考察します。",
+  "catchCopy": "外ではタフな兄貴分、恋人の前では甘えん坊",
+  "summary": "外では強気でタフ、頼れる兄貴分・姉御肌として周りを引っ張る人。恋愛でもリードをとりますが、二人きりになると急に甘えん坊の顔を見せます。現実的で誠実なので、軽く見えても一度決めた相手のことは大切にし、まっすぐ向き合うタイプです。",
+  "coreTraits": [
+    "タフ",
+    "頼れる",
+    "面倒見がいい",
+    "甘えん坊",
+    "誠実"
+  ],
+  "relationshipValues": [
+    "素の自分でいられること",
+    "信頼できる関係",
+    "一途さ",
+    "甘えられる安心感"
+  ],
+  "strengths": [
+    "いざというとき頼れる",
+    "恋人を引っ張れる",
+    "一途で誠実",
+    "素直に甘えられる"
+  ],
+  "challenges": [
+    "弱みを外で見せられない",
+    "甘えが度を越しやすい",
+    "強がって無理をする"
+  ],
+  "communicationTraits": [
+    "外では強気でテンポがいい",
+    "恋人の前では甘えた口調",
+    "弱音は二人きりのときだけ",
+    "照れると冗談でごまかす"
+  ],
+  "compatibilityHints": [
+    "強がって無理をする前に、恋人に弱音を少し見せてみて。",
+    "甘えるだけでなく、相手の甘えにも気づいてあげて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
