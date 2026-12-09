@@ -57,6 +57,25 @@ for (const f of htmlFiles) {
     if (!(fs.existsSync(t) && (fs.statSync(t).isFile() || fs.existsSync(path.join(t, "index.html"))))) broken.add(`${href} (in ${path.relative(out, f)})`);
   }
 }
+// ---------- 有料note購入導線（管理データ content/notes/notes.json と静的出力の一致） ----------
+const noteReg = JSON.parse(fs.readFileSync(path.join(root, "content/notes/notes.json"), "utf8"));
+const NOTE_URL_RE = /^https:\/\/note\.com\/[A-Za-z0-9_\-]+\/n\/[A-Za-z0-9]+\/?(\?.*)?$/;
+const notePurchasable = new Set(noteReg.items.filter((e) => e.status === "published" && e.urlVerified === true && NOTE_URL_RE.test(e.url ?? "") && e.title?.trim()).map((e) => e.id));
+{
+  const mismatch = [];
+  for (const e of noteReg.items) {
+    const f = path.join(out, "types", e.id.toLowerCase().replace("_", "-"), "partner", "index.html");
+    if (!fs.existsSync(f)) continue;
+    const html = fs.readFileSync(f, "utf8");
+    const shown = html.includes(`data-note-id="${e.id}"`);
+    const preparing = html.includes('data-note-state="preparing"');
+    if (notePurchasable.has(e.id) ? !shown || !html.includes(`href="${e.url.replace(/&/g, "&amp;")}"`) : shown || !preparing) mismatch.push(e.id);
+  }
+  mismatch.length
+    ? fail(`note購入導線が管理データと一致しない ${mismatch.length}件: ${mismatch.slice(0, 5).join(", ")}`)
+    : pass(`note購入導線が管理データと一致（購入ボタン ${notePurchasable.size}件 / 有料記事準備中 ${noteReg.items.length - notePurchasable.size}件）`);
+}
+
 broken.size ? fail(`内部リンク切れ ${broken.size}件: ${[...broken].slice(0, 5).join(", ")}`) : pass(`内部リンク切れなし（${htmlFiles.length} HTML）`);
 
 // ---------- 画面幅ごとの表示確認 ----------
@@ -141,7 +160,13 @@ for (const w of WIDTHS) {
   await page.getByRole("button", { name: "好きな人の恋愛タイプを見る（無料）" }).click();
   await page.waitForURL("**/types/intj-fape/partner/");
   pass("好きな人を知りたい → /types/intj-fape/partner/ に遷移");
-  (await page.getByRole("link", { name: /noteで詳しく見る/ }).count()) === 0 ? pass("note未公開のタイプでは購入ボタン非表示") : fail("未公開noteのボタンが表示されている");
+  if (notePurchasable.has("INTJ_FAPE")) {
+    (await page.getByRole("link", { name: /noteで購入する/ }).count()) > 0 ? pass("note公開済みのタイプで購入ボタンを表示") : fail("公開済みnoteの購入ボタンがない");
+  } else {
+    (await page.getByRole("link", { name: /noteで購入する/ }).count()) === 0 && (await page.getByText("有料記事準備中").count()) > 0
+      ? pass("note未公開のタイプでは購入ボタン非表示・「有料記事準備中」を表示")
+      : fail("未公開noteのボタンが表示されている／準備中表示がない");
+  }
 
   // 2人の相性（保存したタイプが自動入力される）
   await page.goto(BASE + "/", { waitUntil: "networkidle" });

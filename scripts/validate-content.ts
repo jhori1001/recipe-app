@@ -4,6 +4,7 @@
  * エラーがあれば終了コード 1（ビルド前チェックに使用）。
  */
 import { scanContent, printIssues, C, TYPE_MASTER } from "./lib";
+import { isNotePurchasable } from "../src/lib/notes";
 
 const ids = new Set(TYPE_MASTER.map((t) => t.id));
 const slugs = new Set(TYPE_MASTER.map((t) => t.slug));
@@ -12,13 +13,14 @@ if (TYPE_MASTER.length !== 256 || ids.size !== 256 || slugs.size !== 256) {
   process.exit(1);
 }
 
-const { issues, types, articles } = scanContent();
+const { issues, types, articles, notes } = scanContent();
 const errors = issues.filter((i) => i.level === "error");
 const warnings = issues.filter((i) => i.level === "warning");
 
 console.log(C.bold("\n■ コンテンツ検証"));
 console.log(`  タイプマスター: 256件（重複なし）`);
 console.log(`  タイプデータ: ${types.size}件 / 自己分析記事: ${articles.self.size}件 / 相手理解記事: ${articles.partner.size}件`);
+console.log(`  有料note管理データ: ${notes.size}件（購入ボタン表示 ${[...notes.values()].filter(isNotePurchasable).length}件）`);
 if (issues.length) {
   console.log("");
   printIssues(issues);

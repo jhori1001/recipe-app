@@ -7,7 +7,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { MBTI_CODES } from "../config/mbti";
 import { LOVE_TYPES } from "../config/loveTypes";
-import { ARTICLE_STATUSES, NOTE_STATUSES, CONTENT_SCHEMA_VERSION } from "../config/status";
+import { ARTICLE_STATUSES, NOTE_STATUSES, NOTE_DEFAULT_PRICE, CONTENT_SCHEMA_VERSION } from "../config/status";
 
 const root = path.resolve(__dirname, "..");
 const strList = (min: number, max: number, maxLen: number, desc: string) => ({
@@ -167,12 +167,50 @@ const detailedSchema = {
   },
 };
 
+const notesSchema = {
+  $schema: "http://json-schema.org/draft-07/schema#",
+  $id: "https://koi-type-lab.local/schemas/notes.schema.json",
+  title: "NotesRegistry",
+  description: "有料note記事の管理データ（content/notes/notes.json）。256件を固有ID（例: ENFP_LCRO）で管理する",
+  type: "object",
+  additionalProperties: false,
+  required: ["schemaVersion", "updatedAt", "items"],
+  properties: {
+    $schema: { type: "string" },
+    schemaVersion: { type: "string", pattern: "^\\d+\\.\\d+\\.\\d+$" },
+    updatedAt: { type: "string", pattern: "^\\d{4}-\\d{2}-\\d{2}$" },
+    note: { type: "string" },
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        additionalProperties: false,
+        required: ["id", "mbti", "loveType", "title", "url", "price", "status", "urlVerified"],
+        properties: {
+          id: { type: "string", pattern: "^[A-Z]{4}_[A-Z]{4}$", description: "固有ID（例: ENFP_LCRO）" },
+          mbti: { type: "string", enum: [...MBTI_CODES] },
+          loveType: { type: "string", enum: LOVE_TYPES.map((t) => t.code), description: "ラブタイプのコード（例: LCRO）" },
+          loveTypeName: { type: "string", enum: LOVE_TYPES.map((t) => t.name), description: "任意。ラブタイプ名（確認用）" },
+          title: { type: ["string", "null"], maxLength: 80, description: "note記事タイトル" },
+          url: { type: ["string", "null"], description: "note公開URL（https://note.com/ユーザー名/n/記事ID）" },
+          price: { type: "integer", minimum: 100, maximum: 50000, default: NOTE_DEFAULT_PRICE, description: "販売価格（円）" },
+          status: { type: "string", enum: [...NOTE_STATUSES], description: "公開ステータス" },
+          urlVerified: { type: "boolean", description: "URLを開いて記事・価格を確認済みか（true のときだけ購入ボタンを表示）" },
+          verifiedAt: { type: ["string", "null"], pattern: "^\\d{4}-\\d{2}-\\d{2}$", description: "任意。URLを確認した日" },
+          memo: { type: "string", maxLength: 200, description: "任意。管理用メモ（サイトには表示しない）" },
+        },
+      },
+    },
+  },
+};
+
 const out = {
   "type.schema.json": typeSchema,
   "article-frontmatter.schema.json": articleSchema,
   "compatibility-axes.schema.json": axesSchema,
   "compatibility-scenes.schema.json": scenesSchema,
   "compatibility-detailed.schema.json": detailedSchema,
+  "notes.schema.json": notesSchema,
 };
 for (const [name, schema] of Object.entries(out)) {
   fs.writeFileSync(path.join(root, "schemas", name), JSON.stringify(schema, null, 2) + "\n");

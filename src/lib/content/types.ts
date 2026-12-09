@@ -25,9 +25,13 @@ export interface TypeContent {
   communicationTraits?: string[];
   compatibilityHints?: string[];
   relatedSlugs?: string[];
+  /** @deprecated 有料noteは content/notes/notes.json で管理（この値はサイトに使われない） */
   noteUrl?: string | null;
+  /** @deprecated 同上 */
   noteTitle?: string | null;
+  /** @deprecated 同上 */
   notePrice?: number | null;
+  /** @deprecated 同上 */
   noteStatus?: NoteStatus;
   status: ArticleStatus;
   isSample?: boolean;
@@ -50,10 +54,13 @@ export interface ParsedArticle {
   sections: { key: string; title: string; markdown: string }[];
 }
 
+/** 購入ボタンを表示してよい有料note（content/notes/notes.json の1行から生成） */
 export interface NoteLink {
+  /** 管理データの固有ID（例: ENFP_LCRO）。クリック計測のキー */
+  id: string;
   url: string;
   title: string;
-  price: number | null;
+  price: number;
 }
 
 /** ページ表示用にまとめたタイプ情報 */
@@ -70,7 +77,7 @@ export interface TypeView {
   /** 実在する画像のパス（無ければ null → 代替イラスト） */
   image: string | null;
   imageAlt: string;
-  /** 公開済みかつURLが正しい場合のみ */
+  /** 管理データで「公開済み・URL確認済み・URL形式が正しい」場合のみ。それ以外は null（有料記事準備中） */
   note: NoteLink | null;
 }
 

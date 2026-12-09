@@ -4,9 +4,12 @@ import { track } from "@/lib/analytics";
 import type { NoteLink } from "@/lib/content/types";
 
 /**
- * 有料note への誘導枠。
- * note が「公開済み」かつ URL が正しい場合のみ購入ボタンを表示する（呼び出し側で null を渡せば非表示）。
- * 不安をあおる表現は使わない。クリック数は購入数ではない。
+ * 有料note への購入導線。
+ * 表示する note は content/notes/notes.json（管理データ）から決まる：
+ *   公開済み（status: published）かつ URL確認済み（urlVerified: true）かつ URL形式が正しい → 購入ボタン
+ *   それ以外（null）→「有料記事準備中」
+ * クリックは GA4 の note_click（note_id = 固有ID 例: ENFP_LCRO）で固有IDごとに計測する。クリック数は購入数ではない。
+ * 不安をあおる表現は使わない。
  */
 export type NoteSource = "partner_page" | "self_page_picker" | "compat_result";
 
@@ -25,16 +28,16 @@ export function NoteCta({
 }) {
   if (!note) {
     return (
-      <section aria-label="もっと詳しく知りたい方へ" className="card bg-gradient-to-br from-white to-lavender-50 p-5 text-center">
-        <p className="text-sm font-bold text-lavender-600">好きな相手について、もっと詳しく知りたい方へ</p>
+      <section aria-label="有料記事準備中" data-note-state="preparing" className="card bg-gradient-to-br from-white to-lavender-50 p-5 text-center">
+        <p className="inline-block rounded-full bg-lavender-100 px-3 py-1 text-xs font-bold text-lavender-600">有料記事準備中</p>
         <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">
-          {typeLabel}専用の解説note（脈ありサイン・LINE・デートなど）を準備中です。公開までもう少しお待ちください。
+          {typeLabel}専用の解説note（脈ありサイン・LINE・デートなど）を準備しています。公開までもう少しお待ちください。
         </p>
       </section>
     );
   }
   return (
-    <section aria-label="実践ガイド（有料note）" className="card overflow-hidden">
+    <section aria-label="実践ガイド（有料note）" data-note-state="available" data-note-id={note.id} className="card overflow-hidden">
       <div className="bg-gradient-to-r from-pink-100 to-lavender-100 px-5 py-3 text-center text-xs font-bold text-pink-700">
         好きな相手について、もっと詳しく知りたい方へ（有料note）
       </div>
@@ -49,10 +52,11 @@ export function NoteCta({
           href={note.url}
           target="_blank"
           rel="noopener noreferrer"
-          onClick={() => track("note_click", { type_id: typeId, source })}
+          data-note-id={note.id}
+          onClick={() => track("note_click", { note_id: note.id, type_id: typeId, source, price: note.price })}
           className="btn-primary mt-4 w-full sm:w-auto"
         >
-          noteで詳しく見る{note.price ? `（${note.price.toLocaleString()}円）` : ""}
+          noteで購入する（{note.price.toLocaleString()}円）
         </a>
         <p className="mt-2 text-[0.75rem] text-ink-soft">外部サイト（note）に移動します。内容は恋愛の結果を保証するものではありません。</p>
       </div>

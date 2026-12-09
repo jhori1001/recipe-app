@@ -24,6 +24,11 @@ export function makeId(mbti: string, loveCode: string): string {
   return `${mbti.toUpperCase()}-${loveCode.toUpperCase()}`;
 }
 
+/** note管理データの固有ID（例: "ENFP-LCRO" → "ENFP_LCRO"） */
+export function noteIdOf(typeId: string): string {
+  return typeId.toUpperCase().replace("-", "_");
+}
+
 export function makeSlug(mbti: string, loveCode: string): string {
   return `${mbti.toLowerCase()}-${loveCode.toLowerCase()}`;
 }

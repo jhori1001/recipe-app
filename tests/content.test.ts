@@ -24,6 +24,9 @@ describe("タイプデータの検証", () => {
     expect(validateTypeContent(bad2).some((i) => i.message.includes("catchCopy"))).toBe(true);
     const bad3 = { ...base, noteStatus: "published", noteUrl: "https://example.com/x", noteTitle: "タイトルです", notePrice: 500 };
     expect(validateTypeContent(bad3).some((i) => i.message.includes("noteUrl"))).toBe(true);
+    // 旧note項目に値があれば「notes.json で管理」の警告
+    const legacy = { ...base, noteStatus: "published", noteUrl: "https://note.com/a/n/n1", noteTitle: "タイトルです", notePrice: 500 };
+    expect(validateTypeContent(legacy).some((i) => i.level === "warning" && i.message.includes("notes.json"))).toBe(true);
     const bad4 = { ...base, slug: "enfp-lcre" };
     expect(validateTypeContent(bad4).some((i) => i.message.includes("slug"))).toBe(true);
     const bad5 = { ...base, loveTypeName: "忠犬ハチ公" };
@@ -80,7 +83,6 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
       ...readJson("content/types/enfp-lcro.json"),
       id: "ISFJ-FARE", slug: "isfj-fare", mbti: "ISFJ", loveTypeCode: "FARE", loveTypeName: "敏腕マネージャー",
       status: "published", isSample: false, imagePath: "/images/types/isfj-fare.png",
-      noteStatus: "published", noteUrl: "https://note.com/someone/n/n1234abcd", noteTitle: "テストnote", notePrice: 500,
     };
     fs.writeFileSync(path.join(tmp, "content/types/isfj-fare.json"), JSON.stringify(added));
     fs.writeFileSync(path.join(tmp, "public/images/types/isfj-fare.png"), "x");
@@ -88,9 +90,15 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
     fs.writeFileSync(path.join(tmp, "content/articles/self/isfj-fare.md"), md);
     // 片方の記事だけがある状態を再現する（相手理解記事を外す）
     fs.rmSync(path.join(tmp, "content/articles/partner/isfj-fare.md"), { force: true });
-    // note URL登録済み（未公開）とサンプルの検証用データ
-    const reg = { ...readJson("content/types/intj-fape.json"), noteStatus: "url_registered", noteUrl: "https://note.com/someone/n/n9999", noteTitle: "未公開のnote", notePrice: 500 };
-    fs.writeFileSync(path.join(tmp, "content/types/intj-fape.json"), JSON.stringify(reg));
+    // 有料note管理データ：管理データの更新だけで購入ボタンの表示が切り替わることを確認する
+    const notes = readJson("content/notes/notes.json");
+    const set = (id: string, v: object) => Object.assign(notes.items.find((e: { id: string }) => e.id === id), v);
+    set("ISFJ_FARE", { status: "published", urlVerified: true, url: "https://note.com/someone/n/n1234abcd", title: "テストnote" }); // 表示
+    set("INTJ_FAPE", { status: "url_registered", urlVerified: true, url: "https://note.com/someone/n/n9999", title: "未公開のnote" }); // 未公開
+    set("INFP_FCPE", { status: "published", urlVerified: false, url: "https://note.com/someone/n/n8888", title: "未確認のnote" }); // URL未確認
+    set("ENTP_LARE", { status: "published", urlVerified: true, url: "https://example.com/n/n7777", title: "不正URLのnote" }); // URL形式エラー
+    set("ESTP_FCRO", { status: "published", urlVerified: true, url: "https://note.com/someone/n/n6666", title: "価格違い", price: 800 });
+    fs.writeFileSync(path.join(tmp, "content/notes/notes.json"), JSON.stringify(notes));
     const sample = { ...readJson("content/types/enfp-lcro.json"), isSample: true, status: "reviewed" };
     fs.writeFileSync(path.join(tmp, "content/types/enfp-lcro.json"), JSON.stringify(sample));
     fs.rmSync(path.join(tmp, "content/types/istj-lcro.json"), { force: true });
@@ -122,10 +130,16 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
     expect(loader.loadArticle("istj-lcro", "self")).toBeNull();
   });
 
-  it("note は公開済み＋正しいURLの場合のみ表示", () => {
-    expect(loader.getTypeView("isfj-fare")!.note?.url).toBe("https://note.com/someone/n/n1234abcd");
-    expect(loader.getTypeView("intj-fape")!.note).toBeNull(); // url_registered
+  it("note は管理データで公開済み＋URL確認済み＋正しいURLの場合のみ表示", () => {
+    expect(loader.getTypeView("isfj-fare")!.note).toEqual({ id: "ISFJ_FARE", url: "https://note.com/someone/n/n1234abcd", title: "テストnote", price: 500 });
+    expect(loader.getTypeView("intj-fape")!.note).toBeNull(); // url_registered（未公開）
+    expect(loader.getTypeView("infp-fcpe")!.note).toBeNull(); // URL未確認
+    expect(loader.getTypeView("entp-lare")!.note).toBeNull(); // URL形式エラー
     expect(loader.getTypeView("enfp-lcro")!.note).toBeNull(); // unproduced
+    expect(loader.getTypeView("estp-fcro")!.note?.price).toBe(800);
+    expect(Object.keys(loader.publishedNotes()).sort()).toEqual(["estp-fcro", "isfj-fare"]);
+    // 記事データの無いタイプでも、管理データだけで判定する
+    expect(loader.getTypeView("istj-lcro")!.note).toBeNull();
   });
 
   it("サンプルは表示されるが index されない／画像が無ければ代替表示", () => {

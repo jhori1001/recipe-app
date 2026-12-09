@@ -1,3 +1,4 @@
+PASS note購入導線が管理データと一致（購入ボタン 0件 / 有料記事準備中 256件）
 PASS 内部リンク切れなし（525 HTML）
 PASS [320px] 17ページ表示・はみ出し確認
 PASS [375px] 17ページ表示・はみ出し確認
@@ -9,7 +10,7 @@ PASS タブレット表示（iPad）
 PASS 自分を知りたい → /types/enfp-lcro/ に遷移
 PASS 自分のタイプをローカルストレージに保存
 PASS 好きな人を知りたい → /types/intj-fape/partner/ に遷移
-PASS note未公開のタイプでは購入ボタン非表示
+PASS note未公開のタイプでは購入ボタン非表示・「有料記事準備中」を表示
 PASS 保存した自分のタイプが自動入力される
 PASS 相性結果: ENFP-LCRO × ISTJ-FAPE = 8つの分類軸の一致度 0%
 PASS シェア画像 1080×1920 を生成
@@ -19,4 +20,4 @@ PASS 保存したタイプを削除できる
 PASS 自己分析ページで好きな相手のタイプを選んで誘導
 PASS 未公開記事は準備中表示・noindex（noindex, follow）
 
-20 passed / 0 failed
+21 passed / 0 failed

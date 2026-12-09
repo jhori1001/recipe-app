@@ -6,6 +6,7 @@ import { validateTypeContent, parseArticle, type Issue } from "../src/lib/conten
 import { TYPE_MASTER, getMasterById, getMasterBySlug } from "../src/lib/master";
 import type { TypeContent } from "../src/lib/content/types";
 import { ALL_AXES } from "../config/axes";
+import { validateNotes, type NoteEntry } from "../src/lib/notes";
 
 export const ROOT = path.resolve(__dirname, "..");
 export const rel = (p: string) => path.relative(ROOT, p).replace(/\\/g, "/");
@@ -35,6 +36,22 @@ export interface ScanResult {
   issues: Issue[];
   types: Map<string, TypeContent>;
   articles: { self: Set<string>; partner: Set<string> };
+  /** 有料note管理データのうちエラーのない行（固有ID → 行） */
+  notes: Map<string, NoteEntry>;
+}
+
+export const NOTES_FILE = path.join(ROOT, "content/notes/notes.json");
+
+/** 有料note管理データ（content/notes/notes.json）を検証 */
+export function scanNotes(): { issues: Issue[]; notes: Map<string, NoteEntry> } {
+  const file = rel(NOTES_FILE);
+  if (!fs.existsSync(NOTES_FILE)) return { issues: [{ level: "error", file, message: "有料noteの管理データがありません" }], notes: new Map() };
+  try {
+    const { entries, issues } = validateNotes(JSON.parse(fs.readFileSync(NOTES_FILE, "utf8")));
+    return { notes: entries, issues: issues.map((i) => ({ level: i.level, file, message: `${i.id ? `[${i.id}] ` : ""}${i.message}` })) };
+  } catch (e) {
+    return { issues: [{ level: "error", file, message: `JSONの構文エラー: ${(e as Error).message}` }], notes: new Map() };
+  }
 }
 
 /** content/ 全体を検証 */
@@ -101,7 +118,9 @@ export function scanContent(): ScanResult {
       issues.push({ level: "error", file: rel(file), message: `読み込めません: ${(e as Error).message}` });
     }
   }
-  return { issues, types, articles };
+  const n = scanNotes();
+  issues.push(...n.issues);
+  return { issues, types, articles, notes: n.notes };
 }
 
 export { TYPE_MASTER, getMasterById, getMasterBySlug };

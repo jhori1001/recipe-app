@@ -6,8 +6,9 @@ import fs from "node:fs";
 import path from "node:path";
 import { SITE } from "@config/site";
 import { TYPE_MASTER, getMasterBySlug, type TypeMaster } from "../master";
-import { validateTypeContent, parseArticle, isValidNoteUrl, type Issue } from "./validate";
-import type { TypeContent, ParsedArticle, TypeView, TypeSummary } from "./types";
+import { validateTypeContent, parseArticle, type Issue } from "./validate";
+import { validateNotes, purchasableNotes, type NoteIssue } from "../notes";
+import type { TypeContent, ParsedArticle, TypeView, TypeSummary, NoteLink } from "./types";
 import type { ArticleMode } from "@config/articleSections";
 
 export const ROOT = process.cwd();
@@ -54,6 +55,33 @@ export function loadTypeContent(slug: string): { content: TypeContent | null; is
   return result;
 }
 
+export const NOTES_FILE = () => path.join(CONTENT_DIR, "notes", "notes.json");
+
+let notesCache: { notes: Map<string, NoteLink>; issues: NoteIssue[] } | null = null;
+
+/**
+ * 有料noteの管理データ（content/notes/notes.json）を読み込み、購入ボタンを表示してよいnoteだけを返す。
+ * ファイルが無い・壊れている・行にエラーがある場合は、該当分をすべて「有料記事準備中」として扱う。
+ */
+export function loadNotes(): { notes: Map<string, NoteLink>; issues: NoteIssue[] } {
+  if (notesCache) return notesCache;
+  const file = NOTES_FILE();
+  if (!fs.existsSync(file)) {
+    notesCache = { notes: new Map(), issues: [{ level: "warning", message: "content/notes/notes.json がありません（すべて準備中表示）" }] };
+    return notesCache;
+  }
+  try {
+    const { entries, issues } = validateNotes(JSON.parse(fs.readFileSync(file, "utf8")));
+    const errors = issues.filter((i) => i.level === "error");
+    if (errors.length) console.warn(`[notes] ${path.relative(ROOT, file)} にエラーがあるため、該当行は「有料記事準備中」として扱います:\n  ${errors.map((i) => `${i.id ?? ""} ${i.message}`).join("\n  ")}`);
+    notesCache = { notes: purchasableNotes(entries), issues };
+  } catch (e) {
+    console.warn(`[notes] ${path.relative(ROOT, file)} を読み込めません: ${(e as Error).message}`);
+    notesCache = { notes: new Map(), issues: [{ level: "error", message: `JSONを読み込めません: ${(e as Error).message}` }] };
+  }
+  return notesCache;
+}
+
 export function loadArticle(slug: string, mode: ArticleMode): ParsedArticle | null {
   const master = getMasterBySlug(slug);
   if (!master) return null;
@@ -77,7 +105,6 @@ function buildView(master: TypeMaster): TypeView {
   const previewable = status === "produced" || status === "reviewed";
   const displayable = !!content && (published || isSample || (SITE.showDrafts && previewable));
   const image = content?.imagePath && publicFileExists(content.imagePath) ? content.imagePath : null;
-  const noteVisible = !!content && content.noteStatus === "published" && isValidNoteUrl(content.noteUrl);
   return {
     master,
     content,
@@ -88,9 +115,7 @@ function buildView(master: TypeMaster): TypeView {
     isDraftPreview: displayable && !published && !isSample,
     image,
     imageAlt: content?.imageAlt ?? `${master.label}のイメージイラスト`,
-    note: noteVisible
-      ? { url: content!.noteUrl as string, title: content!.noteTitle ?? `${master.label}の恋愛攻略note`, price: content!.notePrice ?? null }
-      : null,
+    note: loadNotes().notes.get(master.id) ?? null,
   };
 }
 
@@ -146,8 +171,11 @@ export function hasArticle(slug: string, mode: ArticleMode): boolean {
 }
 
 /** 公開済み（購入ボタンを表示してよい）noteだけを slug → note で返す */
-export function publishedNotes(): Record<string, import("./types").NoteLink> {
-  const out: Record<string, import("./types").NoteLink> = {};
-  for (const v of getAllTypeViews()) if (v.note) out[v.master.slug] = v.note;
+export function publishedNotes(): Record<string, NoteLink> {
+  const out: Record<string, NoteLink> = {};
+  for (const m of TYPE_MASTER) {
+    const n = loadNotes().notes.get(m.id);
+    if (n) out[m.slug] = n;
+  }
   return out;
 }

@@ -67,13 +67,12 @@ export function validateTypeContent(data: unknown, opts: ValidateTypeOptions = {
     err(`ファイル名は ${d.slug}.json にしてください`);
   }
 
-  // note
+  // note（旧項目）：有料noteの情報は content/notes/notes.json で一元管理する。ここの値はサイトに使われない
   if (d.noteUrl) {
     if (!NOTE_URL_PATTERN.test(d.noteUrl)) err(`noteUrl の形式が正しくありません（https://note.com/ユーザー名/n/記事ID）: ${d.noteUrl}`);
   }
-  if (d.noteStatus === "published" && !d.noteUrl) err("noteStatus が published ですが noteUrl がありません");
-  if (d.noteUrl && (!d.noteStatus || d.noteStatus === "unproduced" || d.noteStatus === "produced")) {
-    warn("noteUrl が設定されていますが noteStatus が url_registered / published ではありません（購入ボタンは表示されません）");
+  if (d.noteUrl || d.noteTitle || d.notePrice || (d.noteStatus && d.noteStatus !== "unproduced")) {
+    warn("有料noteの情報は content/notes/notes.json で管理します。タイプデータの noteUrl / noteTitle / notePrice / noteStatus はサイトに反映されません");
   }
 
   // 画像
@@ -168,6 +167,4 @@ export function parseArticle(raw: string, opts: { file?: string; expectedId?: st
   return { article: hasError ? null : { frontmatter: front, mode, sections: result }, issues };
 }
 
-export function isValidNoteUrl(url: string | null | undefined): boolean {
-  return !!url && NOTE_URL_PATTERN.test(url);
-}
+export { isValidNoteUrl } from "../notes";

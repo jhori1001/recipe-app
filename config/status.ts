@@ -18,6 +18,12 @@ export const NOTE_STATUS_LABEL: Record<NoteStatus, string> = {
   published: "公開済み",
 };
 
+/** 有料noteの標準販売価格（円） */
+export const NOTE_DEFAULT_PRICE = 500;
+
+/** note管理データの固有ID形式（例: ENFP_LCRO）。サイト内のタイプID（ENFP-LCRO）とは区切り文字が異なる */
+export const NOTE_ID_PATTERN = /^[A-Z]{4}_[A-Z]{4}$/;
+
 /** note の URL 形式（https://note.com/ユーザー名/n/記事ID） */
 export const NOTE_URL_PATTERN = /^https:\/\/note\.com\/[A-Za-z0-9_\-]+\/n\/[A-Za-z0-9]+\/?(\?.*)?$/;
 

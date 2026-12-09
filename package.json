@@ -18,7 +18,9 @@
     "e2e": "node scripts/e2e/check.mjs",
     "e2e:shots": "node scripts/e2e/check.mjs --shots",
     "og": "node scripts/e2e/make-og.mjs",
-    "schemas": "tsx scripts/build-schemas.ts"
+    "schemas": "tsx scripts/build-schemas.ts",
+    "notes:export": "tsx scripts/notes.ts export",
+    "notes:import": "tsx scripts/notes.ts import"
   },
   "dependencies": {
     "@fontsource/zen-maru-gothic": "^5.3.2",

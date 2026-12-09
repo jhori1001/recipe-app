@@ -8,7 +8,7 @@ MBTI 16タイプ × ラブタイプ 16タイプ＝**全256通り**の性格・�
 - **役割分担**
   - Claude Code：Webサイト（システム）と、全256通りの**無料分析記事**（タイプデータ・自己分析・相手理解）
   - ChatGPT：256件の**有料note記事**とそのサムネイル
-  - サイトで管理するのは、各noteの URL・タイトル・価格・公開状況のみ。未公開またはURL未登録のnoteは購入ボタンを表示しません。
+  - サイトで管理するのは、各noteの URL・タイトル・価格・公開状況のみ（`content/notes/notes.json`）。公開済みかつURL確認済みのnoteだけ購入ボタンを表示し、それ以外は「有料記事準備中」と表示します。
 - 無料分析は性格分類をもとにした**編集上の考察**です。相性の数値は性格分類の一致度であり、恋愛の成功率ではありません。
 - 記事データ（JSON / Markdown）を追加するだけでサイトに反映されます。仕様は **[CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)** を参照。
 
@@ -131,9 +131,12 @@ npm run content:status
 
 イラストは `public/images/types/{slug}.webp`（800×800px推奨）に置き、JSON の `imagePath` に設定します。
 
-### note（有料記事）URLの登録
+### note（有料記事）の購入導線
 
-該当 JSON に `noteUrl`・`noteTitle`・`notePrice`・`noteStatus` を設定します。`noteStatus` が `published` かつ URL が `https://note.com/…/n/…` 形式のときだけ購入ボタンが表示されます（CONTENT_SCHEMA.md §9）。
+管理データ `content/notes/notes.json` に、固有ID（例 `ENFP_LCRO`）ごとに note記事タイトル・公開URL・販売価格（500円）・公開ステータス・URL確認状況を登録します。
+`status` が `published`、`urlVerified` が `true`、URL が `https://note.com/…/n/…` 形式のときだけ購入ボタンを表示し、それ以外は「有料記事準備中」と表示します。
+管理データを更新して再ビルドするだけで反映されます。スプレッドシートでまとめて更新する場合は `npm run notes:export` → 編集 → `npm run notes:import -- reports/notes.csv --write`（CONTENT_SCHEMA.md §9）。
+購入ボタンのクリックは GA4 の `note_click`（`note_id` = 固有ID）で固有IDごとに計測します。
 
 ---
 
@@ -162,7 +165,8 @@ npm run content:status
 | `config/axes.ts` | 相性チェックの8分類軸 |
 | `config/detailedQuestions.ts` | 詳細相性チェックの5項目 |
 | `config/articleSections.ts` | 記事の見出し・文字数の目安 |
-| `config/status.ts` | 記事・noteのステータス、note URL 形式、データ仕様バージョン |
+| `config/status.ts` | 記事・noteのステータス、note URL 形式・標準価格、データ仕様バージョン |
+| `content/notes/notes.json` | 有料noteの管理データ（256件。購入ボタンの表示はここだけで決まる） |
 
 タイプ定義を変えた場合は、次も実行してください。
 

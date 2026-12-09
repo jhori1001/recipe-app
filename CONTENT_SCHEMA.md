@@ -11,7 +11,7 @@
 
 > **役割分担（2026-12 改訂）**
 > - 無料分析記事（`content/types/*.json`・`content/articles/self|partner/*.md`）：全256通りを Claude Code が制作済み（`status: "produced"`）。
-> - 有料note記事・サムネイル：ChatGPT が制作。サイト側では JSON の `noteUrl`・`noteTitle`・`notePrice`・`noteStatus` だけを管理します（§9）。
+> - 有料note記事・サムネイル：ChatGPT が制作。サイト側では管理データ `content/notes/notes.json` で、固有ID（例 `ENFP_LCRO`）ごとにタイトル・URL・価格・公開ステータス・URL確認状況だけを管理します（§9）。
 > - 無料分析は編集上の考察です。相性の数値は性格分類の一致度で、恋愛の成功率とは区別します（§10）。
 ここに書かれたルールに従ったファイルを所定のフォルダに置き、検証スクリプトでエラーが出なければ、サイトに反映されます。
 
@@ -27,7 +27,7 @@
 6. [記事 Markdown の構造](#6-記事-markdown-の構造)
 7. [制作状況（ステータス）の管理](#7-制作状況ステータスの管理)
 8. [画像の仕様](#8-画像の仕様)
-9. [note URL の登録方法](#9-note-url-の登録方法)
+9. [有料note の管理データ（購入ボタンの表示）](#9-有料note-の管理データ購入ボタンの表示)
 10. [記事制作ルール（表現ガイドライン）](#10-記事制作ルール表現ガイドライン)
 11. [相性分析用データの定義](#11-相性分析用データの定義)
 12. [データの追加方法](#12-データの追加方法)
@@ -45,7 +45,7 @@
 
 | ファイル | 役割 | 必須 |
 |---|---|---|
-| `content/types/enfp-lcro.json` | 基本データ（タイトル・キャッチコピー・キーワード・note設定・ステータス等）。**自己分析と相手理解で共通** | ページに何かを表示するなら必須 |
+| `content/types/enfp-lcro.json` | 基本データ（タイトル・キャッチコピー・キーワード・ステータス等）。**自己分析と相手理解で共通** | ページに何かを表示するなら必須 |
 | `content/articles/self/enfp-lcro.md` | 自己分析モードの本文（「自分のこととして読む」） | 任意（無ければそのモードは「準備中」） |
 | `content/articles/partner/enfp-lcro.md` | 相手理解モードの本文（「好きな人のこととして読む」） | 任意（無ければそのモードは「準備中」） |
 | `public/images/types/enfp-lcro.webp` | オリジナルイラスト | 任意（無ければ本サイト独自の代替キャラクターを表示） |
@@ -135,7 +135,7 @@ reports/content-status.md     … 制作状況一覧（自動生成）
 
 ### 5-1. 項目一覧
 
-凡例：**必須** = 常に必須／**制作時必須** = `status` が `produced`・`reviewed`・`published` のとき必須／**note時必須** = `noteStatus` が `url_registered`・`published` のとき必須
+凡例：**必須** = 常に必須／**制作時必須** = `status` が `produced`・`reviewed`・`published` のとき必須
 
 | 項目 | 型 | 必須 | 文字数・件数の目安 | 説明 |
 |---|---|---|---|---|
@@ -161,10 +161,7 @@ reports/content-status.md     … 制作状況一覧（自動生成）
 | `communicationTraits` | string[] | 制作時必須 | 3〜6件・各2〜40文字 | コミュニケーションの特徴 |
 | `compatibilityHints` | string[] | 制作時必須 | 2〜5件・各2〜80文字 | 相性結果ページに表示するヒント |
 | `relatedSlugs` | string[] | 任意 | 0〜6件 | 関連タイプの slug。省略時は同じMBTI・同じラブタイプから自動選択 |
-| `noteUrl` | string \| null | note時必須 | §9 の形式 | 有料note のURL |
-| `noteTitle` | string \| null | note時必須 | 4〜80文字 | note記事名 |
-| `notePrice` | integer \| null | note時必須 | 100〜50000 | 販売価格（円）。想定 500 |
-| `noteStatus` | string | 任意 | §7 | 有料noteの制作状況。省略時 `unproduced` |
+| `noteUrl`・`noteTitle`・`notePrice`・`noteStatus` | — | 旧項目 | — | **使われません**。有料noteは `content/notes/notes.json` で管理します（§9）。値を入れると検証で警告が出ます |
 | `status` | string | **必須** | §7 | 無料記事の制作状況 |
 | `isSample` | boolean | 任意 | – | 開発確認用サンプルなら `true`（常に noindex・「サンプル」表示）。本番データでは書かない／`false` |
 | `updatedAt` | string | **必須** | `YYYY-MM-DD` | 最終更新日 |
@@ -326,14 +323,14 @@ updatedAt: 2026-12-08
 - `isSample: true` のデータは、ステータスに関係なく表示されますが、常に noindex・サイトマップ対象外で「サンプル」と明記されます。サンプルを `published` にするとエラーです。
 - 記事ファイル（self / partner）が片方しか無い場合、無いほうのモードは「準備中」・noindex になります。
 
-### 7-2. 有料note `noteStatus`
+### 7-2. 有料note の公開ステータス（`content/notes/notes.json` の `status`）
 
 | 値 | 表示名 | 購入ボタン |
 |---|---|---|
-| `unproduced` | 未制作 | 表示しない（「準備中」の案内枠のみ） |
-| `produced` | 制作済み | 表示しない |
+| `unproduced` | 未制作 | 表示しない（「有料記事準備中」） |
+| `produced` | 制作済み | 表示しない（「有料記事準備中」） |
 | `url_registered` | URL登録済み | 表示しない（URLだけ先に登録できる） |
-| `published` | 公開済み | **表示する**（`noteUrl` が正しい形式の場合のみ） |
+| `published` | 公開済み | **`urlVerified: true` かつ URL が正しい形式の場合のみ表示** |
 
 ### 7-3. 制作状況の確認
 
@@ -363,24 +360,79 @@ npm run content:status
 
 ---
 
-## 9. note URL の登録方法
+## 9. 有料note の管理データ（購入ボタンの表示）
 
-1. note で記事を公開したら、記事URLをコピーします。形式：`https://note.com/{ユーザー名}/n/{記事ID}`
-2. 該当タイプの JSON に次を設定します。
+有料note記事への購入導線は、**管理データ `content/notes/notes.json` を更新して再ビルドするだけ**で反映されます（プログラムの修正は不要）。
+全256件が固有ID（MBTIとラブタイプコードをアンダースコアでつないだもの。例 `ENFP_LCRO`）ごとに1行ずつ登録されています。
+
+| 項目 | 型 | 内容 |
+|---|---|---|
+| `id` | string | 固有ID（例 `ENFP_LCRO`）。`mbti`・`loveType` と一致すること |
+| `mbti` | string | MBTI（例 `ENFP`） |
+| `loveType` | string | ラブタイプのコード（例 `LCRO`） |
+| `loveTypeName` | string | 任意。ラブタイプ名（確認用。コードと一致すること） |
+| `title` | string \| null | note記事タイトル（80文字以内） |
+| `url` | string \| null | note公開URL。形式：`https://note.com/{ユーザー名}/n/{記事ID}` |
+| `price` | integer | 販売価格（円）。標準 `500` |
+| `status` | string | 公開ステータス（§7-2） |
+| `urlVerified` | boolean | URLを実際に開き、記事・タイトル・価格が正しいことを**確認済み**なら `true` |
+| `verifiedAt` | string \| null | 任意。URLを確認した日（YYYY-MM-DD） |
+| `memo` | string | 任意。管理用メモ（サイトには表示しない） |
+
+**購入ボタンを表示する条件（すべて満たす場合のみ）**：`status` が `published`／`urlVerified` が `true`／`url` が正しい形式／`title` あり／その行に検証エラーなし。
+それ以外は「有料記事準備中」と表示します。
+
+### 9-1. 1件ずつ登録する（JSONを直接編集）
+
+note で記事を公開し、URLを開いて内容と価格を確認したら、該当行を次のように変更します。
 
 ```json
-"noteUrl": "https://note.com/yourname/n/n1234567890ab",
-"noteTitle": "ENFP×ボス猫の好きな人と距離を縮める実践ガイド",
-"notePrice": 500,
-"noteStatus": "published"
+{
+  "id": "ENFP_LCRO",
+  "mbti": "ENFP",
+  "loveType": "LCRO",
+  "loveTypeName": "ボス猫",
+  "title": "ENFP×ボス猫の好きな人と距離を縮める実践ガイド",
+  "url": "https://note.com/yourname/n/n1234567890ab",
+  "price": 500,
+  "status": "published",
+  "urlVerified": true,
+  "verifiedAt": "2026-12-09"
+}
 ```
 
-3. `npm run content:validate` でエラーが無いことを確認します。
+`npm run content:validate` でエラーが無いことを確認し、再ビルド（Cloudflare Pages なら push で自動）すると反映されます。
 
-- 公開前にURLだけ登録する場合は `"noteStatus": "url_registered"`（ボタンは出ません）。
-- `http://`・短縮URL・note以外のドメインはエラーです。
-- note への誘導は **相手理解ページ／自己分析ページ下部**と**相性結果ページ（相手のタイプのnote）**に表示されます。
-- サイト内のクリック数（GA4 の `note_click`）は**購入数ではありません**。購入数は note の販売データで確認します。
+### 9-2. スプレッドシートでまとめて登録する（CSV）
+
+```bash
+npm run notes:export
+```
+
+`reports/notes.csv`（全256件）を書き出します。スプレッドシートで編集し、CSVで保存して取り込みます。
+
+```bash
+npm run notes:import -- reports/notes.csv
+```
+
+変更内容と「購入ボタンが表示される／非表示になる」行を表示します（この段階ではファイルは変更しません）。問題なければ `--write` を付けて反映します。
+
+```bash
+npm run notes:import -- reports/notes.csv --write
+```
+
+- CSV の見出しは `id,mbti,loveType,loveTypeName,title,url,price,status,urlVerified,verifiedAt,memo`。`id` 以外は省略でき、含まれる列・行だけを上書きします。
+- `urlVerified` は `true`／`false`（`1`・`0`、`済`・`未` も可）。`false`→`true` にした行は `verifiedAt` に当日の日付が入ります。
+- エラーが1件でもあれば、ファイルは変更しません。
+
+### 9-3. 注意
+
+- 公開前にURLだけ登録する場合は `"status": "url_registered"`（ボタンは出ません）。
+- 公開済みでも URL をまだ確認していない行（`urlVerified: false`）はボタンを出しません（検証で警告）。
+- `http://`・短縮URL・note以外のドメインはエラーで、その行は「有料記事準備中」になります（他の行には影響しません）。
+- 購入導線は **相手理解ページ下部**、**自己分析ページの「好きな人のタイプを選ぶ」枠**、**相性結果ページ（相手のタイプのnote）**に表示されます。
+- 購入ボタンのクリックは GA4 の `note_click` イベント（`note_id` = 固有ID、`type_id`、`source`、`price`）で、固有IDごとに計測します。GA4 の管理画面で `note_id` をイベントスコープのカスタムディメンションに登録してください。
+- サイト内のクリック数は**購入数ではありません**。購入数は note の販売データで確認します。
 
 ---
 
@@ -557,6 +609,8 @@ npm run content:validate
 | `loveTypeName が loveTypeCode と一致しません` | 名称の表記ゆれ。§4 の表記に合わせる |
 | `id / slug が mbti/loveTypeCode と一致しません` | id・slug・ファイル名・コードをそろえる |
 | `noteUrl の形式が正しくありません` | `https://note.com/ユーザー名/n/記事ID` の形式にする |
+| `[ENFP_LCRO] url の形式が正しくありません`（notes.json） | 同上。エラーの行は「有料記事準備中」になる |
+| `公開済みですが URL 未確認`（notes.json・警告） | URLを開いて確認後、`urlVerified` を `true` にする |
 | `画像ファイルが見つかりません`（警告） | `public/images/types/` にファイルを置くか、`imagePath` を修正。置くまでは代替イラスト表示 |
 | `未定義の見出しです` | §6-3／§6-4 の見出しと完全一致させる（全角・半角スペースに注意） |
 | `必須の見出しがありません` | 見出しが欠けている |
@@ -574,8 +628,6 @@ npm run content:validate
 | ファイル | 内容 |
 |---|---|
 | `content/types/enfp-lcro.json` | 完全な例（画像未配置→代替イラスト表示の確認） |
-| `content/types/infp-fcpe.json` | note 公開済み（購入ボタン表示の確認用・リンク先は実在しない） |
-| `content/types/intj-fape.json` | note URL登録済み（ボタン非表示の確認用） |
 | `content/types/estp-lape.json` | 基本データのみ（記事本文「準備中」の確認用） |
 | `content/articles/self/enfp-lcro.md` | 自己分析記事の完全な例 |
 | `content/articles/partner/enfp-lcro.md` | 相手理解記事の完全な例 |
@@ -596,7 +648,7 @@ npm run content:validate
 
 対象：ENFJ×ボス猫（id: ENFJ-LCRO / slug: enfj-lcro）
 作成物：
-1. content/types/enfj-lcro.json（§5。status は "produced"、noteStatus は "unproduced"）
+1. content/types/enfj-lcro.json（§5。status は "produced"）
 2. content/articles/self/enfj-lcro.md（§6-3 の9見出し。あるあるは10件の番号リスト）
 3. content/articles/partner/enfj-lcro.md（§6-4 の8見出し）
 

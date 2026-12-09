@@ -7,14 +7,16 @@ import fs from "node:fs";
 import path from "node:path";
 import { ROOT, scanContent, TYPE_MASTER, publicExists, C } from "./lib";
 import { ARTICLE_STATUSES, ARTICLE_STATUS_LABEL, NOTE_STATUSES, NOTE_STATUS_LABEL, type ArticleStatus, type NoteStatus } from "../config/status";
-import { isValidNoteUrl } from "../src/lib/content/validate";
+import { isNotePurchasable } from "../src/lib/notes";
+import { noteIdOf } from "../src/lib/master";
 
-const { types, articles } = scanContent();
+const { types, articles, notes } = scanContent();
 
 const rows = TYPE_MASTER.map((m) => {
   const t = types.get(m.slug);
   const status: ArticleStatus = t?.status ?? "unproduced";
-  const noteStatus: NoteStatus = t?.noteStatus ?? "unproduced";
+  const n = notes.get(noteIdOf(m.id));
+  const noteStatus: NoteStatus = n?.status ?? "unproduced";
   const image = t?.imagePath ? publicExists(t.imagePath) : publicExists(`/images/types/${m.slug}.webp`);
   const self = articles.self.has(m.slug);
   const partner = articles.partner.has(m.slug);
@@ -29,7 +31,10 @@ const rows = TYPE_MASTER.map((m) => {
     partner,
     image,
     noteStatus,
-    noteUrl: t?.noteUrl && isValidNoteUrl(t.noteUrl) ? t.noteUrl : "",
+    noteId: noteIdOf(m.id),
+    noteUrl: n?.url ?? "",
+    noteVerified: !!n?.urlVerified,
+    noteButton: !!n && isNotePurchasable(n),
     sample: !!t?.isSample,
     complete: !!t && self && partner && (status === "reviewed" || status === "published"),
     updatedAt: t?.updatedAt ?? "",
@@ -57,15 +62,16 @@ md.push("### 無料記事のステータス", "", "| ステータス | 件数 |"
 for (const s of ARTICLE_STATUSES) md.push(`| ${ARTICLE_STATUS_LABEL[s]}（${s}） | ${count(real, (r) => r.status === s)} |`);
 md.push("", "### 有料noteのステータス", "", "| ステータス | 件数 |", "|---|---|");
 for (const s of NOTE_STATUSES) md.push(`| ${NOTE_STATUS_LABEL[s]}（${s}） | ${count(real, (r) => r.noteStatus === s)} |`);
-md.push("", "## 一覧", "", "| No | ID | タイプ | データ | 無料記事 | 自己 | 相手 | 画像 | note | 備考 |", "|---|---|---|---|---|---|---|---|---|---|");
+md.push(`| うち購入ボタン表示中（公開済み・URL確認済み） | ${count(real, (r) => r.noteButton)} |`);
+md.push("", "## 一覧", "", "| No | ID | タイプ | データ | 無料記事 | 自己 | 相手 | 画像 | note | 購入ボタン | 備考 |", "|---|---|---|---|---|---|---|---|---|---|---|");
 const o = (b: boolean) => (b ? "○" : "－");
 for (const r of rows) {
-  md.push(`| ${r.no} | ${r.id} | ${r.label} | ${o(r.data)} | ${ARTICLE_STATUS_LABEL[r.status]} | ${o(r.self)} | ${o(r.partner)} | ${o(r.image)} | ${NOTE_STATUS_LABEL[r.noteStatus]} | ${r.sample ? "サンプル" : r.complete ? "完成" : ""} |`);
+  md.push(`| ${r.no} | ${r.id} | ${r.label} | ${o(r.data)} | ${ARTICLE_STATUS_LABEL[r.status]} | ${o(r.self)} | ${o(r.partner)} | ${o(r.image)} | ${NOTE_STATUS_LABEL[r.noteStatus]} | ${o(r.noteButton)} | ${r.sample ? "サンプル" : r.complete ? "完成" : ""} |`);
 }
 
-const csvHeader = ["no", "id", "slug", "label", "data", "status", "self_article", "partner_article", "image", "note_status", "note_url", "sample", "complete", "updated_at"];
+const csvHeader = ["no", "id", "slug", "label", "data", "status", "self_article", "partner_article", "image", "note_id", "note_status", "note_url", "note_url_verified", "note_button", "sample", "complete", "updated_at"];
 const csv = [csvHeader.join(",")]
-  .concat(rows.map((r) => [r.no, r.id, r.slug, r.label, r.data, r.status, r.self, r.partner, r.image, r.noteStatus, r.noteUrl, r.sample, r.complete, r.updatedAt].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")))
+  .concat(rows.map((r) => [r.no, r.id, r.slug, r.label, r.data, r.status, r.self, r.partner, r.image, r.noteId, r.noteStatus, r.noteUrl, r.noteVerified, r.noteButton, r.sample, r.complete, r.updatedAt].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(",")))
   .join("\n");
 
 fs.mkdirSync(path.join(ROOT, "reports"), { recursive: true });

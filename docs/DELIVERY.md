@@ -34,7 +34,7 @@
 | 相性 | 円形スコアグラフ・レーダーチャート・項目別比較グラフ | `src/components/compat/ScoreRing.tsx`, `Charts.tsx` |
 | 相性 | シェア用縦長画像（1080×1920、ブラウザ内生成、保存・共有） | `src/components/compat/shareImage.ts` |
 | SNS | 共有（OS共有シート／X／LINE／URLコピー）、共有URLへのUTM自動付与、OGP | `src/components/ShareButtons.tsx`, `src/lib/seo.ts` |
-| note | 256件個別に URL・記事名・価格・公開状況を設定、公開済み＋正URLのみボタン表示、クリック計測 | `src/components/NoteCta.tsx` |
+| note | 管理データ1ファイルで256件を固有ID（`ENFP_LCRO` 形式）管理：タイトル・URL・価格（500円）・公開ステータス・URL確認済みフラグ。公開済み＋URL確認済み＋正しいURLのみ購入ボタン、それ以外は「有料記事準備中」。CSVでの一括更新（確認→反映）、固有IDごとのクリック計測 | `content/notes/notes.json`, `src/lib/notes.ts`, `src/components/NoteCta.tsx`, `scripts/notes.ts` |
 | コンテンツ | JSON・Markdown 管理、JSON Schema、ビルド時検証 | `content/`, `schemas/`, `src/lib/content/` |
 | コンテンツ | 一括取り込み（重複ID・未登録タイプ・必須欠損・不正コード・画像・note URL・上書き確認） | `scripts/import-content.ts` |
 | コンテンツ | 制作状況一覧（完成／未完成／公開数、記事とnoteを別管理、MD・CSV出力） | `scripts/content-status.ts` |
@@ -55,9 +55,9 @@
 | 人気のMBTI／ラブタイプ／組み合わせ | `type_view` の `mbti` / `love_type` / `type_id`、`compat_check` の `pair` |
 | 自己分析・相手分析・相性チェックの利用回数 | `type_search`（mode）、`type_view`（mode）、`compat_check` |
 | シェア機能の利用回数 | `share`（method） |
-| noteへの遷移数・記事別遷移率 | `note_click`（type_id, source）÷ 同 type_id の `type_view` |
+| 購入ボタンのクリック数（固有IDごと） | `note_click` の `note_id`（例 `ENFP_LCRO`）。遷移率は ÷ 同 type_id の `type_view` |
 
-※ GA4 でカスタムディメンション（mode, mbti, love_type, type_id, pair, method, source）の登録が必要です。`note_click` は購入数ではありません。
+※ GA4 でカスタムディメンション（mode, mbti, love_type, type_id, note_id, pair, method, source）の登録が必要です。`note_click` は購入数ではありません。
 
 ## 3. テスト結果
 
@@ -68,9 +68,9 @@
 | コンテンツ検証 | `npm run content:validate` | タイプデータ256件・自己分析記事256件・相手理解記事256件、エラー0件・警告0件 |
 | 型チェック | `npm run typecheck` | 問題なし |
 | Lint | `npm run lint` | 問題なし |
-| ユニットテスト | `npm test` | 24件すべて成功（記事が全件揃ったため、テスト用の前提データを一時フォルダ内で調整） |
+| ユニットテスト | `npm test` | 30件すべて成功（note管理データの検証・購入ボタン表示条件を含む） |
 | ビルド | `npm run build` | 成功（526ページ生成） |
-| ブラウザ確認 | `npm run e2e` | 20項目すべて成功（`reports/e2e-result.txt`）。公開済みnoteが0件のため「購入ボタン表示」はユニットテストで確認 |
+| ブラウザ確認 | `npm run e2e` | 21項目すべて成功（`reports/e2e-result.txt`）。全256ページの購入導線が管理データと一致することを確認。購入ボタン表示とクリック計測（固有IDごとの `note_click`）は、一時的に1件を公開済みにしたビルドで確認（管理データは元に戻し済み） |
 
 ### 要件19「動作確認」との対応
 
