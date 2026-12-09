@@ -27,7 +27,7 @@ export function NoteCta({
     return (
       <section aria-label="もっと詳しく知りたい方へ" className="card bg-gradient-to-br from-white to-lavender-50 p-5 text-center">
         <p className="text-sm font-bold text-lavender-600">好きな相手について、もっと詳しく知りたい方へ</p>
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">
           {typeLabel}専用の解説note（脈ありサイン・LINE・デートなど）を準備中です。公開までもう少しお待ちください。
         </p>
       </section>
@@ -40,7 +40,7 @@ export function NoteCta({
       </div>
       <div className="p-5 text-center">
         <p className="text-base font-bold leading-snug">{note.title}</p>
-        <p className="mt-2 text-[13px] leading-relaxed text-ink-soft">
+        <p className="mt-2 text-[0.8125rem] leading-relaxed text-ink-soft">
           {typeLabel}の好きな人との恋を進めたい方向けに、脈ありのサイン・本命への態度・視線やしぐさ・LINE・デートなどを解説した{typeLabel}専用のnoteです。
           無料の分析だけでも十分に楽しめます。必要な方だけご覧ください。
         </p>
@@ -54,7 +54,7 @@ export function NoteCta({
         >
           noteで詳しく見る{note.price ? `（${note.price.toLocaleString()}円）` : ""}
         </a>
-        <p className="mt-2 text-[11px] text-ink-soft">外部サイト（note）に移動します。内容は恋愛の結果を保証するものではありません。</p>
+        <p className="mt-2 text-[0.75rem] text-ink-soft">外部サイト（note）に移動します。内容は恋愛の結果を保証するものではありません。</p>
       </div>
     </section>
   );

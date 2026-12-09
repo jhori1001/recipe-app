@@ -41,7 +41,7 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-lavender-100 opacity-70 blur-3xl" />
         <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-8 text-center sm:pt-12">
           <p className="chip mx-auto bg-white text-pink-600 ring-1 ring-pink-200">MBTI × ラブタイプ ｜ 全256タイプ</p>
-          <h1 className="mt-4 text-[26px] font-bold leading-snug tracking-wide text-ink min-[400px]:text-[28px] sm:text-4xl">
+          <h1 className="mt-4 text-[1.625rem] font-bold leading-snug tracking-wide text-ink min-[400px]:text-[1.75rem] sm:text-4xl">
             <span className="inline-block">自分を知る。</span>
             <span className="inline-block">好きな人を知る。</span>
             <br />
@@ -50,7 +50,7 @@ export default function Home() {
               <span className="inline-block">もっと知ろう。</span>
             </span>
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-[13px] leading-relaxed text-ink-soft sm:text-sm">
+          <p className="mx-auto mt-3 max-w-xl text-[0.8125rem] leading-relaxed text-ink-soft sm:text-sm">
             MBTIとラブタイプを選ぶだけ。あなたや好きな人の性格・恋愛傾向、2人の相性を無料でチェックできます。
           </p>
           <div className="mt-5 flex items-end justify-center gap-1 sm:gap-4" aria-hidden="true">
@@ -79,7 +79,7 @@ export default function Home() {
               <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-pink-400 text-sm font-bold text-white">{i + 1}</span>
               <div>
                 <p className="font-bold">{t}</p>
-                <p className="text-[13px] leading-relaxed text-ink-soft">{d}</p>
+                <p className="text-[0.8125rem] leading-relaxed text-ink-soft">{d}</p>
               </div>
             </li>
           ))}

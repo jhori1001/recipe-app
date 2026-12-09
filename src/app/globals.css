@@ -61,7 +61,8 @@
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
 
-html { -webkit-text-size-adjust: 100%; }
+/* 文字サイズの基準。rem 指定の文字・余白はすべてこの値に比例する（16px → 17px） */
+html { -webkit-text-size-adjust: 100%; font-size: 106.25%; }
 body {
   @apply bg-ivory text-ink antialiased;
   font-feature-settings: "palt";
@@ -87,7 +88,7 @@ body {
   @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold;
 }
 
-.prose-article { @apply text-[15px] leading-[1.95] text-ink sm:text-base; }
+.prose-article { @apply text-[0.9375rem] leading-[1.95] text-ink sm:text-base; }
 .prose-article p { @apply my-3; }
 .prose-article ul { @apply my-3 list-none space-y-2 pl-0; }
 .prose-article ul > li { @apply relative pl-6; }

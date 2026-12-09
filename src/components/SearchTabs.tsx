@@ -84,7 +84,7 @@ export function SearchTabs({ initialTab = "self" }: { initialTab?: Tab }) {
             aria-selected={tab === t.key}
             aria-controls={`${uid}-panel`}
             onClick={() => setTab(t.key)}
-            className={`flex min-h-14 flex-col items-center justify-center rounded-2xl px-1 py-2 text-[11px] font-bold leading-tight transition min-[400px]:text-xs sm:flex-row sm:gap-1.5 sm:text-sm ${
+            className={`flex min-h-14 flex-col items-center justify-center rounded-2xl px-1 py-2 text-[0.75rem] font-bold leading-tight transition min-[400px]:text-xs sm:flex-row sm:gap-1.5 sm:text-sm ${
               tab === t.key ? "bg-white text-pink-600 shadow-sm ring-1 ring-pink-200" : "text-ink-soft hover:bg-white/60"
             }`}
           >
@@ -119,7 +119,7 @@ export function SearchTabs({ initialTab = "self" }: { initialTab?: Tab }) {
             <TypeSelect idPrefix={`${uid}-partner`} label="相手" mbti={pMbti} love={pLove} onMbti={setPMbti} onLove={setPLove} />
           </div>
         )}
-        <button type="button" onClick={go} disabled={!ready} className="btn-primary w-full text-[15px] sm:text-base">
+        <button type="button" onClick={go} disabled={!ready} className="btn-primary w-full text-[0.9375rem] sm:text-base">
           {buttonLabel}
         </button>
         {!ready && <p className="-mt-2 text-center text-xs text-ink-soft">タイプを選ぶとボタンが押せるようになります</p>}

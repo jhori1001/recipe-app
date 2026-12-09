@@ -30,12 +30,15 @@ export const MBTI_GROUPS: Record<MbtiGroupKey, MbtiGroup> = {
   SP: { key: "SP", label: "探検家グループ（SP）", colorName: "イエロー", color: { main: "#f6cf6b", soft: "#fff6dc", text: "#8a6510" } },
 };
 
-/** 各タイプの短い呼び名（本サイト独自の表現） */
+/**
+ * 各タイプの短い呼び名。日本で広く使われている呼び名（16Personalities の日本語名）に合わせている。
+ * ※ 16Personalities（NERIS Analytics）の名称のため、一般公開前に利用条件の確認が必要。
+ */
 export const MBTI_NICKNAMES: Record<MbtiCode, string> = {
-  INTJ: "戦略家タイプ", INTP: "探究者タイプ", ENTJ: "統率者タイプ", ENTP: "発明家タイプ",
-  INFJ: "洞察者タイプ", INFP: "夢想家タイプ", ENFJ: "応援者タイプ", ENFP: "冒険者タイプ",
-  ISTJ: "誠実家タイプ", ISFJ: "守り手タイプ", ESTJ: "まとめ役タイプ", ESFJ: "世話役タイプ",
-  ISTP: "職人タイプ", ISFP: "アーティストタイプ", ESTP: "行動派タイプ", ESFP: "エンターテイナータイプ",
+  INTJ: "建築家", INTP: "論理学者", ENTJ: "指揮官", ENTP: "討論者",
+  INFJ: "提唱者", INFP: "仲介者", ENFJ: "主人公", ENFP: "運動家",
+  ISTJ: "管理者", ISFJ: "擁護者", ESTJ: "幹部", ESFJ: "領事",
+  ISTP: "巨匠", ISFP: "冒険家", ESTP: "起業家", ESFP: "エンターテイナー",
 };
 
 export function isMbtiCode(v: string): v is MbtiCode {

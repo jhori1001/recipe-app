@@ -110,7 +110,7 @@ export function CompatForm() {
                   </label>
                 ))}
               </div>
-              {source === "guess" && <p className="mt-2 text-[11px] text-ink-soft">推測で入力した回答は、結果画面で「推測」と表示されます。実際の相手の気持ちとは異なる場合があります。</p>}
+              {source === "guess" && <p className="mt-2 text-[0.75rem] text-ink-soft">推測で入力した回答は、結果画面で「推測」と表示されます。実際の相手の気持ちとは異なる場合があります。</p>}
             </fieldset>
             {DETAILED_QUESTIONS.map((q, i) => (
               <div key={q.key} className="border-t border-pink-100 pt-5 first:border-0 first:pt-0">
@@ -118,7 +118,7 @@ export function CompatForm() {
                   <span className="mr-1.5 text-pink-400">Q{i + 1}.</span>
                   {q.label}
                 </p>
-                <p className="mt-0.5 text-[13px] text-ink-soft">{q.question}</p>
+                <p className="mt-0.5 text-[0.8125rem] text-ink-soft">{q.question}</p>
                 <div className="mt-3 grid gap-4 sm:grid-cols-2">
                   <AnswerScale name={`sa-${q.key}`} legend="あなたの回答" value={selfAns[i]} onChange={(v) => setSelfAns((a) => setAt(a, i, v))} anchors={q.anchors} />
                   <AnswerScale
@@ -140,7 +140,7 @@ export function CompatForm() {
         2人の相性をチェックする（無料）
       </button>
       {!ready && <p className="-mt-3 text-center text-xs text-ink-soft">2人のタイプを選ぶとチェックできます</p>}
-      <p className="text-center text-[11px] text-ink-soft">入力内容はサーバーに送信されず、ブラウザ内だけで計算されます。</p>
+      <p className="text-center text-[0.75rem] text-ink-soft">入力内容はサーバーに送信されず、ブラウザ内だけで計算されます。</p>
     </form>
   );
 }

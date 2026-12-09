@@ -14,11 +14,11 @@ export function TypeCard({ t, href }: { t: TypeSummary; href?: string }) {
       <div className="mt-2 flex flex-wrap items-center justify-center gap-1">
         <MbtiBadge mbti={t.mbti} />
       </div>
-      <p className="mt-1 text-[13px] font-bold leading-snug">{t.loveTypeName}</p>
+      <p className="mt-1 text-[0.8125rem] font-bold leading-snug">{t.loveTypeName}</p>
       {t.displayable ? (
-        <p className={`mt-1 line-clamp-2 text-[11px] leading-snug ${g.text}`}>{t.catchCopy}</p>
+        <p className={`mt-1 line-clamp-2 text-[0.75rem] leading-snug ${g.text}`}>{t.catchCopy}</p>
       ) : (
-        <p className="mt-1 text-[11px] text-ink-soft">記事準備中</p>
+        <p className="mt-1 text-[0.75rem] text-ink-soft">記事準備中</p>
       )}
     </Link>
   );

@@ -11,6 +11,13 @@ export const metadata = buildMetadata({
   path: "/types/",
 });
 
+/** 長いラブタイプ名を、単語の区切りでだけ折り返すための区切り位置 */
+const NAME_BREAKS = ["ツンデレ", "カリスマ", "パーフェクト", "キャプテン", "ロマンス", "ちゃっかり", "恋愛", "不思議", "敏腕"];
+function splitName(name: string): string[] {
+  const head = NAME_BREAKS.find((b) => name.startsWith(b) && name.length > b.length);
+  return head ? [head, name.slice(head.length)] : [name];
+}
+
 export default function TypesPage() {
   const all = getAllSummaries();
   const readyCount = all.filter((s) => s.displayable).length;
@@ -42,17 +49,24 @@ export default function TypesPage() {
                   <span className={`text-lg font-bold ${g.text}`}>{m}</span>
                   <span className="text-xs text-ink-soft">{MBTI_NICKNAMES[m]}</span>
                 </h2>
-                <ul className="grid grid-cols-2 gap-1.5 p-3 min-[400px]:grid-cols-3 sm:grid-cols-4 lg:grid-cols-8">
+                <ul className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-4 sm:p-4">
                   {items.map((t) => (
                     <li key={t.slug}>
                       <Link
                         href={`/types/${t.slug}/`}
-                        className={`flex min-h-11 items-center justify-center rounded-2xl px-2 py-1.5 text-center text-[12px] font-bold leading-tight transition hover:bg-pink-50 ${
+                        className={`flex h-full min-h-14 flex-col items-center justify-center rounded-2xl px-3 py-2 text-center leading-snug transition hover:bg-pink-50 ${
                           t.displayable ? "bg-pink-50/60 text-pink-700 ring-1 ring-pink-200" : "bg-ivory text-ink-soft"
                         }`}
                       >
-                        {t.displayable && <span className="mr-0.5" aria-label="記事あり">♡</span>}
-                        {t.loveTypeName}
+                        <span className="text-sm font-bold break-keep sm:text-[0.9375rem]">
+                          {splitName(t.loveTypeName).map((part, i) => (
+                            <span key={i}>{i > 0 && <wbr />}{part}</span>
+                          ))}
+                        </span>
+                        <span className="mt-0.5 text-xs font-medium tracking-wider text-ink-soft">
+                          {t.displayable && <span className="mr-1 text-pink-400" aria-label="記事あり">♡</span>}
+                          {t.loveTypeCode}
+                        </span>
                       </Link>
                     </li>
                   ))}

@@ -36,12 +36,12 @@ export function AnswerScale({
           </label>
         ))}
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-ink-soft">
+      <div className="mt-1 flex justify-between text-[0.75rem] text-ink-soft">
         <span>{anchors[0]}</span>
         <span>{anchors[1]}</span>
       </div>
       {value != null && (
-        <button type="button" onClick={() => onChange(null)} className="mt-1 text-[11px] text-ink-soft underline">
+        <button type="button" onClick={() => onChange(null)} className="mt-1 text-[0.75rem] text-ink-soft underline">
           未回答に戻す
         </button>
       )}

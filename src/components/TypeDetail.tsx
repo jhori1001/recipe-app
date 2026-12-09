@@ -64,7 +64,7 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
         )}
 
         {/* モード切替 */}
-        <div className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-pink-50 p-1 text-[13px] font-bold" role="tablist" aria-label="表示モード">
+        <div className="mb-4 grid grid-cols-2 gap-1 rounded-full bg-pink-50 p-1 text-[0.8125rem] font-bold" role="tablist" aria-label="表示モード">
           {(["self", "partner"] as const).map((m) => (
             <Link
               key={m}
@@ -97,14 +97,14 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
           </div>
           <div className="px-5 pb-6 pt-4">
             <p className="text-xs font-bold text-pink-500">{MODE_LABEL[mode]}</p>
-            <h1 className="mt-1 text-[22px] font-bold leading-snug sm:text-[26px]">
+            <h1 className="mt-1 text-[1.375rem] font-bold leading-snug sm:text-[1.625rem]">
               {mode === "partner" ? `好きな人が${master.label}なら` : `${master.label}の性格と恋愛傾向`}
             </h1>
             {view.displayable && content?.catchCopy && (
-              <p className={`mt-2 text-[15px] font-bold ${g.text}`}>「{content.catchCopy}」</p>
+              <p className={`mt-2 text-[0.9375rem] font-bold ${g.text}`}>「{content.catchCopy}」</p>
             )}
             {view.displayable && (content?.summary || content?.description) && (
-              <p className="mx-auto mt-3 max-w-xl text-left text-[14px] leading-relaxed text-ink-soft sm:text-center">
+              <p className="mx-auto mt-3 max-w-xl text-left text-[0.875rem] leading-relaxed text-ink-soft sm:text-center">
                 {content.summary ?? content.description}
               </p>
             )}
@@ -145,7 +145,7 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
             {facts.map((f) => (
               <div key={f.title} className="card p-4">
                 <h2 className="text-sm font-bold text-pink-600">{f.title}</h2>
-                <ul className="mt-2 space-y-1 text-[14px]">
+                <ul className="mt-2 space-y-1 text-[0.875rem]">
                   {f.items!.map((i) => (
                     <li key={i} className="flex gap-1.5"><span className="text-pink-300" aria-hidden="true">♡</span>{i}</li>
                   ))}
@@ -161,7 +161,7 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
               <>
                 <nav aria-label="目次" className="card mt-5 p-4">
                   <p className="text-sm font-bold text-ink">もくじ</p>
-                  <ol className="mt-2 grid gap-1 text-[13px] sm:grid-cols-2">
+                  <ol className="mt-2 grid gap-1 text-[0.8125rem] sm:grid-cols-2">
                     {article.sections.map((s, i) => (
                       <li key={s.key}>
                         <a href={`#${s.key}`} className="flex gap-1.5 rounded-xl px-2 py-1 text-ink-soft hover:bg-pink-50 hover:text-pink-600">
@@ -203,7 +203,7 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
         <section className="mt-8 space-y-4" aria-label="次にできること">
           <div className="card bg-gradient-to-br from-pink-50 to-lavender-50 p-5 text-center">
             <p className="text-base font-bold">{who === "あなた" ? "好きな人との相性もチェック" : "あなたとの相性もチェック"}</p>
-            <p className="mt-1 text-[13px] text-ink-soft">2人の共通点や、すれ違いやすい場面がわかります</p>
+            <p className="mt-1 text-[0.8125rem] text-ink-soft">2人の共通点や、すれ違いやすい場面がわかります</p>
             <Link
               href={`/compatibility/?${mode === "self" ? "self" : "partner"}=${master.slug}`}
               className="btn-primary mt-3 w-full sm:w-auto"

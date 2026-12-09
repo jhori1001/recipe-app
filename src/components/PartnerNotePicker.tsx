@@ -18,7 +18,7 @@ export function PartnerNotePicker({ notes }: { notes: Record<string, NoteLink> }
   return (
     <section aria-label="好きな人のタイプを選ぶ" className="card p-5 sm:p-6">
       <p className="text-center text-base font-bold">好きな人のこともチェックしよう</p>
-      <p className="mt-1 text-center text-[13px] text-ink-soft">好きな人のタイプを選ぶと、その人の恋愛傾向と専用の解説noteを見られます</p>
+      <p className="mt-1 text-center text-[0.8125rem] text-ink-soft">好きな人のタイプを選ぶと、その人の恋愛傾向と専用の解説noteを見られます</p>
       <div className="mt-4">
         <TypeSelect idPrefix="pnp" label="相手" mbti={mbti} love={love} onMbti={setMbti} onLove={setLove} />
       </div>

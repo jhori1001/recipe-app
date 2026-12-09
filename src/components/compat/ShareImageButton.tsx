@@ -56,7 +56,7 @@ export function ShareImageButton({ input, itemId }: { input: ShareImageInput; it
             <a href={url} download="koi-type-aisho.png" className="btn-primary">画像を保存</a>
             <button type="button" onClick={share} className="btn-secondary">画像をシェア</button>
           </div>
-          <p className="text-[11px] text-ink-soft">保存できない場合は、画像を長押しして保存してください（ストーリーズ向け縦長サイズ）</p>
+          <p className="text-[0.75rem] text-ink-soft">保存できない場合は、画像を長押しして保存してください（ストーリーズ向け縦長サイズ）</p>
         </div>
       )}
       {error && <p className="mt-2 text-xs text-pink-700">{error}</p>}

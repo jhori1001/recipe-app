@@ -94,7 +94,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
               x ? (
                 <div key={i} className="flex flex-col items-center">
                   <TypeIllustration mbti={x.m.mbti} loveTypeCode={x.m.loveTypeCode} image={x.s?.image} alt={`${x.m.label}のイラスト`} size={88} />
-                  <p className="mt-1 text-[11px] font-bold text-ink-soft">{x.who}</p>
+                  <p className="mt-1 text-[0.75rem] font-bold text-ink-soft">{x.who}</p>
                   <div className="mt-1 flex flex-wrap justify-center gap-1">
                     <MbtiBadge mbti={x.m.mbti} />
                     <LoveBadge name={x.m.loveTypeName} />
@@ -119,7 +119,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
               <ScoreRing value={detailed.overall} label={isGuess ? "価値観（推測含む）" : "価値観の回答"} size={96} color="#8fd4ae" track="#e7f7ee" />
             )}
           </div>
-          <p className="mx-auto mt-4 max-w-md rounded-2xl bg-ivory p-3 text-[12px] leading-relaxed text-ink-soft">
+          <p className="mx-auto mt-4 max-w-md rounded-2xl bg-ivory p-3 text-[0.75rem] leading-relaxed text-ink-soft">
             この数値は<strong className="text-ink">性格分類がどれだけ似ているか</strong>を表す参考指標です。恋愛の成功率や相手の気持ちを示すものではありません。
             似ていても違っていても、それぞれに良さがあります。
             <Link href="/method/" className="ml-1 font-bold text-pink-600 underline">計算方法</Link>
@@ -133,10 +133,10 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
           {quick.axes.map((a) => {
             const lbl = (p: string) => a.axis.poleLabels[a.axis.poles.indexOf(p)];
             return (
-              <li key={a.axis.key} className={`grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl px-3 py-2 text-center text-[12px] ${a.match ? "bg-pink-50" : "bg-ivory"}`}>
+              <li key={a.axis.key} className={`grid grid-cols-[1fr_auto_1fr] items-center gap-2 rounded-2xl px-3 py-2 text-center text-[0.75rem] ${a.match ? "bg-pink-50" : "bg-ivory"}`}>
                 <span className="font-bold">{lbl(a.selfPole)}</span>
                 <span className="flex min-w-20 flex-col items-center">
-                  <span className="text-[10px] text-ink-soft">{a.axis.source === "mbti" ? "MBTI" : "ラブタイプ"}・{a.axis.name}</span>
+                  <span className="text-[0.75rem] text-ink-soft">{a.axis.source === "mbti" ? "MBTI" : "ラブタイプ"}・{a.axis.name}</span>
                   <span className={`text-xs font-bold ${a.match ? "text-pink-600" : "text-lavender-600"}`}>{a.match ? "♡ 同じ" : "⇄ ちがう"}</span>
                 </span>
                 <span className="font-bold">{lbl(a.partnerPole)}</span>
@@ -150,7 +150,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
         <Section title="2人の共通点" emoji="🤝">
           <ul className="space-y-3">
             {explanation.commons.map((c) => (
-              <li key={c.axisName} className="text-[14px] leading-relaxed">
+              <li key={c.axisName} className="text-[0.875rem] leading-relaxed">
                 <span className="chip mb-1 bg-pink-50 text-pink-700">{c.axisName}</span>
                 <p>{c.text}</p>
               </li>
@@ -163,7 +163,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
         <Section title="違いを理解するための解説" emoji="🌈">
           <ul className="space-y-3">
             {explanation.differences.map((d) => (
-              <li key={d.axisName} className="text-[14px] leading-relaxed">
+              <li key={d.axisName} className="text-[0.875rem] leading-relaxed">
                 <span className="chip mb-1 bg-lavender-50 text-lavender-600">
                   {d.axisName}：あなた {d.selfLabel} ／ 相手 {d.partnerLabel}
                 </span>
@@ -177,24 +177,24 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
       <Section title="すれ違いが起きやすいかもしれない場面" emoji="💭">
         <ul className="space-y-3">
           {explanation.scenes.map((s) => (
-            <li key={s.id} className="rounded-2xl bg-ivory p-4 text-[14px] leading-relaxed">
+            <li key={s.id} className="rounded-2xl bg-ivory p-4 text-[0.875rem] leading-relaxed">
               <p className="font-bold text-ink">{s.title}</p>
               <p className="mt-1 text-ink-soft">{s.text}</p>
-              <p className="mt-2 rounded-xl bg-white p-2.5 text-[13px]"><span className="font-bold text-mint-600">ヒント：</span>{s.hint}</p>
+              <p className="mt-2 rounded-xl bg-white p-2.5 text-[0.8125rem]"><span className="font-bold text-mint-600">ヒント：</span>{s.hint}</p>
             </li>
           ))}
         </ul>
       </Section>
 
       <Section title="関係を深めるヒント" emoji="🌷">
-        <ul className="space-y-2 text-[14px] leading-relaxed">
+        <ul className="space-y-2 text-[0.875rem] leading-relaxed">
           {explanation.hints.map((h) => (
             <li key={h} className="flex gap-2"><span className="text-pink-400" aria-hidden="true">♡</span>{h}</li>
           ))}
         </ul>
         {[{ s: sSum, who: "あなた" }, { s: pSum, who: "相手" }].map(({ s, who }) =>
           s && s.compatibilityHints.length > 0 ? (
-            <div key={who} className="mt-4 rounded-2xl bg-mint-50 p-3 text-[13px]">
+            <div key={who} className="mt-4 rounded-2xl bg-mint-50 p-3 text-[0.8125rem]">
               <p className="font-bold text-mint-600">{who}（{s.label}）のタイプ分析より</p>
               <ul className="mt-1 space-y-1">
                 {s.compatibilityHints.map((h) => <li key={h}>・{h}</li>)}
@@ -224,7 +224,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
             <ItemScoreBars result={detailed} />
             <ul className="mt-2 space-y-2">
               {detailed.items.map((i) => (
-                <li key={i.question.key} className="rounded-2xl bg-ivory p-3 text-[13px] leading-relaxed">
+                <li key={i.question.key} className="rounded-2xl bg-ivory p-3 text-[0.8125rem] leading-relaxed">
                   <p className="font-bold">
                     {i.question.label}
                     <span className="ml-2 text-xs font-normal text-ink-soft">
@@ -241,7 +241,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
           </>
         ) : (
           <div className="text-center">
-            <p className="text-[13px] leading-relaxed text-ink-soft">
+            <p className="text-[0.8125rem] leading-relaxed text-ink-soft">
               「価値観・会話・距離感・愛情表現・会う頻度」の5項目に2人が答えると、レーダーチャートと項目別の比較グラフが表示されます。
             </p>
             <Link href={`/compatibility/?self=${self.slug}&partner=${partner.slug}&sa=_____`} className="btn-primary mt-3">

@@ -34,7 +34,7 @@ export function TypeIllustration({
         dangerouslySetInnerHTML={{ __html: illustrationSvg(mbti, loveTypeCode) }}
       />
       {showPendingLabel && (
-        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-2 py-0.5 text-[10px] font-bold text-ink-soft ring-1 ring-pink-100">
+        <span className="absolute -bottom-1 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-white/95 px-2 py-0.5 text-[0.75rem] font-bold text-ink-soft ring-1 ring-pink-100">
           イラスト準備中
         </span>
       )}
