@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESFP-LAPE",
+  "slug": "esfp-lape",
+  "mbti": "ESFP",
+  "loveTypeCode": "LAPE",
+  "loveTypeName": "キャプテンライオン",
+  "title": "ESFP×キャプテンライオンの性格と恋愛傾向",
+  "description": "ESFP×キャプテンライオンは、明るいエネルギーで周りを鼓舞し、大切な人を全力で守り抜く頼もしいタイプ。あたたかく熱い恋愛観を考察します。",
+  "catchCopy": "明るいエネルギーで、恋人を守り抜く",
+  "summary": "明るくパワフルで、周りを元気づけながら引っ張っていく人。恋愛では、恋人を楽しませるだけでなく、困ったときには先頭に立って守り抜きます。相手の愛情はどっしり受け止め、情熱的で誠実なので、一度決めた相手には、行動で何度でも愛を示し続けるタイプです。",
+  "coreTraits": [
+    "パワフル",
+    "明るい",
+    "頼もしい",
+    "情熱的",
+    "面倒見がいい"
+  ],
+  "relationshipValues": [
+    "恋人を守ること",
+    "一緒に笑って乗り越えること",
+    "誠実さ",
+    "あたたかい絆"
+  ],
+  "strengths": [
+    "恋人を元気づけられる",
+    "ピンチに強い",
+    "誠実で一途",
+    "行動で愛を示せる"
+  ],
+  "challenges": [
+    "背負いすぎて疲れる",
+    "弱音を見せない",
+    "守ろうとして過保護になる"
+  ],
+  "communicationTraits": [
+    "明るく力強い言葉",
+    "「任せて！」と言いがち",
+    "恋人を全力で応援する",
+    "弱音はほとんど言わない"
+  ],
+  "compatibilityHints": [
+    "守るだけでなく、ときには恋人に甘えて支えてもらってみて。",
+    "疲れているときは、元気なふりをせず素直に休んでみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ESFP-FCRE",
+  "slug": "esfp-fcre",
+  "mbti": "ESFP",
+  "loveTypeCode": "FCRE",
+  "loveTypeName": "ちゃっかりうさぎ",
+  "title": "ESFP×ちゃっかりうさぎの性格と恋愛傾向",
+  "description": "ESFP×ちゃっかりうさぎは、明るく愛嬌たっぷりで、好きな人の前ではちゃっかり甘えて可愛がられるタイプ。にぎやかで一途な恋愛観を考察します。",
+  "catchCopy": "愛嬌たっぷりに甘えて、ちゃっかり特等席",
+  "summary": "明るく愛嬌たっぷりで、どこにいても可愛がられる人。恋愛では相手にリードを任せ、好きな人の前ではちゃっかり甘えて、隣の特等席を確保します。現実的で誠実なので、甘え上手でも浮つかず、一度好きになった人とはにぎやかで安心できる関係を長く育てるタイプです。",
+  "coreTraits": [
+    "愛嬌がある",
+    "明るい",
+    "甘え上手",
+    "にぎやか",
+    "一途"
+  ],
+  "relationshipValues": [
+    "素直に甘えられること",
+    "にぎやかで楽しい日常",
+    "一途さ",
+    "安心感"
+  ],
+  "strengths": [
+    "可愛がられ上手",
+    "恋人を笑顔にできる",
+    "一途で浮つかない",
+    "感謝を素直に伝えられる"
+  ],
+  "challenges": [
+    "寂しがり",
+    "甘えが度を越しやすい",
+    "自分で決めるのが苦手"
+  ],
+  "communicationTraits": [
+    "明るくにぎやかな話し方",
+    "おねだりが上手",
+    "うれしいとすぐ伝える",
+    "寂しいと連絡が増える"
+  ],
+  "compatibilityHints": [
+    "甘えるだけでなく、恋人を甘やかす日もつくってみて。",
+    "寂しいときは、友達との予定も入れて気持ちを切り替えてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
