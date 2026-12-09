@@ -8,7 +8,8 @@ export const SITE = {
   catchCopy: ["自分を知る。好きな人を知る。", "2人の恋愛を、もっと知ろう。"],
   description:
     "MBTI16タイプ×ラブタイプ16タイプ、全256通りの組み合わせから、あなたや好きな人の性格・恋愛傾向・2人の相性を無料で分析できる独自考察サイトです。",
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000").replace(/\/$/, ""),
+  /** 公開URL。環境変数が無い場合、本番ビルドでは独自ドメイン、開発中は localhost */
+  url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://koi-type-lab.com" : "http://localhost:3000")).replace(/\/$/, ""),
   locale: "ja_JP",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",

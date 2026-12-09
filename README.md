@@ -93,12 +93,23 @@ Cloudflare ダッシュボード → Workers & Pages → 作成 → Pages → �
 
 | 変数 | 値 | 意味 |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `https://<プロジェクト名>.pages.dev`（独自ドメインならそのURL） | canonical・OGP・サイトマップのURL |
+| `NEXT_PUBLIC_SITE_URL` | `https://koi-type-lab.com`（未設定でも本番ビルドではこの値） | canonical・OGP・サイトマップ・シェア画像のURL |
 | `NEXT_PUBLIC_SHOW_DRAFTS` | `true` | 確認前（`produced`）の記事も表示する。人による確認が済んだら外す |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | 設定しない | 未設定の間は全ページ noindex・robots.txt で全拒否（検索に出ない） |
 | `NEXT_PUBLIC_GA_ID` | 任意 | GA4 の測定ID |
 
 > URLを知っている人は誰でも閲覧できます。検索エンジンに載せる（`NEXT_PUBLIC_ALLOW_INDEXING=true`）のは、MBTI・ラブタイプの名称の権利確認が済んでからにしてください。
+
+### 独自ドメイン（koi-type-lab.com）
+
+ドメインはムームードメインで取得し、DNS は Cloudflare で管理します。
+
+1. Cloudflare →「ドメインを追加」→ `koi-type-lab.com`（Free プラン）→ 表示された2つのネームサーバーを控える
+2. ムームー → ドメイン管理 → ネームサーバ設定変更 →「GMOペパボ以外のネームサーバを使用する」→ 1 の2つを入力（反映まで数時間〜1日）
+3. Cloudflare → Workers & Pages → プロジェクト → カスタムドメイン → `koi-type-lab.com` と `www.koi-type-lab.com` を追加
+4. （任意）`www` 付きを `koi-type-lab.com` へ転送：Cloudflare → `koi-type-lab.com` → ルール → リダイレクトルール
+
+サイト側の URL（canonical・OGP・サイトマップ・シェア画像）は、本番ビルドでは自動で `https://koi-type-lab.com` になります（`NEXT_PUBLIC_SITE_URL` で上書き可）。
 
 ---
 
@@ -146,7 +157,7 @@ npm run content:status
 
 | 変数 | 既定 | 内容 |
 |---|---|---|
-| `NEXT_PUBLIC_SITE_URL` | `http://localhost:3000` | 公開URL（canonical・OGP・サイトマップ） |
+| `NEXT_PUBLIC_SITE_URL` | 本番ビルド `https://koi-type-lab.com`／開発中 `http://localhost:3000` | 公開URL（canonical・OGP・サイトマップ・シェア画像） |
 | `NEXT_PUBLIC_GA_ID` | なし | GA4 測定ID（例 `G-XXXXXXX`）。未設定なら計測スクリプトを読み込まない |
 | `NEXT_PUBLIC_GSC_VERIFICATION` | なし | Search Console の所有権確認（HTMLタグ方式の content 値） |
 | `NEXT_PUBLIC_ALLOW_INDEXING` | `false` | `true` で検索エンジンへの登録を許可。**権利確認が終わるまで false** |
