@@ -77,6 +77,31 @@ npm run check
 
 ---
 
+## Cloudflare Pages への載せ方
+
+Cloudflare ダッシュボード → Workers & Pages → 作成 → Pages → 「Git に接続」で、このリポジトリを選びます。
+
+| 項目 | 値 |
+|---|---|
+| 本番ブランチ | サイトを置くブランチ（例 `main`） |
+| フレームワーク プリセット | なし（None） |
+| ビルドコマンド | `npm run build` |
+| ビルド出力ディレクトリ | `out` |
+| Node.js | `.node-version`（22）で自動指定 |
+
+環境変数（設定 → 変数とシークレット）：
+
+| 変数 | 値 | 意味 |
+|---|---|---|
+| `NEXT_PUBLIC_SITE_URL` | `https://<プロジェクト名>.pages.dev`（独自ドメインならそのURL） | canonical・OGP・サイトマップのURL |
+| `NEXT_PUBLIC_SHOW_DRAFTS` | `true` | 確認前（`produced`）の記事も表示する。人による確認が済んだら外す |
+| `NEXT_PUBLIC_ALLOW_INDEXING` | 設定しない | 未設定の間は全ページ noindex・robots.txt で全拒否（検索に出ない） |
+| `NEXT_PUBLIC_GA_ID` | 任意 | GA4 の測定ID |
+
+> URLを知っている人は誰でも閲覧できます。検索エンジンに載せる（`NEXT_PUBLIC_ALLOW_INDEXING=true`）のは、MBTI・ラブタイプの名称の権利確認が済んでからにしてください。
+
+---
+
 ## 記事の追加方法
 
 詳細は [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)。概要：
