@@ -4,7 +4,12 @@
 
 MBTI 16タイプ × ラブタイプ 16タイプ＝**全256通り**の性格・恋愛タイプ分析と、**全65,536通り**の相性チェックを無料で提供するWebサービスの基盤（MVP）です。
 
-- システム（このリポジトリ）とコンテンツ（ChatGPTで制作）を完全に分離しています。
+- システム（このリポジトリ）とコンテンツ（JSON / Markdown）を分離しています。
+- **役割分担**
+  - Claude Code：Webサイト（システム）と、全256通りの**無料分析記事**（タイプデータ・自己分析・相手理解）
+  - ChatGPT：256件の**有料note記事**とそのサムネイル
+  - サイトで管理するのは、各noteの URL・タイトル・価格・公開状況のみ。未公開またはURL未登録のnoteは購入ボタンを表示しません。
+- 無料分析は性格分類をもとにした**編集上の考察**です。相性の数値は性格分類の一致度であり、恋愛の成功率ではありません。
 - 記事データ（JSON / Markdown）を追加するだけでサイトに反映されます。仕様は **[CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)** を参照。
 
 > ⚠️ **公開前の注意**：MBTI・ラブタイプの名称・商標の商用利用条件を確認するまでは**ローカル開発用**です。一般公開しないでください（既定で全ページ noindex・robots.txt で全拒否）。
@@ -76,7 +81,7 @@ npm run check
 
 詳細は [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)。概要：
 
-1. ChatGPT に CONTENT_SCHEMA.md を渡し、`{slug}.json`・記事 Markdown を作ってもらう（依頼テンプレートは §16）。
+1. CONTENT_SCHEMA.md に従って `{slug}.json`・記事 Markdown を用意する（全256通りは制作済み。改稿や差し替え時の手順です）。
 2. 受け取ったファイルを任意のフォルダ（例 `inbox/`）に置く。
 3. 確認：
 
@@ -181,7 +186,7 @@ reports/             制作状況一覧・E2E結果（自動生成）
 
 ## ドキュメント
 
-- [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md) — コンテンツデータ仕様（ChatGPT向けの正式基準）
+- [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md) — コンテンツデータ仕様（記事・データの正式基準）
 - [docs/COMPATIBILITY_LOGIC.md](docs/COMPATIBILITY_LOGIC.md) — 相性分析ロジック仕様
 - [docs/DELIVERY.md](docs/DELIVERY.md) — 実装済み／未実装機能・テスト結果・今後の課題・公開前チェックリスト
 - [docs/TYPE_CODES.md](docs/TYPE_CODES.md) — 全256通りのID・slug一覧
