@@ -46,8 +46,8 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
   const quick = useMemo(() => (self && partner ? computeQuick(self, partner) : null), [self, partner]);
   const explanation = useMemo(() => (quick ? explainQuick(quick) : null), [quick]);
   const detailed = useMemo(
-    () => (sa || pa ? computeDetailed(decodeAnswers(sa), decodeAnswers(pa), partnerSource) : null),
-    [sa, pa, partnerSource],
+    () => (sa || pa ? computeDetailed(decodeAnswers(sa), decodeAnswers(pa), partnerSource, self && partner ? { self, partner } : undefined) : null),
+    [sa, pa, partnerSource, self, partner],
   );
 
   useEffect(() => {

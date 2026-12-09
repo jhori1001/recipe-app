@@ -5,7 +5,7 @@ import { computeDetailed, itemScore, encodeAnswers, decodeAnswers, type Answer }
 import { explainQuick, detailedComment } from "@/lib/compatibility/explain";
 
 describe("簡易相性チェック（全65,536通り）", () => {
-  it("全組み合わせで計算でき、0〜100の範囲・入れ替えで不変・式どおり", () => {
+  it("全組み合わせで計算でき、範囲内の整数・入れ替えで不変", { timeout: 60000 }, () => {
     let n = 0;
     for (const a of TYPE_MASTER) {
       for (const b of TYPE_MASTER) {
@@ -17,7 +17,9 @@ describe("簡易相性チェック（全65,536通り）", () => {
         expect(r.mbti).toBeLessThanOrEqual(100);
         expect(r.love).toBeGreaterThanOrEqual(0);
         expect(r.love).toBeLessThanOrEqual(100);
-        expect(r.overall).toBe((r.matchCount / 8) * 100);
+        expect(Number.isInteger(r.overall)).toBe(true);
+        expect(r.overall).toBeGreaterThanOrEqual(30);
+        expect(r.overall).toBeLessThanOrEqual(90);
         expect(r.matchCount).toBe(r.mbtiMatchCount + r.loveMatchCount);
         expect(r2.overall).toBe(r.overall);
         expect(r2.mbti).toBe(r.mbti);
@@ -34,11 +36,25 @@ describe("簡易相性チェック（全65,536通り）", () => {
     expect(JSON.stringify(explainQuick(computeQuick(a, b)))).toBe(JSON.stringify(explainQuick(computeQuick(a, b))));
   });
 
-  it("同タイプは8軸一致、正反対は0軸一致", () => {
-    const enfpLcro = TYPE_MASTER.find((t) => t.id === "ENFP-LCRO")!;
-    const istjFape = TYPE_MASTER.find((t) => t.id === "ISTJ-FAPE")!;
-    expect(computeQuick(enfpLcro, enfpLcro).overall).toBe(100);
-    expect(computeQuick(enfpLcro, istjFape).overall).toBe(0);
+  it("同タイプでも100%にならず、正反対でも0%にならない（重み付きの近さ）", () => {
+    const g = (id: string) => TYPE_MASTER.find((t) => t.id === id)!;
+    const same = computeQuick(g("ENFP-LCRO"), g("ENFP-LCRO"));
+    expect(same.matchCount).toBe(8);
+    expect(same.overall).toBe(90);
+    const opposite = computeQuick(g("ENFP-LCRO"), g("ISTJ-FAPE"));
+    expect(opposite.matchCount).toBe(0);
+    expect(opposite.overall).toBe(30);
+    // ものの見方（N）だけ一致：(1.2×0.9 + 7.2×0.3) ÷ 8.4 = 38.6 → 39
+    const r = computeQuick(g("ENFP-LCRO"), g("INTJ-FAPE"));
+    expect(r.overall).toBe(39);
+    expect(r.mbti).toBe(47);
+    expect(r.love).toBe(30);
+  });
+
+  it("値がきめ細かく分かれる（切りのいい数字ばかりにならない）", { timeout: 30000 }, () => {
+    const values = new Set<number>();
+    for (const a of TYPE_MASTER) for (const b of TYPE_MASTER) values.add(computeQuick(a, b).overall);
+    expect(values.size).toBeGreaterThan(30);
   });
 
   it("全組み合わせで解説文が生成でき、場面が必ず1件以上ある", () => {
@@ -55,16 +71,28 @@ describe("簡易相性チェック（全65,536通り）", () => {
 });
 
 describe("詳細相性チェック", () => {
-  it("項目別一致度 = 100×(1−|差|÷4)", () => {
-    expect(itemScore(1, 5)).toBe(0);
-    expect(itemScore(2, 4)).toBe(50);
-    expect(itemScore(3, 4)).toBe(75);
-    expect(itemScore(5, 5)).toBe(100);
+  it("項目別一致度：回答の近さ（＋関連する分類軸の近さ2割）", () => {
+    expect(itemScore(1, 5)).toBe(15);
+    expect(itemScore(2, 4)).toBe(58);
+    expect(itemScore(3, 4)).toBe(80);
+    expect(itemScore(5, 5)).toBe(96);
+    expect(itemScore(5, 5, 0.9)).toBe(95); // 0.8×0.96 + 0.2×0.9
+    expect(itemScore(5, 5, 0.3)).toBe(83); // 0.8×0.96 + 0.2×0.3
     for (const a of [1, 2, 3, 4, 5] as const) for (const b of [1, 2, 3, 4, 5] as const) {
       expect(itemScore(a, b)).toBe(itemScore(b, a));
-      expect(itemScore(a, b)).toBeGreaterThanOrEqual(0);
-      expect(itemScore(a, b)).toBeLessThanOrEqual(100);
+      expect(itemScore(a, b)).toBeGreaterThan(0);
+      expect(itemScore(a, b)).toBeLessThan(100);
     }
+  });
+
+  it("2人のタイプを渡すと、関連する分類軸の近さが反映され、入れ替えても同じ", () => {
+    const g = (id: string) => TYPE_MASTER.find((t) => t.id === id)!;
+    const [e, i] = [g("ENFP-LCRO"), g("INTJ-FAPE")];
+    const r = computeDetailed([3, 3, 3, 3, 3], [3, 3, 3, 3, 3], "partner", { self: e, partner: i });
+    expect(r.items.map((x) => x.score)).toEqual([83, 89, 83, 83, 83]); // 会話のスタイルは N が一致
+    expect(r.overall).toBe(84);
+    const r2 = computeDetailed([3, 3, 3, 3, 3], [3, 3, 3, 3, 3], "partner", { self: i, partner: e });
+    expect(r2.items.map((x) => x.score)).toEqual(r.items.map((x) => x.score));
   });
 
   it("未回答は計算しない・0点扱いしない・総合は全項目回答時のみ", () => {
@@ -77,7 +105,7 @@ describe("詳細相性チェック", () => {
     expect(detailedComment(r.items[2])).toContain("未回答");
 
     const full = computeDetailed([1, 2, 3, 4, 5], [1, 2, 3, 4, 1]);
-    expect(full.overall).toBe((100 * 4 + 0) / 5);
+    expect(full.overall).toBe(Math.round((96 * 4 + 15) / 5));
   });
 
   it("推測回答は区別して保持される", () => {

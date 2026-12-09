@@ -12,7 +12,7 @@ PASS 自分のタイプをローカルストレージに保存
 PASS 好きな人を知りたい → /types/intj-fape/partner/ に遷移
 PASS note未公開のタイプでは購入ボタン非表示・「有料記事準備中」を表示
 PASS 保存した自分のタイプが自動入力される
-PASS 相性結果: ENFP-LCRO × ISTJ-FAPE = 8つの分類軸の一致度 0%
+PASS 相性結果: ENFP-LCRO × ISTJ-FAPE = 8つの分類軸の一致度 30%
 PASS シェア画像 1080×1920 を生成
 PASS 未回答項目があると総合一致度を表示しない
 PASS レーダーチャート・項目別グラフを表示
