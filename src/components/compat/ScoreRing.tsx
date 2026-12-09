@@ -33,6 +33,7 @@ export function ScoreRing({
           strokeLinecap="round"
           strokeDasharray={`${(v / 100) * c} ${c}`}
           transform="rotate(-90 50 50)"
+          className="ring-draw"
           style={{ transition: "stroke-dasharray .8s ease-out" }}
         />
         <text x="50" y="52" textAnchor="middle" fontSize="22" fontWeight="700" fill="#4a3b45">

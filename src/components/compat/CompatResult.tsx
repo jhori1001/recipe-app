@@ -101,7 +101,7 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
                   </div>
                 </div>
               ) : (
-                <span key={i} className="mt-8 text-3xl text-pink-300" aria-hidden="true">♡</span>
+                <span key={i} className="mt-8 animate-heartbeat text-3xl text-pink-300" aria-hidden="true">♡</span>
               ),
             )}
           </div>

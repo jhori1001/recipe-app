@@ -94,7 +94,7 @@ export function SearchTabs({ initialTab = "self" }: { initialTab?: Tab }) {
         ))}
       </div>
 
-      <div role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${tab}`} className="space-y-5 p-5 sm:p-7">
+      <div key={tab} role="tabpanel" id={`${uid}-panel`} aria-labelledby={`${uid}-tab-${tab}`} className="animate-fade-up space-y-5 p-5 sm:p-7">
         {(tab === "self" || tab === "compat") && (
           <div className="space-y-3">
             {tab === "compat" && <p className="text-sm font-bold text-pink-600">あなた</p>}
@@ -112,7 +112,7 @@ export function SearchTabs({ initialTab = "self" }: { initialTab?: Tab }) {
             </div>
           </div>
         )}
-        {tab === "compat" && <div className="text-center text-2xl text-pink-300" aria-hidden="true">♡</div>}
+        {tab === "compat" && <div className="mx-auto w-fit animate-heartbeat text-center text-2xl text-pink-300" aria-hidden="true">♡</div>}
         {(tab === "partner" || tab === "compat") && (
           <div className="space-y-3">
             {tab === "compat" && <p className="text-sm font-bold text-lavender-600">相手</p>}

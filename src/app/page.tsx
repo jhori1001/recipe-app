@@ -22,6 +22,17 @@ const HERO_CHARS: [string, string][] = [
   ["ESTP", "LAPE"],
 ];
 
+/** 背景のハート：[横位置%, 大きさ, 開始の遅れ秒] */
+const HEARTS: [number, string, number][] = [
+  [6, "1rem", 0],
+  [18, "0.75rem", 3.5],
+  [31, "1.25rem", 6.2],
+  [52, "0.875rem", 1.8],
+  [68, "1.125rem", 4.6],
+  [82, "0.75rem", 7.4],
+  [93, "1rem", 2.7],
+];
+
 export default function Home() {
   const summaries = getAllSummaries();
   const ready = summaries.filter((s) => s.displayable).slice(0, 8);
@@ -39,9 +50,16 @@ export default function Home() {
       <section className="bg-dots relative overflow-hidden">
         <div className="pointer-events-none absolute -left-16 -top-20 h-64 w-64 rounded-full bg-pink-100 opacity-70 blur-3xl" />
         <div className="pointer-events-none absolute -right-20 top-10 h-64 w-64 rounded-full bg-lavender-100 opacity-70 blur-3xl" />
+        <div className="hero-hearts pointer-events-none absolute inset-0" aria-hidden="true">
+          {HEARTS.map(([left, size, delay], i) => (
+            <span key={i} style={{ left: `${left}%`, fontSize: size, animationDelay: `${delay}s` }}>
+              ♡
+            </span>
+          ))}
+        </div>
         <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-8 text-center sm:pt-12">
-          <p className="chip mx-auto bg-white text-pink-600 ring-1 ring-pink-200">MBTI × ラブタイプ ｜ 全256タイプ</p>
-          <h1 className="mt-4 text-[1.625rem] font-bold leading-snug tracking-wide text-ink min-[400px]:text-[1.75rem] sm:text-4xl">
+          <p className="chip mx-auto animate-fade-up bg-white text-pink-600 ring-1 ring-pink-200">MBTI × ラブタイプ ｜ 全256タイプ</p>
+          <h1 className="mt-4 animate-fade-up text-[1.625rem] font-bold leading-snug tracking-wide text-ink [animation-delay:0.1s] min-[400px]:text-[1.75rem] sm:text-4xl">
             <span className="inline-block">自分を知る。</span>
             <span className="inline-block">好きな人を知る。</span>
             <br />
@@ -50,13 +68,15 @@ export default function Home() {
               <span className="inline-block">もっと知ろう。</span>
             </span>
           </h1>
-          <p className="mx-auto mt-3 max-w-xl text-[0.8125rem] leading-relaxed text-ink-soft sm:text-sm">
+          <p className="mx-auto mt-3 max-w-xl animate-fade-up text-[0.8125rem] [animation-delay:0.2s] leading-relaxed text-ink-soft sm:text-sm">
             MBTIとラブタイプを選ぶだけ。あなたや好きな人の性格・恋愛傾向、2人の相性を無料でチェックできます。
           </p>
           <div className="mt-5 flex items-end justify-center gap-1 sm:gap-4" aria-hidden="true">
             {HERO_CHARS.map(([m, l], i) => (
-              <div key={m + l} className="animate-float" style={{ animationDelay: `${i * 0.5}s` }}>
-                <TypeIllustration mbti={m} loveTypeCode={l} alt="" size={i % 2 ? 64 : 76} />
+              <div key={m + l} className="animate-char-in" style={{ animationDelay: `${0.3 + i * 0.12}s` }}>
+                <div className="animate-float" style={{ animationDelay: `${i * 0.5}s` }}>
+                  <TypeIllustration mbti={m} loveTypeCode={l} alt="" size={i % 2 ? 64 : 76} />
+                </div>
               </div>
             ))}
           </div>
