@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISFP-LCPO",
+  "slug": "isfp-lcpo",
+  "mbti": "ISFP",
+  "loveTypeCode": "LCPO",
+  "loveTypeName": "主役体質",
+  "title": "ISFP×主役体質の性格と恋愛傾向",
+  "description": "ISFP×主役体質は、普段は控えめなのに、恋をすると感性あふれる演出で二人の時間を特別な物語に変えるタイプ。表現豊かな恋愛観を考察します。",
+  "catchCopy": "控えめな人が、恋では感性で主役になる",
+  "summary": "普段は控えめで、自分の感性を静かに楽しむ人。けれど恋をすると、手づくりの贈り物や雰囲気のあるデートなど、感性あふれる演出で恋を彩り、二人の物語の主役として輝きます。甘え上手で、情熱的で楽観的なので、恋を全身で味わうタイプです。",
+  "coreTraits": [
+    "控えめ",
+    "感性豊か",
+    "表現力がある",
+    "情熱的",
+    "ロマンチック"
+  ],
+  "relationshipValues": [
+    "特別な思い出",
+    "感情を素直に表現すること",
+    "二人だけの世界観",
+    "ときめき"
+  ],
+  "strengths": [
+    "恋を印象的に彩れる",
+    "気持ちを形にできる",
+    "素直に愛情を示せる",
+    "恋を心から楽しめる"
+  ],
+  "challenges": [
+    "気分の浮き沈みが大きい",
+    "反応が薄いと落ち込む",
+    "理想を追いすぎる"
+  ],
+  "communicationTraits": [
+    "普段は控えめな口数",
+    "気持ちは作品や贈り物で伝える",
+    "感動すると言葉があふれる",
+    "甘えは素直"
+  ],
+  "compatibilityHints": [
+    "演出への反応が薄くても、相手なりの受け止め方があると考えてみて。",
+    "特別な日だけでなく、何もない日の心地よさも大切にしてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}

@@ -1,0 +1,54 @@
+{
+  "$schema": "../../schemas/type.schema.json",
+  "schemaVersion": "1.0.0",
+  "id": "ISFP-FCPE",
+  "slug": "isfp-fcpe",
+  "mbti": "ISFP",
+  "loveTypeCode": "FCPE",
+  "loveTypeName": "忠犬ハチ公",
+  "title": "ISFP×忠犬ハチ公の性格と恋愛傾向",
+  "description": "ISFP×忠犬ハチ公は、控えめでやさしく、好きな人の幸せをそっと願い続ける献身的なタイプ。けなげで深い恋愛観を考察します。",
+  "catchCopy": "そっと寄り添い、好きな人の幸せを願い続ける",
+  "summary": "控えめでやさしく、人の痛みに敏感な人。恋愛では相手にリードを任せ、好きな人の幸せをいちばんに考えて、そっと寄り添い続けます。甘えたい気持ちも持ちながら、情熱的で誠実なので、一度想った人には、どんなときも変わらないけなげな愛情を注ぐタイプです。",
+  "coreTraits": [
+    "控えめ",
+    "やさしい",
+    "けなげ",
+    "献身的",
+    "一途"
+  ],
+  "relationshipValues": [
+    "相手の幸せ",
+    "変わらない想い",
+    "そばで支えること",
+    "心の安らぎ"
+  ],
+  "strengths": [
+    "相手の痛みに寄り添える",
+    "一途で変わらない",
+    "見返りを求めず尽くせる",
+    "相手の小さな喜びを大切にできる"
+  ],
+  "challenges": [
+    "自分を後回しにしすぎる",
+    "我慢をため込む",
+    "相手に依存しやすい"
+  ],
+  "communicationTraits": [
+    "控えめでやさしい言葉",
+    "相手の話をうなずきながら聞く",
+    "自分の希望はほとんど言わない",
+    "気持ちは手紙や小さな贈り物で伝える"
+  ],
+  "compatibilityHints": [
+    "相手の幸せと同じくらい、自分の幸せも大切にしてみて。",
+    "我慢していることは、小さいうちにやさしく伝えてみて。"
+  ],
+  "noteUrl": null,
+  "noteTitle": null,
+  "notePrice": null,
+  "noteStatus": "unproduced",
+  "status": "produced",
+  "updatedAt": "2026-12-08",
+  "contentVersion": "1.0.0"
+}
