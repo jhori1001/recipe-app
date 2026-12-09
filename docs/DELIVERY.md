@@ -32,7 +32,7 @@
 | 相性 | 簡易相性チェック（8軸・MBTI・ラブタイプの一致度、共通点、違い、すれ違い場面、ヒント）全65,536通り | `src/lib/compatibility/quick.ts`, `explain.ts` |
 | 相性 | 詳細相性チェック（5項目×5段階、未回答の非計算、推測回答の区別表示） | `src/lib/compatibility/detailed.ts`, `src/components/compat/CompatForm.tsx` |
 | 相性 | 円形スコアグラフ・レーダーチャート・項目別比較グラフ | `src/components/compat/ScoreRing.tsx`, `Charts.tsx` |
-| 相性 | シェア用縦長画像（1080×1920、ブラウザ内生成、保存・共有） | `src/components/compat/shareImage.ts` |
+| 相性 | 結果画像の保存・シェア（1080×1920 縦長、Instagramストーリーズ・TikTok の表示領域を避けた配置、結果に応じた見出し・共通点、表示時に自動生成、スマホは共有シートから「画像を保存」やアプリを直接選択、ハッシュタグ付き投稿文のコピー） | `src/components/compat/shareImage.ts`, `ShareImageButton.tsx` |
 | SNS | 共有（OS共有シート／X／LINE／URLコピー）、共有URLへのUTM自動付与、OGP | `src/components/ShareButtons.tsx`, `src/lib/seo.ts` |
 | note | 管理データ1ファイルで256件を固有ID（`ENFP_LCRO` 形式）管理：タイトル・URL・価格（500円）・公開ステータス・URL確認済みフラグ。公開済み＋URL確認済み＋正しいURLのみ購入ボタン、それ以外は「有料記事準備中」。CSVでの一括更新（確認→反映）、固有IDごとのクリック計測 | `content/notes/notes.json`, `src/lib/notes.ts`, `src/components/NoteCta.tsx`, `scripts/notes.ts` |
 | コンテンツ | JSON・Markdown 管理、JSON Schema、ビルド時検証 | `content/`, `schemas/`, `src/lib/content/` |

@@ -6,7 +6,7 @@
  *  - type_search    : 検索タブからの遷移   { mode: self|partner|compat, mbti, love_type, type_id }
  *  - type_view      : 個別分析ページ表示   { mode, mbti, love_type, type_id }
  *  - compat_check   : 相性チェック実行     { self_type, partner_type, pair, kind: quick|detailed }
- *  - share          : 共有機能の利用       { method: native|x|line|copy|image, content_type, item_id }
+ *  - share          : 共有機能の利用       { method: native|x|line|copy|image_native|image_save|caption_copy, content_type, item_id }
  *  - note_click     : note購入ボタンのクリック { note_id（固有ID 例: ENFP_LCRO）, type_id, source: partner_page|self_page_picker|compat_result, price }
  *                     → GA4 で note_id をカスタムディメンションに登録すると、固有IDごとのクリック数を集計できる
  * ※ note_click はサイト内のクリック数であり、note上の購入数ではありません。

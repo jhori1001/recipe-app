@@ -178,15 +178,21 @@ for (const w of WIDTHS) {
   await page.getByRole("button", { name: "2人の相性をチェックする（無料）" }).click();
   await page.waitForURL("**/compatibility/result/**");
   const ring = await page.getByRole("img", { name: /8つの分類軸の一致度/ }).getAttribute("aria-label");
-  ring?.includes("0%") ? pass(`相性結果: ENFP-LCRO × ISTJ-FAPE = ${ring}`) : fail(`相性スコアが想定外: ${ring}`);
+  / 30%$/.test(ring ?? "") ? pass(`相性結果: ENFP-LCRO × ISTJ-FAPE = ${ring}`) : fail(`相性スコアが想定外: ${ring}`);
 
   // シェア画像
-  await page.getByRole("button", { name: /シェア用画像を作る/ }).click();
-  await page.getByRole("img", { name: "相性結果のシェア用画像" }).waitFor({ timeout: 15000 });
-  const dim = await page.getByRole("img", { name: "相性結果のシェア用画像" }).evaluate((img) => [img.naturalWidth, img.naturalHeight]);
-  dim[0] === 1080 && dim[1] === 1920 ? pass("シェア画像 1080×1920 を生成") : fail(`シェア画像サイズ不正: ${dim}`);
+  await page.getByRole("link", { name: /結果を画像で保存/ }).click();
+  const shareImg = page.locator("#share img");
+  await shareImg.waitFor({ timeout: 15000 });
+  const dim = await shareImg.evaluate((img) => [img.naturalWidth, img.naturalHeight]);
+  dim[0] === 1080 && dim[1] === 1920 ? pass("シェア画像 1080×1920 を自動生成") : fail(`シェア画像サイズ不正: ${dim}`);
+  const save = page.getByRole("link", { name: /画像を保存する|ファイルとしてダウンロード/ }).first();
+  (await save.getAttribute("download"))?.endsWith(".png") ? pass("画像の保存リンクあり（PNG）") : fail("画像の保存リンクがない");
+  (await page.locator("#share").getByText("#MBTI").count()) && (await page.getByRole("button", { name: "投稿文をコピー" }).count())
+    ? pass("ハッシュタグ付きの投稿文とコピーボタンを表示")
+    : fail("投稿文が表示されない");
   if (shots) {
-    const src = await page.getByRole("img", { name: "相性結果のシェア用画像" }).getAttribute("src");
+    const src = await shareImg.getAttribute("src");
     const buf = await page.evaluate(async (u) => Array.from(new Uint8Array(await (await fetch(u)).arrayBuffer())), src);
     fs.writeFileSync(path.join(shotDir, "share-image.png"), Buffer.from(buf));
   }

@@ -7,13 +7,15 @@ import { getMasterBySlug } from "@/lib/master";
 import { computeQuick } from "@/lib/compatibility/quick";
 import { computeDetailed, decodeAnswers } from "@/lib/compatibility/detailed";
 import { explainQuick, detailedComment, DETAILED_GUESS_NOTE } from "@/lib/compatibility/explain";
-import { track } from "@/lib/analytics";
+import { track, withUtm } from "@/lib/analytics";
+import { LOVE_AXES } from "@config/loveTypes";
 import { absoluteUrl } from "@/lib/seo";
 import { SITE } from "@config/site";
 import { formatScore } from "@/lib/format";
 import { ScoreRing } from "./ScoreRing";
 import { AnswersRadar, ItemScoreBars } from "./Charts";
 import { ShareImageButton } from "./ShareImageButton";
+import { siteHost } from "./shareImage";
 import { TypeIllustration } from "../TypeIllustration";
 import { MbtiBadge, LoveBadge } from "../GroupBadge";
 import { ShareButtons } from "../ShareButtons";
@@ -77,6 +79,21 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
   const isGuess = detailed?.partnerSource === "guess";
   const partnerAnsLabel = isGuess ? "相手（推測）" : "相手";
   const pageUrl = absoluteUrl(`/compatibility/result/?self=${self.slug}&partner=${partner.slug}`);
+  // シェア画像に載せる共通点（一致した分類の短いラベル）
+  const shareCommons = quick.axes
+    .filter((a) => a.match)
+    .map((a) => {
+      const i = a.axis.poles.indexOf(a.selfPole as never);
+      return a.axis.source === "love" ? LOVE_AXES[a.axis.index].short[i] : a.axis.poleLabels[i];
+    });
+  // 画像と一緒に投稿する文章（URLは本番URLが設定されている場合のみ）
+  const host = siteHost();
+  const captionUrl = host ? withUtm(pageUrl, "image_caption") : null;
+  const shareCaption = [
+    `${self.label} と ${partner.label} の相性をチェックしたら、性格分類の一致度は${formatScore(quick.overall)}%でした♡`,
+    captionUrl ? `あなたも相性をチェックしてみてね ▶ ${captionUrl}` : `あなたも「${SITE.name}」で相性をチェックしてみてね`,
+    `#${SITE.name} #MBTI #ラブタイプ #MBTI相性 #${self.mbti} #${partner.mbti}`,
+  ].join("\n");
   const editHref = `/compatibility/?${sp.toString()}`;
 
   return (
@@ -124,6 +141,9 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
             似ていても違っていても、それぞれに良さがあります。
             <Link href="/method/" className="ml-1 font-bold text-pink-600 underline">計算方法</Link>
           </p>
+          <div className="mt-4 text-center">
+            <a href="#share" className="btn-secondary">📸 結果を画像で保存</a>
+          </div>
         </div>
       </section>
 
@@ -252,12 +272,13 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
       </Section>
 
       {/* シェア */}
-      <section className="card p-5 text-center sm:p-6">
-        <h2 className="text-lg font-bold">結果をシェアする</h2>
-        <p className="mt-1 text-xs text-ink-soft">ストーリーズに投稿しやすい縦長画像を作れます</p>
+      <section id="share" className="card scroll-mt-20 p-5 text-center sm:p-6">
+        <h2 className="text-lg font-bold">結果を画像で保存・シェア</h2>
+        <p className="mt-1 text-xs text-ink-soft">Instagramのストーリーズや TikTok に投稿しやすい縦長画像です</p>
         <div className="mt-4">
           <ShareImageButton
             itemId={`${self.id}__${partner.id}`}
+            caption={shareCaption}
             input={{
               selfLabel: self.label,
               partnerLabel: partner.label,
@@ -272,6 +293,8 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
               love: quick.love,
               detailed: detailed?.overall ?? null,
               detailedIsGuess: isGuess,
+              matchCount: quick.matchCount,
+              commons: shareCommons,
             }}
           />
         </div>
