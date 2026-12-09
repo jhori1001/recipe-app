@@ -1,0 +1,8 @@
+{
+  "note": "恋愛コラムの運用設定。publishPerDay=1日の公開上限 / generatePerDay=1日の下書き生成上限 / autoPublish=false の間は定期実行でも公開しない（一般公開の承認後に true へ）",
+  "publishPerDay": 3,
+  "generatePerDay": 3,
+  "autoPublish": false,
+  "publishTimes": ["07:00", "12:00", "20:00"],
+  "minQualityScore": 70
+}

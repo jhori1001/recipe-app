@@ -157,3 +157,75 @@ select.select-cute {
 }
 
 :focus-visible { outline: 3px solid var(--color-pink-300); outline-offset: 2px; }
+
+/* ===== 恋愛コラム ===== */
+.column-h2 {
+  @apply relative mb-3 rounded-2xl bg-gradient-to-r from-pink-50 to-lavender-50 py-3 pl-5 pr-4 text-[1.125rem] font-bold leading-snug text-ink sm:text-xl;
+}
+.column-h2::before {
+  content: "";
+  @apply absolute bottom-3 left-2 top-3 w-1 rounded-full bg-gradient-to-b from-pink-400 to-lavender-400;
+}
+.prose-column h3 { @apply mb-2 mt-7 border-b-2 border-dashed border-pink-200 pb-1 text-base font-bold text-pink-700 sm:text-[1.0625rem]; }
+.prose-column h4 { @apply mt-5 text-[0.9375rem] font-bold; }
+.prose-column mark, .prose-column em { @apply bg-gradient-to-t from-pink-200/70 from-40% to-transparent to-40% not-italic font-bold; }
+
+/* 目次 */
+.toc { @apply rounded-[var(--radius-card)] bg-white p-4 ring-1 ring-pink-100 sm:p-5; }
+.toc-title { @apply mb-2 text-sm font-bold text-pink-600; }
+.toc ol { counter-reset: toc; @apply space-y-1.5; }
+.toc li { counter-increment: toc; @apply relative pl-7 text-[0.8125rem] leading-snug; }
+.toc li::before { content: counter(toc); @apply absolute left-0 top-0 flex h-5 w-5 items-center justify-center rounded-full bg-pink-100 text-[0.6875rem] font-bold text-pink-700; }
+.toc a { @apply text-ink hover:text-pink-600; }
+
+/* ポイント・注意・チェックボックス */
+.box { @apply my-5 rounded-2xl p-4 text-[0.875rem] leading-relaxed sm:p-5; }
+.box > :first-child { @apply mt-0; }
+.box p { @apply my-1.5; }
+.box ul { @apply my-1.5 space-y-1.5; }
+.box ul > li { @apply relative pl-5; }
+.box ul > li::before { content: "♡"; @apply absolute left-0 top-0 text-pink-400; }
+.box-title { @apply mb-1.5 flex items-center gap-1.5 font-bold; }
+.box-point { @apply bg-pink-50 ring-1 ring-pink-100; }
+.box-point .box-title { @apply text-pink-700; }
+.box-caution { @apply bg-sp-soft ring-1 ring-sp/40; }
+.box-caution .box-title { @apply text-sp-text; }
+.box-check { @apply bg-mint-50 ring-1 ring-mint-100; }
+.box-check .box-title { @apply text-mint-600; }
+.box-check ul > li::before { content: "✓"; @apply font-bold text-mint-600; }
+.box-summary { @apply bg-lavender-50 ring-1 ring-lavender-100; }
+.box-summary .box-title { @apply text-lavender-600; }
+
+/* LINE風チャット */
+.chat-line { @apply my-5 overflow-hidden rounded-2xl ring-1 ring-sj/40; }
+.chat-head { @apply bg-sj-soft px-4 py-1.5 text-[0.6875rem] font-bold text-sj-text; }
+.chat-body { @apply space-y-2 bg-[#eaf2fb] px-3 py-3.5; }
+.chat-row { @apply flex items-end gap-1.5; }
+.chat-me { @apply justify-end; }
+.chat-avatar { @apply flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-xs text-pink-400 ring-1 ring-pink-100; }
+.chat-bubble { @apply relative m-0 max-w-[78%] rounded-2xl px-3.5 py-2 text-[0.875rem] leading-relaxed shadow-sm; }
+.chat-them .chat-bubble { @apply rounded-bl-md bg-white; }
+.chat-me .chat-bubble { @apply rounded-br-md bg-[#c8f0b4]; }
+.chat-time { @apply m-0 text-center text-[0.625rem] text-ink-soft; }
+.chat-note { @apply m-0 rounded-xl bg-white/70 px-3 py-1.5 text-[0.75rem] leading-relaxed text-ink-soft; }
+
+/* 吹き出し会話 */
+.talk { @apply my-5 space-y-3; }
+.talk-row { @apply flex flex-col gap-0.5; }
+.talk-right { @apply items-end; }
+.talk-name { @apply px-1 text-[0.6875rem] font-bold text-ink-soft; }
+.talk-bubble { @apply relative m-0 max-w-[85%] rounded-2xl px-4 py-2.5 text-[0.875rem] leading-relaxed; }
+.talk-left .talk-bubble { @apply rounded-tl-md bg-white ring-1 ring-pink-100; }
+.talk-right .talk-bubble { @apply rounded-tr-md bg-pink-50 ring-1 ring-pink-200; }
+.talk-note { @apply m-0 text-center text-[0.75rem] text-ink-soft; }
+
+/* 表（スマホでは横スクロール） */
+.table-wrap { @apply my-5 overflow-x-auto rounded-2xl ring-1 ring-pink-100; }
+.table-wrap table { @apply w-full min-w-[32rem] border-collapse bg-white text-[0.8125rem] leading-snug; }
+.table-wrap thead th { @apply bg-pink-50 px-3 py-2 text-left font-bold text-pink-700; }
+.table-wrap tbody th { @apply whitespace-nowrap bg-ivory px-3 py-2 text-left font-bold; }
+.table-wrap td { @apply px-3 py-2 align-top; }
+.table-wrap tr + tr > * { @apply border-t border-pink-100; }
+
+/* 記事中のCTA */
+.cta-box { @apply rounded-[var(--radius-card)] bg-gradient-to-br from-white to-pink-50 p-5 text-center shadow-[var(--shadow-soft)] ring-2 ring-pink-200; }

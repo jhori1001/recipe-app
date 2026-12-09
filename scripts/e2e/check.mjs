@@ -98,6 +98,10 @@ const PAGES = [
   ["terms", "/terms/"],
   ["contact", "/contact/"],
   ["404", "/no-such-page/"],
+  ["column-list", "/column/"],
+  ...(fs.existsSync(path.join(out, "column/estp-love-signs/index.html"))
+    ? [["column-article", "/column/estp-love-signs/"], ["column-article-line", "/column/infp-line-reply/"], ["column-category", "/column/category/signs/"]]
+    : []),
 ];
 const WIDTHS = [320, 375, 390, 430, 768, 1280];
 for (const w of WIDTHS) {
@@ -225,6 +229,60 @@ for (const w of WIDTHS) {
   const pending = await page.getByText("この組み合わせの分析記事は準備中です").count();
   const robots = await page.locator('meta[name="robots"]').getAttribute("content");
   pending ? (robots?.includes("noindex") ? pass(`未公開記事は準備中表示・noindex（${robots}）`) : fail("準備中ページが index 可能")) : pass("記事を表示（プレビュー有効のビルド）");
+
+  // ---------- 恋愛コラム ----------
+  (await page.locator('header a[href="/column/"]').count()) === 1 ? pass("ヘッダーに「恋愛コラム」") : fail("ヘッダーにコラムのリンクがない");
+  (await page.locator('footer a[href="/column/"]').count()) === 1 ? pass("フッターにコラム一覧へのリンク") : fail("フッターにコラムのリンクがない");
+  const colIndex = JSON.parse(fs.readFileSync(path.join(out, "column/index.json"), "utf8")).items;
+  const sitemap = fs.readFileSync(path.join(out, "sitemap.xml"), "utf8");
+  const leaked = colIndex.filter((c) => c.status !== "published" && sitemap.includes(`/column/${c.slug}/`));
+  leaked.length ? fail(`未公開コラムがサイトマップに含まれる: ${leaked.map((c) => c.slug)}`) : pass("サイトマップには公開済みコラムのみ");
+  if (colIndex.length === 0) {
+    await page.goto(BASE + "/column/", { waitUntil: "networkidle" });
+    const r = await page.locator('meta[name="robots"]').getAttribute("content");
+    (await page.getByText("恋愛コラムは現在準備中です").count()) && r?.includes("noindex") ? pass("公開記事0件：コラム一覧は準備中表示・noindex") : fail("記事0件時のコラム一覧が不正");
+    (await page.goto(BASE + "/").then(() => page.locator("#home-column").count())) === 0 ? pass("公開記事0件：トップにコラム欄を出さない") : fail("記事0件なのにトップにコラム欄");
+  } else {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const cards = await page.locator("#home-column ~ * [data-column-card], [aria-labelledby=home-column] [data-column-card]").count();
+    cards > 0 && cards <= 6 ? pass(`トップのコラム欄に最新${cards}件`) : fail(`トップのコラム欄の件数が不正: ${cards}`);
+    await page.locator("[aria-labelledby=home-column] [role=tab]", { hasText: "LINE・連絡" }).click();
+    const afterTab = await page.locator("[aria-labelledby=home-column] [data-column-card]").count();
+    afterTab >= 1 && afterTab < cards ? pass("トップのカテゴリ切り替え") : fail(`カテゴリ切り替えが効かない: ${afterTab}`);
+
+    await page.goto(BASE + "/column/?mbti=INFP", { waitUntil: "networkidle" });
+    await page.waitForSelector("[aria-live=polite] [data-column-card]");
+    const hits = await page.locator("[aria-live=polite] [data-column-card]").evaluateAll((els) => els.map((e) => e.getAttribute("data-column-card")));
+    hits.length && hits.every((s) => s.startsWith("infp-")) ? pass(`コラム一覧のMBTI絞り込み（?mbti=INFP → ${hits.length}件）`) : fail(`MBTI絞り込みが不正: ${hits}`);
+    const canon = await page.locator('link[rel="canonical"]').getAttribute("href");
+    canon?.endsWith("/column/") ? pass("絞り込み表示でも canonical は /column/") : fail(`canonical 不正: ${canon}`);
+    await page.getByRole("searchbox").fill("冷める");
+    await page.getByRole("button", { name: "INFP" }).click();
+    await page.waitForTimeout(200);
+    (await page.locator("[aria-live=polite] [data-column-card='enfp-cooling-moments']").count()) === 1 ? pass("キーワード検索") : fail("キーワード検索の結果が不正");
+
+    await page.goto(BASE + "/column/estp-love-signs/", { waitUntil: "networkidle" });
+    (await page.locator("h1").count()) === 1 ? pass("記事ページのH1は1つ") : fail("H1が1つではない");
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    ld.some((t) => t.includes('"Article"')) && ld.some((t) => t.includes('"BreadcrumbList"')) ? pass("Article / BreadcrumbList の構造化データ") : fail("構造化データが不足");
+    (await page.locator("nav[aria-label=目次] a").count()) >= 3 ? pass("目次を自動生成") : fail("目次がない");
+    (await page.locator(".chat-line").count()) && (await page.locator(".table-wrap").count()) && (await page.locator(".box-point").count()) ? pass("LINE例・比較表・ポイントボックスを表示") : fail("装飾ブロックが表示されない");
+    const typeCta = page.locator('[data-cta=type]').first();
+    (await typeCta.textContent())?.includes("ESTPの16種類の恋愛タイプを見る") && (await typeCta.getAttribute("href")) === "/types/#estp" ? pass("記事中盤CTA → ESTPの16タイプ") : fail("記事中盤CTAが不正");
+    const compatCta = page.locator('[data-cta=compat]').first();
+    (await compatCta.getAttribute("href")) === "/compatibility/?pm=ESTP" ? pass("記事下CTA → 相性チェック（相手ESTPを選択済み）") : fail("記事下CTAが不正");
+    const status = await page.locator("[data-column]").count() && (await page.locator("[data-column-preview]").count());
+    const r2 = await page.locator('meta[name="robots"]').getAttribute("content");
+    !status || r2?.includes("noindex") ? pass(`確認待ちの記事は noindex（${r2}）`) : fail("未公開記事が index 可能");
+    (await page.locator("img[loading=lazy][src$='.webp']").count()) > 0 ? pass("関連記事のサムネイルは WebP・遅延読み込み") : fail("サムネイルの遅延読み込みがない");
+    await compatCta.click();
+    await page.waitForURL(/compatibility/);
+    await page.waitForTimeout(300);
+    (await page.locator("#cf-partner-mbti").inputValue()) === "ESTP" ? pass("相性チェックで相手のMBTIを自動選択") : fail("相手MBTIが選択されていない");
+
+    await page.goto(BASE + "/types/estp-lcro/", { waitUntil: "networkidle" });
+    (await page.locator("[data-related-columns] [data-column-card='estp-love-signs']").count()) === 1 ? pass("タイプページから関連コラムへのリンク") : fail("タイプページに関連コラムがない");
+  }
 
   await ctx.close();
 }

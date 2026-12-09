@@ -9,6 +9,10 @@
  *  - share          : 共有機能の利用       { method: native|x|line|copy|image_native|image_save|caption_copy, content_type, item_id }
  *  - note_click     : note購入ボタンのクリック { note_id（固有ID 例: ENFP_LCRO）, type_id, source: partner_page|self_page_picker|compat_result, price }
  *                     → GA4 で note_id をカスタムディメンションに登録すると、固有IDごとのクリック数を集計できる
+ *  - column_view    : 恋愛コラム表示       { column: slug, category, mbti, status }
+ *  - column_cta_click : コラム内導線のクリック { column: slug, target: type|compat|note|column, position: middle|bottom, href }
+ *                     → column_view に対する column_cta_click(target=type / compat / note) の割合が各遷移率
+ *  - column_filter  : コラム一覧の絞り込み   { category | mbti | love }
  * ※ note_click はサイト内のクリック数であり、note上の購入数ではありません。
  */
 import { SITE } from "@config/site";

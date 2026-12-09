@@ -11,6 +11,8 @@ import { NoteCta } from "./NoteCta";
 import { PartnerNotePicker } from "./PartnerNotePicker";
 import { TrackView } from "./TrackView";
 import { TypeCard } from "./TypeCard";
+import { ColumnCard } from "./column/ColumnCard";
+import { columnsForType } from "@/lib/columns/loader";
 import { loadArticle, getRelated, toSummary, publishedNotes } from "@/lib/content/loader";
 import { renderMarkdown } from "@/lib/content/markdown";
 import { absoluteUrl } from "@/lib/seo";
@@ -28,6 +30,7 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
   const article = view.displayable ? loadArticle(master.slug, mode) : null;
   const related = getRelated(view).map(toSummary);
   const who = mode === "self" ? "あなた" : "好きな人";
+  const columns = columnsForType(master.mbti, master.loveTypeCode, 3);
   const path = typePath(master.slug, mode);
   const other: ArticleMode = mode === "self" ? "partner" : "self";
 
@@ -229,6 +232,20 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
               />
             </div>
           </div>
+
+          {columns.length > 0 && (
+            <div data-related-columns>
+              <div className="flex items-end justify-between">
+                <h2 className="text-lg font-bold">{master.mbti}の恋愛コラム</h2>
+                <Link href={`/column/?mbti=${master.mbti}`} className="text-sm font-bold text-pink-600">もっと見る ›</Link>
+              </div>
+              <div className="mt-3 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {columns.map((c) => (
+                  <ColumnCard key={c.slug} c={c} compact />
+                ))}
+              </div>
+            </div>
+          )}
 
           {related.length > 0 && (
             <div>

@@ -7,6 +7,8 @@ import { TypeIllustration } from "@/components/TypeIllustration";
 import { TypeCard } from "@/components/TypeCard";
 import { GROUP_CLASSES } from "@/components/GroupBadge";
 import { getAllSummaries } from "@/lib/content/loader";
+import { HomeColumns } from "@/components/column/HomeColumns";
+import { getColumnSummaries, popularColumns } from "@/lib/columns/loader";
 import { buildMetadata } from "@/lib/seo";
 
 export const metadata = buildMetadata({
@@ -36,6 +38,9 @@ const HEARTS: [number, string, number][] = [
 export default function Home() {
   const summaries = getAllSummaries();
   const ready = summaries.filter((s) => s.displayable).slice(0, 8);
+  // カテゴリ切り替え用に新しい順で最大30件（各カテゴリの最新が入るよう余裕を持たせる）
+  const columns = getColumnSummaries().slice(0, 30);
+  const popular = popularColumns(5);
   const websiteLd = {
     "@context": "https://schema.org",
     "@type": "WebSite",
@@ -117,6 +122,19 @@ export default function Home() {
               <TypeCard key={t.slug} t={t} />
             ))}
           </div>
+        </section>
+      )}
+
+      {columns.length > 0 && (
+        <section className="mx-auto mt-12 max-w-5xl px-4" aria-labelledby="home-column">
+          <div className="flex items-end justify-between gap-2">
+            <div>
+              <h2 id="home-column" className="text-xl font-bold">恋愛コラム</h2>
+              <p className="text-[0.8125rem] text-ink-soft">あの人の気持ちを、もう少し深く。</p>
+            </div>
+            <Link href="/column/" className="shrink-0 text-sm font-bold text-pink-600">すべて見る ›</Link>
+          </div>
+          <HomeColumns latest={columns} popular={popular} />
         </section>
       )}
 

@@ -1,0 +1,71 @@
+/**
+ * 公開予約・自動公開のルール（純粋関数。スクリプトとテストで共通）。
+ *
+ * 流れ: 下書き(draft) → 確認待ち(review) → 〔人が承認〕公開予約(scheduled) → 〔自動〕公開済み(published)
+ * - 自動公開されるのは「人が承認して公開予約にした」記事だけ。下書き・確認待ちは公開されない
+ * - 公開時に品質チェックをやり直し、エラーがあれば公開しない
+ * - 1日の公開数は settings.publishPerDay まで（日本時間の暦日で数える）
+ * - 何度実行しても同じ記事を二重に公開しない（公開済みは対象外）
+ */
+import type { ColumnFrontmatter } from "./types";
+
+export interface ColumnSettings {
+  /** 1日に公開する最大記事数 */
+  publishPerDay: number;
+  /** 1日に生成（下書き作成）する最大記事数 */
+  generatePerDay: number;
+  /** false の間は、定期実行（GitHub Actions）でも公開処理をしない */
+  autoPublish: boolean;
+  /** 承認時に割り当てる公開時刻（日本時間 HH:MM） */
+  publishTimes: string[];
+  /** 公開に必要な品質スコア */
+  minQualityScore: number;
+}
+
+export const DEFAULT_SETTINGS: ColumnSettings = {
+  publishPerDay: 3,
+  generatePerDay: 3,
+  autoPublish: false,
+  publishTimes: ["07:00", "12:00", "20:00"],
+  minQualityScore: 70,
+};
+
+const JST = 9 * 3600 * 1000;
+/** 日本時間の日付（YYYY-MM-DD） */
+export function jstDay(iso: string | Date): string {
+  const d = typeof iso === "string" ? new Date(iso) : iso;
+  return new Date(d.getTime() + JST).toISOString().slice(0, 10);
+}
+
+type Item = Pick<ColumnFrontmatter, "slug" | "status" | "publishAt" | "publishedAt">;
+
+/** 今回公開する記事を選ぶ（公開予約で予定時刻を過ぎたもの。今日の残り枠まで） */
+export function selectDue<T extends Item>(items: T[], now: Date, settings: ColumnSettings): { due: T[]; deferred: T[]; publishedToday: number } {
+  const today = jstDay(now);
+  const publishedToday = items.filter((c) => c.status === "published" && c.publishedAt && jstDay(c.publishedAt) === today).length;
+  const ready = items
+    .filter((c) => c.status === "scheduled" && c.publishAt && Date.parse(c.publishAt) <= now.getTime())
+    .sort((a, b) => Date.parse(a.publishAt!) - Date.parse(b.publishAt!) || a.slug.localeCompare(b.slug));
+  const room = Math.max(0, settings.publishPerDay - publishedToday);
+  return { due: ready.slice(0, room), deferred: ready.slice(room), publishedToday };
+}
+
+/** 承認時の公開予定日時：今より後で、1日の上限に空きがある最初の枠 */
+export function nextSlot(items: Item[], now: Date, settings: ColumnSettings): string {
+  const taken = new Map<string, number>();
+  for (const c of items) {
+    const at = c.status === "published" ? c.publishedAt : c.status === "scheduled" ? c.publishAt : null;
+    if (at) taken.set(jstDay(at), (taken.get(jstDay(at)) ?? 0) + 1);
+  }
+  const times = [...settings.publishTimes].sort();
+  for (let d = 0; d < 366; d++) {
+    const day = jstDay(new Date(now.getTime() + d * 86400000));
+    const used = taken.get(day) ?? 0;
+    if (used >= settings.publishPerDay) continue;
+    for (const t of times.slice(used)) {
+      const iso = `${day}T${t}:00+09:00`;
+      if (Date.parse(iso) > now.getTime()) return iso;
+    }
+  }
+  throw new Error("公開枠が見つかりません（設定を確認してください）");
+}

@@ -1,0 +1,48 @@
+# 恋愛コラムの予約公開（1日3回）。
+# 「公開予約（scheduled）」で予定時刻を過ぎた記事だけを「公開済み」にしてコミットし、
+# Cloudflare Pages の自動ビルドでサイトに反映します。
+# - content/columns/_settings.json の autoPublish が false の間は何もしません（一般公開の承認後に true へ）
+# - 1日の公開数の上限・品質チェック・二重公開の防止はスクリプト側で行います
+# - 費用：GitHub Actions の無料枠内（1回あたり約1〜2分）
+name: columns-publish
+
+on:
+  schedule:
+    # 日本時間 7:05 / 12:05 / 20:05
+    - cron: "5 22 * * *"
+    - cron: "5 3 * * *"
+    - cron: "5 11 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: columns-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: claude/gracious-goodall-6aoe9o
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - run: npm run columns:publish
+      - name: Commit
+        run: |
+          if [ -n "$(git status --porcelain content/columns)" ]; then
+            git config user.name "columns-bot"
+            git config user.email "columns-bot@users.noreply.github.com"
+            git add content/columns
+            git commit -m "コラムの予約公開 $(TZ=Asia/Tokyo date '+%Y-%m-%d %H:%M')"
+            git push
+          else
+            echo "公開する記事はありません"
+          fi

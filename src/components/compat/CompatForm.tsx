@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { TypeSelect } from "../TypeSelect";
 import { AnswerScale } from "./AnswerScale";
 import { DETAILED_QUESTIONS } from "@config/detailedQuestions";
+import { isMbtiCode } from "@config/mbti";
 import { getMasterBySlug, makeSlug } from "@/lib/master";
 import { decodeAnswers, encodeAnswers, type Answer, type PartnerAnswerSource } from "@/lib/compatibility/detailed";
 import { loadMyType, saveMyType, clearMyType } from "@/lib/myType";
@@ -42,6 +43,9 @@ export function CompatForm() {
     if (p) {
       setPMbti(p.mbti);
       setPLove(p.loveTypeCode);
+    } else if (isMbtiCode(sp.get("pm")?.toUpperCase() ?? "")) {
+      // コラムからの遷移：相手のMBTIだけ選択済みにする（ラブタイプは選んでもらう）
+      setPMbti(sp.get("pm")!.toUpperCase());
     }
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [sp]);

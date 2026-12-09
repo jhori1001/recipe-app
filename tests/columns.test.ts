@@ -1,0 +1,164 @@
+import { describe, expect, it } from "vitest";
+import { checkQuality, maskTypeNames, similarity, validateFrontmatter } from "@/lib/columns/quality";
+import { renderColumn } from "@/lib/columns/markdown";
+import { selectDue, nextSlot, jstDay, DEFAULT_SETTINGS } from "@/lib/columns/publish";
+import { isVisible, readColumnFiles } from "@/lib/columns/loader";
+import { pageWindow } from "@/components/column/ColumnBrowser";
+import type { ColumnFrontmatter } from "@/lib/columns/types";
+
+const baseFm = (over: Partial<ColumnFrontmatter> = {}): Partial<ColumnFrontmatter> => ({
+  id: "C9999",
+  slug: "test-article",
+  title: "ESTPの脈ありサインを考える記事のテストタイトル",
+  mainKeyword: "ESTP 脈あり",
+  relatedKeywords: [],
+  description: "テスト用の説明文です。".repeat(8),
+  category: "signs",
+  mbti: ["ESTP"],
+  loveTypes: [],
+  format: "checklist",
+  thumbnail: "/images/columns/test-article.webp",
+  thumbnailAlt: "テスト",
+  sources: [],
+  relatedIds: [],
+  cta: {},
+  createdAt: "2026-12-01T00:00:00+09:00",
+  updatedAt: "2026-12-01T00:00:00+09:00",
+  status: "review",
+  ...over,
+});
+
+const goodBody = [
+  "ESTPの脈ありは行動に出やすいと考えられます。同じタイプでも個人差があります。",
+  "## 見出し1",
+  "本文の段落です。".repeat(160),
+  "```line\nthem: こんにちは\nme: やあ\n```",
+  "## 見出し2",
+  "```point\n- ポイント\n```",
+  "| a | b |\n|---|---|\n| 1 | 2 |",
+  "## まとめ",
+  "まとめ".repeat(300),
+].join("\n\n");
+
+describe("恋愛コラム：形式チェック", () => {
+  it("正しい frontmatter はエラーなし", () => {
+    expect(validateFrontmatter(baseFm(), "content/columns/test-article.md").filter((i) => i.level === "error")).toEqual([]);
+  });
+  it("不正な値を検出する", () => {
+    const errs = validateFrontmatter(baseFm({ slug: "Bad_Slug", category: "nope", mbti: ["XXXX"], status: "scheduled" }), "content/columns/x.md")
+      .filter((i) => i.level === "error")
+      .map((i) => i.message)
+      .join("\n");
+    expect(errs).toMatch(/slug/);
+    expect(errs).toMatch(/category/);
+    expect(errs).toMatch(/mbti/);
+    expect(errs).toMatch(/publishAt/);
+  });
+});
+
+describe("恋愛コラム：品質チェック", () => {
+  it("条件を満たす本文は合格", () => {
+    const r = checkQuality({ fm: baseFm(), body: goodBody, file: "content/columns/test-article.md" });
+    expect(r.quality.errors).toEqual([]);
+    expect(r.quality.passed).toBe(true);
+  });
+  it("断定表現・創作の統計・個人差の欠落・会話例なしを検出", () => {
+    const body = goodBody.replace("同じタイプでも個人差があります。", "").replace(/```line[\s\S]*?```/, "") + "\n\nこれは絶対に脈ありです。80%の人が当てはまります。";
+    const msgs = checkQuality({ fm: baseFm(), body, file: "content/columns/test-article.md" }).quality.errors.join("\n");
+    expect(msgs).toMatch(/個人差/);
+    expect(msgs).toMatch(/絶対/);
+    expect(msgs).toMatch(/統計/);
+    expect(msgs).toMatch(/LINE・会話/);
+  });
+  it("心理学的な説明に出典がなければエラー", () => {
+    const r = checkQuality({ fm: baseFm(), body: goodBody + "\n\n心理学の研究によると〜と言われます。", file: "content/columns/test-article.md" });
+    expect(r.quality.errors.join()).toMatch(/出典/);
+  });
+  it("MBTI名だけ入れ替えた記事を重複として検出", () => {
+    const other = goodBody.replaceAll("ESTP", "INFP");
+    expect(maskTypeNames("ESTPとINFP")).toBe("■と■");
+    expect(similarity(goodBody, other)).toBeGreaterThan(0.9);
+    const r = checkQuality(
+      { fm: baseFm(), body: goodBody, file: "content/columns/test-article.md" },
+      [{ fm: baseFm({ slug: "other", id: "C0002", mainKeyword: "INFP 脈あり", mbti: ["INFP"] }), body: other, file: "content/columns/other.md" }],
+    );
+    expect(r.quality.errors.join()).toMatch(/似すぎ/);
+  });
+  it("収録記事はすべて品質チェックに合格し、互いに似すぎていない", () => {
+    const all = readColumnFiles();
+    expect(all.length).toBeGreaterThanOrEqual(5);
+    for (const c of all) {
+      const r = checkQuality(c, all);
+      expect(r.quality.errors, c.file).toEqual([]);
+    }
+  });
+});
+
+describe("恋愛コラム：本文の変換", () => {
+  it("## でセクション分割し、独自ブロックと表を描画、生HTMLは無効化", () => {
+    const r = renderColumn("導入<script>alert(1)</script>\n\n## A\n```line\nthem: やあ\nme: こんにちは\n```\n\n## B\n| x | y |\n|---|---|\n| 1 | 2 |\n```talk\nあなた: ね\n相手: うん\n```");
+    expect(r.introHtml).not.toContain("<script>");
+    expect(r.sections.map((s) => s.id)).toEqual(["sec-1", "sec-2"]);
+    expect(r.sections[0].html).toContain("chat-them");
+    expect(r.sections[0].html).toContain("chat-me");
+    expect(r.sections[1].html).toContain("table-wrap");
+    expect(r.sections[1].html).toContain("talk-right");
+  });
+  it("コードブロック内の ## は見出しにしない", () => {
+    expect(renderColumn("## A\n```point\n## 中\n```\n").sections).toHaveLength(1);
+  });
+});
+
+describe("恋愛コラム：公開ルール", () => {
+  const now = new Date("2026-12-10T03:00:00Z"); // 日本時間 12:00
+  const item = (slug: string, status: ColumnFrontmatter["status"], at?: string) => ({
+    slug,
+    status,
+    publishAt: status === "scheduled" ? at : null,
+    publishedAt: status === "published" ? at : null,
+  });
+
+  it("下書き・確認待ちは本番に出ない／公開日時前の公開済みも出ない", () => {
+    expect(isVisible({ status: "draft", publishedAt: null }, true)).toBe(false);
+    expect(isVisible({ status: "review", publishedAt: null }, false)).toBe(false);
+    expect(isVisible({ status: "review", publishedAt: null }, true)).toBe(true);
+    expect(isVisible({ status: "published", publishedAt: "2099-01-01T00:00:00Z" }, false)).toBe(false);
+  });
+
+  it("予定時刻を過ぎた公開予約だけを、1日の上限まで選ぶ", () => {
+    const items = [
+      item("a", "published", "2026-12-10T00:30:00+09:00"),
+      item("b", "scheduled", "2026-12-10T07:00:00+09:00"),
+      item("c", "scheduled", "2026-12-10T08:00:00+09:00"),
+      item("d", "scheduled", "2026-12-10T09:00:00+09:00"),
+      item("e", "scheduled", "2026-12-10T20:00:00+09:00"),
+      item("f", "review"),
+    ];
+    const r = selectDue(items, now, { ...DEFAULT_SETTINGS, publishPerDay: 3 });
+    expect(r.publishedToday).toBe(1);
+    expect(r.due.map((x) => x.slug)).toEqual(["b", "c"]);
+    expect(r.deferred.map((x) => x.slug)).toEqual(["d"]);
+  });
+
+  it("公開済みは二重に選ばれない（再実行しても同じ結果）", () => {
+    const items = [item("a", "published", "2026-12-10T07:00:00+09:00")];
+    expect(selectDue(items, now, DEFAULT_SETTINGS).due).toEqual([]);
+  });
+
+  it("承認時は上限に空きがある最初の枠を割り当てる", () => {
+    const items = [
+      item("a", "scheduled", "2026-12-10T20:00:00+09:00"),
+      item("b", "published", "2026-12-10T07:00:00+09:00"),
+      item("c", "published", "2026-12-10T08:00:00+09:00"),
+    ];
+    expect(nextSlot(items, now, DEFAULT_SETTINGS)).toBe("2026-12-11T07:00:00+09:00");
+    expect(jstDay("2026-12-10T15:30:00Z")).toBe("2026-12-11");
+  });
+});
+
+describe("恋愛コラム：ページ送り", () => {
+  it("多数のページでも番号を省略して表示", () => {
+    expect(pageWindow(1, 3)).toEqual([1, 2, 3]);
+    expect(pageWindow(10, 250)).toEqual([1, 0, 8, 9, 10, 11, 12, 0, 250]);
+  });
+});

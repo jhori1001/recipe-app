@@ -3,6 +3,7 @@ import { SITE } from "@config/site";
 import { LogoMark } from "./Logo";
 
 const LINKS = [
+  { href: "/column/", label: "恋愛コラム" },
   { href: "/about/", label: "サイトについて" },
   { href: "/method/", label: "分析方法について" },
   { href: "/terms/", label: "利用上の注意" },

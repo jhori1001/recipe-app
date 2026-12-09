@@ -1,0 +1,6 @@
+{
+  "note": "人気記事の実測データ（npm run columns:stats で GA4 のCSVから作成）。推定値は入れない。3件未満なら人気記事欄は表示されない",
+  "updatedAt": null,
+  "source": null,
+  "items": []
+}

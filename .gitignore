@@ -8,3 +8,5 @@ next-env.d.ts
 reports/screenshots/*.tmp.png
 .DS_Store
 reports/screenshots/
+content/columns/_prompts/*.md
+content/columns/_log/.*.lock

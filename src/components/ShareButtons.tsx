@@ -15,7 +15,7 @@ export function ShareButtons({
 }: {
   url: string;
   text: string;
-  contentType: "type" | "compatibility" | "page";
+  contentType: "type" | "compatibility" | "page" | "column";
   itemId: string;
 }) {
   const [copied, setCopied] = useState(false);

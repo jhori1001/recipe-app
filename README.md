@@ -222,6 +222,7 @@ reports/             制作状況一覧・E2E結果（自動生成）
 | `/compatibility/` | 相性チェック入力 |
 | `/compatibility/result/?self=…&partner=…` | 相性分析結果 |
 | `/method/` `/about/` `/privacy/` `/terms/` `/contact/` | 分析方法・サイトについて・プライバシー・利用上の注意・お問い合わせ |
+| `/column/` `/column/{slug}/` `/column/category/{カテゴリ}/` | 恋愛コラム（一覧・記事・カテゴリ） |
 | `/sitemap.xml` `/robots.txt` | SEO |
 
 ## ドキュメント
@@ -230,3 +231,4 @@ reports/             制作状況一覧・E2E結果（自動生成）
 - [docs/COMPATIBILITY_LOGIC.md](docs/COMPATIBILITY_LOGIC.md) — 相性分析ロジック仕様
 - [docs/DELIVERY.md](docs/DELIVERY.md) — 実装済み／未実装機能・テスト結果・今後の課題・公開前チェックリスト
 - [docs/TYPE_CODES.md](docs/TYPE_CODES.md) — 全256通りのID・slug一覧
+- [docs/COLUMNS.md](docs/COLUMNS.md) — 恋愛コラムの記事形式・公開の流れ・品質ルール・コマンド・分析
