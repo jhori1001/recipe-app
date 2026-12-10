@@ -95,14 +95,14 @@ title: チェックリスト
 
 ```
 ① 企画 → ② 重複チェック → ③〜⑥ 下書き生成 → ⑦ 関連記事 → ⑧ 品質チェック → ⑨ 下書き保存
-   → 〔人が内容を確認〕 → 確認待ち → 〔人が承認〕 → 公開予約 → ⑩ 予約公開（自動）→ ⑪ サイトマップ（自動）→ ⑫ ログ
+   → 〔人が内容を確認〕 → 確認待ち → 〔人が承認〕 → 公開予約 → ⑩ 予定日時を過ぎた最初のビルドで公開 → ⑪ サイトマップ（自動）→ ⑫ ログ
 ```
 
 | 状態 | どこに表示されるか |
 |---|---|
 | 下書き（draft） | どこにも表示しない |
 | 確認待ち（review） | プレビュー環境のみ（「プレビュー表示」の帯つき・noindex） |
-| 公開予約（scheduled） | プレビュー環境のみ。予定時刻を過ぎると自動公開の対象 |
+| 公開予約（scheduled） | 予定日時まではプレビュー環境のみ。予定日時を過ぎた後のビルドで本番に公開済みとして表示 |
 | 公開済み（published） | 本番。サイトマップに載る |
 
 プレビュー環境 = Cloudflare Pages の本番以外のブランチ（例 `claude/love-column`）のデプロイ、または `NEXT_PUBLIC_SHOW_DRAFTS=true`。本番ブランチ（`claude/gracious-goodall-6aoe9o`）では公開済みだけが表示される。
@@ -117,33 +117,27 @@ title: チェックリスト
 | `npm run columns:check [-- slug] [-- --write]` | 形式・品質チェック（`--write` で結果を記事に記録） |
 | `npm run columns:thumbs [-- slug] [-- --force]` | サムネイル生成（オリジナル。WebP＋OGP用PNG） |
 | `npm run columns:approve -- slug [--at 日時]` | 確認済み記事を公開予約にする（空き枠を自動割り当て） |
-| `npm run columns:publish [-- --dry-run]` | 予定時刻を過ぎた公開予約を公開（1日の上限つき・再実行しても二重公開しない） |
+| `npm run columns:publish [-- --dry-run]` | （任意）予定日時を過ぎた公開予約の記事ファイルを「公開済み」に書き換えて記録 |
 | `npm run columns:plan` | キーワード企画（5テーマ×16MBTI＝80件）の進み具合 |
-| `npm run columns:generate [-- --count 3] [-- --api]` | 企画から下書きを作る（下記） |
+| `npm run columns:generate [-- --count 3]` | 企画からAI用プロンプトを書き出す（下記） |
 | `npm run columns:import -- file.md` | AIの出力を下書きとして取り込む |
 | `npm run columns:link [-- --write]` | 関連記事IDの候補を設定 |
 | `npm run columns:stats -- --ga ga.csv [--gsc gsc.csv]` | 実測データから人気記事・リライト候補 |
 
-設定は `content/columns/_settings.json`：`publishPerDay`（1日の公開上限、既定3）、`generatePerDay`（1日の生成上限、既定3）、`autoPublish`（定期実行で公開するか。**一般公開の承認までは false**）、`publishTimes`、`minQualityScore`。
+設定は `content/columns/_settings.json`：`publishPerDay`（1日の公開上限、既定3）、`generatePerDay`（1回に書き出すプロンプト数、既定3）、`publishTimes`、`minQualityScore`。
 
 操作ログは `content/columns/_log/YYYY-MM.jsonl`（承認・公開・取り込み・生成。失敗も記録）。二重実行はロックファイルで防ぐ（30分で自動解除）。
 
-## 5. 記事の作り方（AI）
+## 5. 記事の作り方（AI・API不要）
 
-### 無料で使う方法（既定）
+外部APIや有料サービスは使わない。プロンプトを書き出し、普段使っている ChatGPT などに手で貼る。
 
 1. `npm run columns:generate` … 未着手の企画から3件分のプロンプトを `content/columns/_prompts/{slug}.prompt.md` に書き出す（検索意図が重複する企画は自動で除外）
-2. プロンプトを ChatGPT / Claude などに貼り、出力を `xxx.md` として保存
+2. プロンプトを ChatGPT などに貼り、出力を `xxx.md` として保存
 3. `npm run columns:import -- xxx.md` … 下書きとして取り込み、品質チェック結果を表示
 4. `npm run columns:thumbs` … サムネイル生成
 5. 内容・出典URLを人が確認し、`status: "review"` に変更してプレビューで確認
-6. `npm run columns:approve -- slug` … 公開予約
-
-### API で自動生成する方法（有料・要契約）
-
-`ANTHROPIC_API_KEY` を設定して `npm run columns:generate -- --api` を実行すると、Claude API で下書きまで自動で作る（公開はしない）。**API の契約・料金が発生するため、利用前に承認が必要**。
-
-目安（Claude Opus 5.5：入力 $4 / 出力 $20 per 100万トークン）：1本あたり入力 約6千・出力（思考を含む）約1.5万〜2万トークン → **約 $0.35〜0.45 / 本**。1日3本で月 約 $30〜40。
+6. `npm run columns:approve -- slug` … 公開予約（1日3件までの空き枠に公開日時を割り当て）
 
 ## 6. 品質ルール（自動チェック）
 
@@ -174,6 +168,11 @@ GA4 イベント（`src/lib/analytics.ts`）
 - 検索流入・キーワードの表示回数／クリック数は Search Console（`NEXT_PUBLIC_GSC_VERIFICATION` で所有権確認）
 - `npm run columns:stats` に GA4（ページ別の表示回数）と Search Console（ページ別）の CSV を渡すと、`content/columns/_stats/popular.json`（人気記事欄）と `reports/columns-stats.md`（リライト候補：表示100回以上でCTR2%未満、または平均順位8〜20位）を作る。数値はすべて実測値で、推定値は使わない。人気記事欄は実測データが3件以上そろうまで表示しない。
 
-## 8. 定期実行（予約公開）
+## 8. 予約公開のしくみ（定期実行なし）
 
-`.github/workflows/columns-publish.yml`：日本時間 7:05 / 12:05 / 20:05 に `columns:publish` を実行し、公開した記事があれば本番ブランチにコミット → Cloudflare Pages が自動でビルド。`autoPublish: false` の間は何もしない。費用は GitHub Actions の無料枠内。
+GitHub Actions などの定期実行は使わない。サイトはビルドのたびに「公開予約で予定日時を過ぎた記事」を公開済みとして書き出す。
+
+- ビルドが走るのは、GitHub に push したとき（記事の追加・修正など）と、Cloudflare Pages の管理画面で「デプロイを再試行」を押したとき
+- そのため、予定日時ちょうどではなく「予定日時を過ぎた後の最初のビルド」で公開される。たとえば毎日1回記事を追加して push すれば、その時点で予定日時を過ぎた記事がまとめて公開される
+- 承認時の品質チェックに合格した記録（quality.passed）がない記事は公開されない
+- 費用はかからない（Cloudflare Pages の無料枠内）

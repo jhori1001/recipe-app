@@ -1,9 +1,10 @@
 /**
  * 公開予約・自動公開のルール（純粋関数。スクリプトとテストで共通）。
  *
- * 流れ: 下書き(draft) → 確認待ち(review) → 〔人が承認〕公開予約(scheduled) → 〔自動〕公開済み(published)
+ * 流れ: 下書き(draft) → 確認待ち(review) → 〔人が承認〕公開予約(scheduled) → 〔予定日時後の最初のビルドで自動〕公開済み(published)
+ * 定期実行の仕組みや外部APIは使わない。サイトは push・Cloudflare での再デプロイのたびにビルドされる
  * - 自動公開されるのは「人が承認して公開予約にした」記事だけ。下書き・確認待ちは公開されない
- * - 公開時に品質チェックをやり直し、エラーがあれば公開しない
+ * - 承認時に品質チェックを行い、合格した記事だけが公開予約になる（ビルド時も合格記録がない記事は公開しない）
  * - 1日の公開数は settings.publishPerDay まで（日本時間の暦日で数える）
  * - 何度実行しても同じ記事を二重に公開しない（公開済みは対象外）
  */
@@ -14,8 +15,6 @@ export interface ColumnSettings {
   publishPerDay: number;
   /** 1日に生成（下書き作成）する最大記事数 */
   generatePerDay: number;
-  /** false の間は、定期実行（GitHub Actions）でも公開処理をしない */
-  autoPublish: boolean;
   /** 承認時に割り当てる公開時刻（日本時間 HH:MM） */
   publishTimes: string[];
   /** 公開に必要な品質スコア */
@@ -25,7 +24,6 @@ export interface ColumnSettings {
 export const DEFAULT_SETTINGS: ColumnSettings = {
   publishPerDay: 3,
   generatePerDay: 3,
-  autoPublish: false,
   publishTimes: ["07:00", "12:00", "20:00"],
   minQualityScore: 70,
 };

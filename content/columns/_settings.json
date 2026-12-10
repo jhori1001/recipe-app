@@ -1,8 +1,11 @@
 {
-  "note": "恋愛コラムの運用設定。publishPerDay=1日の公開上限 / generatePerDay=1日の下書き生成上限 / autoPublish=false の間は定期実行でも公開しない（一般公開の承認後に true へ）",
+  "note": "恋愛コラムの運用設定。publishPerDay=1日の公開上限（承認時に公開日時を割り当てる）/ generatePerDay=1回に書き出すプロンプト数。予定日時を過ぎた公開予約記事は、次にサイトがビルドされた時点で公開される",
   "publishPerDay": 3,
   "generatePerDay": 3,
-  "autoPublish": false,
-  "publishTimes": ["07:00", "12:00", "20:00"],
+  "publishTimes": [
+    "07:00",
+    "12:00",
+    "20:00"
+  ],
   "minQualityScore": 70
 }

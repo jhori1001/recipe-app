@@ -4,10 +4,11 @@
  *   status                       記事数・状態・公開予定の一覧
  *   check [slug] [--write]       形式・品質チェック（--write で結果を frontmatter の quality に保存）
  *   approve <slug> [--at ISO]    確認済みの記事を「公開予約」にする（人が承認する操作。公開日時は空き枠を自動で割り当て）
- *   publish [--dry-run] [--force]  公開予定を過ぎた公開予約記事を公開済みにする（1日の上限・品質チェックつき）
+ *   publish [--dry-run]          （任意）予定日時を過ぎた公開予約記事の状態を「公開済み」に書き換えて記録する。
+ *                                実行しなくても、予定日時を過ぎた公開予約記事は次のビルドで自動的に公開される
  *   plan                         キーワード企画（テーマ×MBTI）の一覧と進み具合
- *   generate [--count N] [--api] 企画から下書きを作る。--api かつ ANTHROPIC_API_KEY がある時だけAIで本文を生成。
- *                                それ以外はプロンプトを content/columns/_prompts/ に書き出す（手動でAIに渡す）
+ *   generate [--count N]         企画からAI用のプロンプトを content/columns/_prompts/ に書き出す
+ *                                （ChatGPT 等に手で貼って使う。外部APIは呼ばない）
  *   import <file.md>             AIの出力（frontmatter つき Markdown）を下書きとして取り込む
  *   link [--write]               関連記事ID（relatedIds）が空の記事に候補を設定
  *   stats --ga ga.csv [--gsc gsc.csv]  実測データから人気記事・リライト候補を作る（推定値は使わない）
@@ -94,7 +95,7 @@ function status() {
     for (const c of sched) console.log(`  ${c.fm.publishAt}  ${c.fm.slug}`);
   }
   const s = settings();
-  console.log(C.dim(`\n設定: 1日の公開上限 ${s.publishPerDay}件 / 自動公開 ${s.autoPublish ? "ON" : "OFF"}`));
+  console.log(C.dim(`\n設定: 1日の公開上限 ${s.publishPerDay}件（承認時に公開日時を割り当て。予定日時を過ぎると次のビルドで公開）`));
 }
 
 // ---------------------------------------------------------------- check
@@ -144,10 +145,6 @@ function approve() {
 // ---------------------------------------------------------------- publish
 async function publish() {
   const s = settings();
-  if (!s.autoPublish && !flag("force") && process.env.GITHUB_ACTIONS === "true") {
-    console.log("自動公開は OFF です（content/columns/_settings.json の autoPublish）。何もしません");
-    return;
-  }
   await withLock("publish", () => {
     const now = opt("now") ? new Date(opt("now")!) : new Date();
     const all = readColumnFiles();
@@ -330,55 +327,18 @@ async function generate() {
     const kws = new Set(existing.map((c) => c.fm.mainKeyword));
     const targets = items.filter((i) => i.status === "planned" && !slugs.has(i.slug) && !kws.has(i.mainKeyword)).slice(0, count);
     if (!targets.length) return console.log("未着手の企画はありません");
-    const useApi = flag("api") && !!process.env.ANTHROPIC_API_KEY;
-    if (flag("api") && !useApi) console.log(C.yellow("ANTHROPIC_API_KEY が無いため、プロンプトの書き出しのみ行います"));
     fs.mkdirSync(PROMPT_DIR, { recursive: true });
     for (const item of targets) {
       const prompt = buildPrompt(item, existing);
-      if (!useApi) {
-        const f = path.join(PROMPT_DIR, `${item.slug}.prompt.md`);
-        fs.writeFileSync(f, prompt);
-        item.status = "prompted";
-        item.updatedAt = new Date().toISOString();
-        log({ action: "prompt", slug: item.slug, result: "ok" });
-        console.log(`プロンプト: ${rel(f)}`);
-        continue;
-      }
-      try {
-        const md = await draftWithClaude(prompt);
-        const out = path.join(PROMPT_DIR, `${item.slug}.output.md`);
-        fs.writeFileSync(out, md);
-        importDraft(out, item);
-        item.status = "drafted";
-        item.updatedAt = new Date().toISOString();
-      } catch (e) {
-        log({ action: "generate", slug: item.slug, result: "error", reason: (e as Error).message });
-        console.log(C.red(`生成失敗: ${item.slug} ${(e as Error).message}`));
-        process.exitCode = 1;
-      }
+      const f = path.join(PROMPT_DIR, `${item.slug}.prompt.md`);
+      fs.writeFileSync(f, prompt);
+      item.status = "prompted";
+      item.updatedAt = new Date().toISOString();
+      log({ action: "prompt", slug: item.slug, result: "ok" });
+      console.log(`プロンプト: ${rel(f)}`);
     }
     savePlan(items);
   });
-}
-
-/** Claude API で本文を生成（ANTHROPIC_API_KEY があるときだけ呼ばれる。有料API：1本あたりの目安は README 参照） */
-async function draftWithClaude(prompt: string): Promise<string> {
-  const { default: Anthropic } = await import("@anthropic-ai/sdk");
-  const client = new Anthropic();
-  const stream = client.beta.messages.stream({
-    model: "claude-opus-5-5",
-    max_tokens: 32000,
-    output_config: { effort: "high" },
-    betas: ["server-side-fallback-2026-07-01"],
-    fallbacks: "default",
-    messages: [{ role: "user", content: prompt }],
-  });
-  const msg = await stream.finalMessage();
-  if (msg.stop_reason === "refusal") throw new Error("生成が拒否されました");
-  if (msg.stop_reason === "max_tokens") throw new Error("出力が上限で途切れました");
-  const text = msg.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
-  log({ action: "generate", result: "ok", model: msg.model, input_tokens: msg.usage.input_tokens, output_tokens: msg.usage.output_tokens });
-  return text.replace(/^```(markdown|md)?\n/, "").replace(/\n```\s*$/, "");
 }
 
 // ---------------------------------------------------------------- import

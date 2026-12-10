@@ -236,6 +236,8 @@ for (const w of WIDTHS) {
   const colIndex = JSON.parse(fs.readFileSync(path.join(out, "column/index.json"), "utf8")).items;
   const sitemap = fs.readFileSync(path.join(out, "sitemap.xml"), "utf8");
   const leaked = colIndex.filter((c) => c.status !== "published" && sitemap.includes(`/column/${c.slug}/`));
+  const missing = colIndex.filter((c) => c.status === "published" && !sitemap.includes(`/column/${c.slug}/`));
+  if (missing.length) fail(`公開済みコラムがサイトマップにない: ${missing.map((c) => c.slug)}`);
   leaked.length ? fail(`未公開コラムがサイトマップに含まれる: ${leaked.map((c) => c.slug)}`) : pass("サイトマップには公開済みコラムのみ");
   if (colIndex.length === 0) {
     await page.goto(BASE + "/column/", { waitUntil: "networkidle" });

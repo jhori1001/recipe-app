@@ -56,10 +56,22 @@ function toColumn(r: RawColumn): Column {
   };
 }
 
+/**
+ * 公開予約（scheduled）で予定日時を過ぎた記事は、ビルド時に「公開済み」として扱う。
+ * 定期実行の仕組み（GitHub Actions 等）は使わず、次にサイトがビルドされた時点で自動的に公開される。
+ */
+export function resolveStatus<T extends Pick<ColumnFrontmatter, "status" | "publishAt" | "publishedAt">>(c: T, now = new Date()): T {
+  const passed = (c as Partial<ColumnFrontmatter>).quality?.passed !== false;
+  if (c.status === "scheduled" && passed && c.publishAt && Date.parse(c.publishAt) <= now.getTime())
+    return { ...c, status: "published", publishedAt: c.publishAt };
+  return c;
+}
+
 /** 現時点でサイトに表示する記事か */
-export function isVisible(c: Pick<ColumnFrontmatter, "status" | "publishedAt">, preview: boolean, now = new Date()): boolean {
-  if (c.status === "published") return !!c.publishedAt && Date.parse(c.publishedAt) <= now.getTime();
-  return preview && (c.status === "review" || c.status === "scheduled");
+export function isVisible(c: Pick<ColumnFrontmatter, "status" | "publishAt" | "publishedAt">, preview: boolean, now = new Date()): boolean {
+  const r = resolveStatus(c, now);
+  if (r.status === "published") return !!r.publishedAt && Date.parse(r.publishedAt) <= now.getTime();
+  return preview && (r.status === "review" || r.status === "scheduled");
 }
 
 let cache: Column[] | null = null;
@@ -75,7 +87,7 @@ export function getColumns(): Column[] {
       console.warn(`[columns] ${r.file} は形式エラーのため表示しません: ${errors.map((e) => e.message).join(" / ")}`);
       continue;
     }
-    if (isVisible(r.fm as ColumnFrontmatter, preview)) list.push(toColumn(r));
+    if (isVisible(r.fm as ColumnFrontmatter, preview)) list.push(toColumn({ ...r, fm: resolveStatus(r.fm as ColumnFrontmatter) }));
   }
   cache = list.sort((a, b) => dateOf(b).localeCompare(dateOf(a)) || a.slug.localeCompare(b.slug));
   return cache;

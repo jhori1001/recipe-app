@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { checkQuality, maskTypeNames, similarity, validateFrontmatter } from "@/lib/columns/quality";
 import { renderColumn } from "@/lib/columns/markdown";
 import { selectDue, nextSlot, jstDay, DEFAULT_SETTINGS } from "@/lib/columns/publish";
-import { isVisible, readColumnFiles } from "@/lib/columns/loader";
+import { isVisible, readColumnFiles, resolveStatus } from "@/lib/columns/loader";
 import { pageWindow } from "@/components/column/ColumnBrowser";
 import type { ColumnFrontmatter } from "@/lib/columns/types";
 
@@ -123,6 +123,16 @@ describe("恋愛コラム：公開ルール", () => {
     expect(isVisible({ status: "review", publishedAt: null }, false)).toBe(false);
     expect(isVisible({ status: "review", publishedAt: null }, true)).toBe(true);
     expect(isVisible({ status: "published", publishedAt: "2099-01-01T00:00:00Z" }, false)).toBe(false);
+  });
+
+  it("公開予約は予定日時を過ぎたビルドで自動的に公開済みになる（定期実行なし）", () => {
+    const due = { status: "scheduled" as const, publishAt: "2026-12-10T07:00:00+09:00", publishedAt: null };
+    const future = { status: "scheduled" as const, publishAt: "2026-12-11T07:00:00+09:00", publishedAt: null };
+    expect(resolveStatus(due, now)).toMatchObject({ status: "published", publishedAt: due.publishAt });
+    expect(resolveStatus(future, now).status).toBe("scheduled");
+    expect(isVisible(due, false, now)).toBe(true);
+    expect(isVisible(future, false, now)).toBe(false);
+    expect(isVisible(future, true, now)).toBe(true);
   });
 
   it("予定時刻を過ぎた公開予約だけを、1日の上限まで選ぶ", () => {
