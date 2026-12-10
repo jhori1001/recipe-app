@@ -233,7 +233,8 @@ export function checkQuality(target: QualityInput, others: QualityInput[] = [], 
   }
 
   // ---- 内部リンク ----
-  if (!fm.mbti?.length && !fm.cta?.typeSlug) warn("関連MBTIもCTAのタイプ指定もありません（本サイトへの導線が一般的なページになります）");
+  const generalArticle = /-summary$|^hub-/.test(fm.theme ?? "");
+  if (!generalArticle && !fm.mbti?.length && !fm.cta?.typeSlug) warn("関連MBTIもCTAのタイプ指定もありません（本サイトへの導線が一般的なページになります）");
 
   // ---- 重複・言い換え記事 ----
   for (const o of others) {
