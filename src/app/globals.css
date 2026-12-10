@@ -193,6 +193,9 @@ select.select-cute {
 .box-check { @apply bg-mint-50 ring-1 ring-mint-100; }
 .box-check .box-title { @apply text-mint-600; }
 .box-check ul > li::before { content: "✓"; @apply font-bold text-mint-600; }
+.box-case { @apply bg-white ring-1 ring-pink-200; }
+.box-case .box-title { @apply text-pink-600; }
+.box-note { @apply mt-2 text-[0.75rem] text-ink-soft; }
 .box-summary { @apply bg-lavender-50 ring-1 ring-lavender-100; }
 .box-summary .box-title { @apply text-lavender-600; }
 

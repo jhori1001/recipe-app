@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { checkQuality, maskTypeNames, similarity, validateFrontmatter } from "@/lib/columns/quality";
+import { checkQuality, maskTypeNames, similarity, structureSimilarity, validateFrontmatter } from "@/lib/columns/quality";
 import { renderColumn } from "@/lib/columns/markdown";
 import { selectDue, nextSlot, jstDay, DEFAULT_SETTINGS } from "@/lib/columns/publish";
 import { isVisible, readColumnFiles, resolveStatus } from "@/lib/columns/loader";
@@ -94,7 +94,24 @@ describe("恋愛コラム：品質チェック", () => {
   });
 });
 
+describe("恋愛コラム：構成の似かより", () => {
+  it("タイプ名だけ違う同じ見出しは高く、切り口の違う見出しは低い", () => {
+    const a = "## ESTPの脈ありサイン【行動編】\n本文\n## ESTPの脈ありサイン【LINE編】\n```line\nthem: a\n```\n## まとめ：ESTPの好意\n";
+    const b = "## INFPの脈ありサイン【行動編】\n本文\n## INFPの脈ありサイン【LINE編】\n```line\nthem: a\n```\n## まとめ：INFPの好意\n";
+    const c = "## 段階1 気になり始めた頃\n```case\nx\n```\n## 段階2 意識している頃\n| a | b |\n|---|---|\n## 段階ごとの接し方\n";
+    expect(structureSimilarity(a, b).headings).toBe(1);
+    expect(structureSimilarity(a, c).headings).toBe(0);
+    expect(structureSimilarity(a, c).skeleton).toBeLessThan(0.9);
+  });
+});
+
 describe("恋愛コラム：本文の変換", () => {
+  it("よくある相談例ボックスには実在の人物ではない旨が入る", () => {
+    const html = renderColumn("## A\n```case\n同じサークルの人が…\n```\n").sections[0].html;
+    expect(html).toContain("box-case");
+    expect(html).toContain("よくある相談例");
+    expect(html).toContain("実在の人物ではなく");
+  });
   it("## でセクション分割し、独自ブロックと表を描画、生HTMLは無効化", () => {
     const r = renderColumn("導入<script>alert(1)</script>\n\n## A\n```line\nthem: やあ\nme: こんにちは\n```\n\n## B\n| x | y |\n|---|---|\n| 1 | 2 |\n```talk\nあなた: ね\n相手: うん\n```");
     expect(r.introHtml).not.toContain("<script>");

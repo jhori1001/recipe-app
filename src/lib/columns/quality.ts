@@ -112,6 +112,76 @@ export function similarity(a: string, b: string): number {
   return inter / Math.min(A.size, B.size);
 }
 
+/** 本文の骨組み：H2見出し（タイプ名を伏せて記号を除いたもの）と、見出し・独自ブロック・表の並び */
+export function structureOf(body: string): { headings: string[]; skeleton: string[] } {
+  const headings: string[] = [];
+  const skeleton: string[] = [];
+  let inFence = false;
+  let tableOpen = false;
+  for (const line of body.split("\n")) {
+    const fence = line.match(/^```(\w*)/);
+    if (fence) {
+      if (!inFence) skeleton.push(fence[1] || "code");
+      inFence = !inFence;
+      tableOpen = false;
+      continue;
+    }
+    if (inFence) continue;
+    if (line.startsWith("## ")) {
+      headings.push(maskTypeNames(line.slice(3)).replace(/[\s■□、。！？!?「」『』（）()・:：｜|〜~\-]/g, ""));
+      skeleton.push("h2");
+    } else if (line.startsWith("### ")) skeleton.push("h3");
+    if (/^\|.+\|$/.test(line)) {
+      if (!tableOpen) skeleton.push("table");
+      tableOpen = true;
+    } else tableOpen = false;
+  }
+  return { headings, skeleton };
+}
+
+function bigramDice(a: string, b: string): number {
+  if (a === b) return 1;
+  const grams = (s: string) => {
+    const m = new Map<string, number>();
+    for (let i = 0; i + 2 <= s.length; i++) m.set(s.slice(i, i + 2), (m.get(s.slice(i, i + 2)) ?? 0) + 1);
+    return m;
+  };
+  const A = grams(a);
+  const B = grams(b);
+  let inter = 0;
+  let total = 0;
+  for (const [g, n] of A) inter += Math.min(n, B.get(g) ?? 0);
+  for (const n of A.values()) total += n;
+  for (const n of B.values()) total += n;
+  return total ? (2 * inter) / total : 0;
+}
+
+function lcsLength(a: string[], b: string[]): number {
+  const dp = Array.from({ length: a.length + 1 }, () => new Array<number>(b.length + 1).fill(0));
+  for (let i = 1; i <= a.length; i++)
+    for (let j = 1; j <= b.length; j++) dp[i][j] = a[i - 1] === b[j - 1] ? dp[i - 1][j - 1] + 1 : Math.max(dp[i - 1][j], dp[i][j - 1]);
+  return dp[a.length][b.length];
+}
+
+/**
+ * 2つの記事の構成の似かより（0〜1）。
+ * headings: H2見出しのうち、相手にほぼ同じ見出し（文字の重なり70%以上）がある割合
+ * skeleton: 見出し・ブロック・表の並び順の一致度
+ */
+export function structureSimilarity(a: string, b: string): { headings: number; skeleton: number } {
+  const A = structureOf(a);
+  const B = structureOf(b);
+  let matched = 0;
+  for (const h of A.headings) if (B.headings.some((x) => bigramDice(h, x) >= 0.7)) matched++;
+  const headings = A.headings.length && B.headings.length ? matched / Math.min(A.headings.length, B.headings.length) : 0;
+  const longer = Math.max(A.skeleton.length, B.skeleton.length);
+  const skeleton = longer ? lcsLength(A.skeleton, B.skeleton) / longer : 0;
+  return { headings, skeleton };
+}
+
+export const STRUCTURE_HEADING_WARN = 0.5;
+export const STRUCTURE_SKELETON_WARN = 0.9;
+
 export const SIMILARITY_ERROR = 0.35;
 export const SIMILARITY_WARN = 0.2;
 
@@ -146,6 +216,7 @@ export function checkQuality(target: QualityInput, others: QualityInput[] = [], 
   if (blocks("line") + blocks("talk") === 0) err("LINE・会話の具体例（```line / ```talk ブロック）がありません");
   if (blocks("point") === 0) warn("ポイントボックス（```point）がありません");
   if (!/^\|.+\|$/m.test(body)) warn("比較表（Markdown の表）がありません");
+  if (blocks("case") > 2) warn(`よくある相談例（\`\`\`case）が多すぎます（${blocks("case")}個）。必要な場面だけに絞ってください`);
 
   // ---- 個人差の明記・断定表現 ----
   if (!/個人差|人それぞれ|一人ひとり|ひとりひとり/.test(body)) err("個人差があることの明記がありません（「個人差」「一人ひとり」等）");
@@ -173,6 +244,11 @@ export function checkQuality(target: QualityInput, others: QualityInput[] = [], 
     const sim = similarity(body, o.body);
     if (sim >= SIMILARITY_ERROR) err(`${o.file} と本文が似すぎています（類似度 ${(sim * 100).toFixed(0)}%。MBTI名の入れ替え・言い換えだけの記事は不可）`);
     else if (sim >= SIMILARITY_WARN) warn(`${o.file} と本文の重なりがやや多めです（類似度 ${(sim * 100).toFixed(0)}%）`);
+    const st = structureSimilarity(body, o.body);
+    if (st.headings >= STRUCTURE_HEADING_WARN)
+      warn(`${o.file} と見出しの半分以上がほぼ同じです（${(st.headings * 100).toFixed(0)}%）。タイプ名だけ違う同じ構成に見えないよう、見出しを記事ごとに変えてください`);
+    else if (st.skeleton >= STRUCTURE_SKELETON_WARN && st.headings > 0)
+      warn(`${o.file} と見出し・ブロックの並びがほぼ同じです（${(st.skeleton * 100).toFixed(0)}%）。構成の順番や見せ方を変えてください`);
   }
 
   const errors = issues.filter((i) => i.level === "error").map((i) => i.message);

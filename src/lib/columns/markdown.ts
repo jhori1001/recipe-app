@@ -7,6 +7,7 @@
  * ```point           ポイントボックス（1行目に「title: 見出し」を書ける。中身は Markdown）
  * ```caution         注意ボックス
  * ```check           チェックリスト（- 項目）
+ * ```case            よくある相談例（実在の人物ではない旨を自動で表示。必要な記事だけで使う）
  *
  * 本文の ## は H2（目次に載る）、### は H3、#### は H4。# は使わない（H1 はタイトル）。
  */
@@ -64,13 +65,22 @@ function renderTalk(text: string): string {
   return `<figure class="talk" aria-label="会話の例">${rows.join("")}</figure>`;
 }
 
-function renderBox(kind: "point" | "caution" | "check", text: string): string {
+type BoxKind = "point" | "caution" | "check" | "case";
+const BOX: Record<BoxKind, { title: string; icon: string }> = {
+  point: { title: "ポイント", icon: "💡" },
+  caution: { title: "注意したいこと", icon: "⚠️" },
+  check: { title: "チェックリスト", icon: "✅" },
+  case: { title: "よくある相談例", icon: "💬" },
+};
+export const CASE_NOTE = "※実在の人物ではなく、よくある状況をもとにした例です";
+
+function renderBox(kind: BoxKind, text: string): string {
   const lines = text.split("\n");
   const t = lines[0]?.match(/^title[:：]\s?(.+)$/);
-  const title = t ? t[1] : kind === "point" ? "ポイント" : kind === "caution" ? "注意したいこと" : "チェックリスト";
+  const title = t ? t[1] : BOX[kind].title;
   const inner = innerMarked.parse((t ? lines.slice(1) : lines).join("\n"), { async: false }) as string;
-  const icon = kind === "point" ? "💡" : kind === "caution" ? "⚠️" : "✅";
-  return `<aside class="box box-${kind}"><p class="box-title"><span aria-hidden="true">${icon}</span>${inline(title)}</p>${inner}</aside>`;
+  const note = kind === "case" ? `<p class="box-note">${CASE_NOTE}</p>` : "";
+  return `<aside class="box box-${kind}"><p class="box-title"><span aria-hidden="true">${BOX[kind].icon}</span>${inline(title)}</p>${inner}${note}</aside>`;
 }
 
 const baseRenderer = {
@@ -118,7 +128,8 @@ const columnMarked = new Marked({
         case "point":
         case "caution":
         case "check":
-          return renderBox(lang!.trim() as "point" | "caution" | "check", text);
+        case "case":
+          return renderBox(lang!.trim() as BoxKind, text);
         default:
           return `<pre><code>${esc(text)}</code></pre>`;
       }
