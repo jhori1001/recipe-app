@@ -1,11 +1,11 @@
 PASS note購入導線が管理データと一致（購入ボタン 0件 / 有料記事準備中 256件）
-PASS 内部リンク切れなし（554 HTML）
-PASS [320px] 21ページ表示・はみ出し確認
-PASS [375px] 21ページ表示・はみ出し確認
-PASS [390px] 21ページ表示・はみ出し確認
-PASS [430px] 21ページ表示・はみ出し確認
-PASS [768px] 21ページ表示・はみ出し確認
-PASS [1280px] 21ページ表示・はみ出し確認
+PASS 内部リンク切れなし（532 HTML）
+PASS [320px] 18ページ表示・はみ出し確認
+PASS [375px] 18ページ表示・はみ出し確認
+PASS [390px] 18ページ表示・はみ出し確認
+PASS [430px] 18ページ表示・はみ出し確認
+PASS [768px] 18ページ表示・はみ出し確認
+PASS [1280px] 18ページ表示・はみ出し確認
 PASS タブレット表示（iPad）
 PASS 自分を知りたい → /types/enfp-lcro/ に遷移
 PASS 自分のタイプをローカルストレージに保存
@@ -20,26 +20,13 @@ PASS 未回答項目があると総合一致度を表示しない
 PASS レーダーチャート・項目別グラフを表示
 PASS 保存したタイプを削除できる
 PASS 自己分析ページで好きな相手のタイプを選んで誘導
-PASS 未公開記事は準備中表示・noindex（noindex, follow）
+PASS 記事を表示（プレビュー有効のビルド）
 PASS ヘッダーに「恋愛コラム」
 PASS フッターにコラム一覧へのリンク
 PASS サイトマップには公開済みコラムのみ
-PASS トップのコラム欄に最新6件
-PASS 公開済みコラム intj-not-interested（H1・構造化データ・noindex, follow）
-PASS 公開済みコラム mbti-lovetype-guide（H1・構造化データ・noindex, follow）
-PASS トップのカテゴリ切り替え
-PASS コラム一覧のMBTI絞り込み（?mbti=INFP → 3件）
-PASS 絞り込み表示でも canonical は /column/
-PASS キーワード検索
-PASS 記事ページのH1は1つ
-PASS Article / BreadcrumbList の構造化データ
-PASS 目次を自動生成
-PASS LINE例・比較表・ポイントボックスを表示
-PASS 記事中盤CTA → ESTPの16タイプ
-PASS 記事下CTA → 相性チェック（相手ESTPを選択済み）
-PASS 確認待ちの記事は noindex（noindex, follow）
-PASS 関連記事のサムネイルは WebP・遅延読み込み
-PASS 相性チェックで相手のMBTIを自動選択
-PASS タイプページから関連コラムへのリンク
+PASS トップのコラム欄に最新3件
+PASS 公開済みコラム infp-enfj-compatibility（H1・構造化データ・index, follow）
+PASS 公開済みコラム intj-not-interested（H1・構造化データ・index, follow）
+PASS 公開済みコラム mbti-lovetype-guide（H1・構造化データ・index, follow）
 
-43 passed / 0 failed
+30 passed / 0 failed

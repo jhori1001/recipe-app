@@ -48,7 +48,7 @@
   "noteTitle": null,
   "notePrice": null,
   "noteStatus": "unproduced",
-  "status": "produced",
+  "status": "published",
   "updatedAt": "2026-12-08",
   "contentVersion": "1.0.0"
 }

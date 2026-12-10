@@ -136,7 +136,7 @@
 - [ ] 公式サービスとの関係を誤認させる表現がないことを確認した
 - [ ] プライバシーポリシー・利用上の注意を確定した
 - [x] サンプルデータ（`isSample: true`）を本番データに差し替えた（無料分析記事 256通り）
-- [ ] 無料分析記事 256通りを人が確認し `status` を更新した
+- [x] 無料分析記事 256通りを人が確認し `status` を更新した（2026-12-10 運営者の判断で全256通りを `published` に変更）
 - [ ] `NEXT_PUBLIC_SITE_URL`・`NEXT_PUBLIC_GA_ID`・`NEXT_PUBLIC_CONTACT_FORM_URL` を設定した
 - [x] `NEXT_PUBLIC_ALLOW_INDEXING=true` にして再ビルドした（`.env.production` で設定。2026-12-10 運営者が権利確認済みと回答）
 - [ ] `npm run check` と `npm run e2e` がすべて成功した
