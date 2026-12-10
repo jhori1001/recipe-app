@@ -1,6 +1,6 @@
 {
   "note": "記事企画。テーマ×16タイプを機械的に全部作ると量産記事と見なされやすいため、検索されやすいと考えられる組み合わせ・16タイプまとめ・相性・ラブタイプ・テーマ記事を混ぜている。priority 1=優先 / 2=通常 / 3=反応を見てから。優先度は一般的な傾向にもとづく仮の判断で、検索ボリュームは未計測（公開後に Search Console のデータで見直す）",
-  "updatedAt": "2026-12-10T00:59:53.217Z",
+  "updatedAt": "2026-12-10T04:11:06.884Z",
   "items": [
     {
       "id": "estp-love-signs",
@@ -189,7 +189,7 @@
       "theme": "love-signs",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
       "angle": "好意を隠すのが上手いINFJの「ドアスラム」とは違う、心を開いているサイン",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -211,7 +211,7 @@
       "theme": "love-signs",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
       "angle": "論理的なINTJが好きな人にだけ見せる「時間の使い方」の変化",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -233,7 +233,7 @@
       "theme": "love-signs",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
       "angle": "誰にでも明るいENFPの好意と社交性の見分け方",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -450,7 +450,7 @@
       "theme": "line-summary",
       "intent": "16タイプのLINEの特徴を一覧で比べたい",
       "angle": "16タイプを4グループで整理した早見表。個別記事があるタイプはリンク",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -469,7 +469,7 @@
       "theme": "signs-summary",
       "intent": "16タイプの好意の表し方をまとめて知りたい",
       "angle": "「言葉に出る／行動に出る／態度に出る」で分類した早見表",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -547,7 +547,7 @@
       "theme": "compat-INFP-ENFJ",
       "intent": "INFPとENFJの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
       "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -569,7 +569,7 @@
       "theme": "compat-INFJ-ENTP",
       "intent": "INFJとENTPの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
       "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -591,7 +591,7 @@
       "theme": "compat-INTJ-ENFP",
       "intent": "INTJとENFPの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
       "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -739,7 +739,7 @@
       "theme": "hub-guide",
       "intent": "MBTIとラブタイプの違い、組み合わせると何がわかるのか",
       "angle": "サイトの入口になる解説記事。256タイプ分析への導線",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {

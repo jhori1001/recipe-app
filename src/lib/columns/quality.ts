@@ -233,7 +233,7 @@ export function checkQuality(target: QualityInput, others: QualityInput[] = [], 
   }
 
   // ---- 内部リンク ----
-  const generalArticle = /-summary$|^hub-/.test(fm.theme ?? "");
+  const generalArticle = /-summary$|^hub-/.test(fm.theme ?? "") || fm.category === "psychology";
   if (!generalArticle && !fm.mbti?.length && !fm.cta?.typeSlug) warn("関連MBTIもCTAのタイプ指定もありません（本サイトへの導線が一般的なページになります）");
 
   // ---- 重複・言い換え記事 ----
