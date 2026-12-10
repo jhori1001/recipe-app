@@ -17,7 +17,7 @@ import fs from "node:fs";
 import path from "node:path";
 import matter from "gray-matter";
 import { COLUMN_DIR, COLUMN_STATUS_LABEL, COLUMN_CATEGORIES } from "../config/columns";
-import { MBTI_CODES, MBTI_NICKNAMES } from "../config/mbti";
+import { MBTI_NICKNAMES } from "../config/mbti";
 import { readColumnFiles, type RawColumn } from "../src/lib/columns/loader";
 import { checkQuality } from "../src/lib/columns/quality";
 import { DEFAULT_SETTINGS, nextSlot, selectDue, jstDay, type ColumnSettings } from "../src/lib/columns/publish";
@@ -178,85 +178,87 @@ async function publish() {
 }
 
 // ---------------------------------------------------------------- plan
+/**
+ * 記事企画（content/columns/_plan/keywords.json）。
+ * 「テーマ×16タイプ」を機械的に全部作ると量産記事と見なされやすいため、
+ * 検索されやすい組み合わせ・まとめ記事・相性記事・切り口の違う記事を混ぜた企画リストにしている。
+ * kind: type-theme（タイプ別）/ summary（16タイプまとめ）/ compat（2タイプの相性）/ lovetype（ラブタイプ）/ topic（テーマ記事）
+ * priority: 1=優先して書く / 2=通常 / 3=反応を見てから
+ */
 interface PlanItem {
   id: string;
-  theme: string;
-  mbti: string;
+  kind: "type-theme" | "summary" | "compat" | "lovetype" | "topic";
+  priority: 1 | 2 | 3;
   slug: string;
   mainKeyword: string;
   relatedKeywords: string[];
   category: string;
+  mbti: string[];
   format: ColumnFrontmatter["format"];
+  theme?: string;
   intent: string;
+  /** 構成のヒント（同じ型の記事にしないため） */
+  angle?: string;
   status: "planned" | "prompted" | "drafted" | "skipped";
   updatedAt?: string;
 }
 
-const THEMES = [
-  { theme: "love-signs", slug: "love-signs", kw: "脈ありサイン", rel: ["好きな人にとる態度", "LINE 脈あり", "恋愛"], category: "signs", format: "checklist", intent: "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方" },
-  { theme: "no-signs", slug: "not-interested", kw: "脈なし", rel: ["脈なしサイン", "脈あり 違い", "素っ気ない"], category: "signs", format: "comparison", intent: "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方" },
-  { theme: "line", slug: "line-reply", kw: "LINE", rel: ["返信 遅い", "LINE 脈あり", "既読無視"], category: "line", format: "examples", intent: "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい" },
-  { theme: "cooling", slug: "cooling-moments", kw: "冷める瞬間", rel: ["冷める", "冷めやすい", "好きじゃなくなる"], category: "cooling", format: "qa", intent: "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方" },
-  { theme: "get-closer", slug: "get-closer", kw: "距離の縮め方", rel: ["アプローチ", "落とし方", "心を開く"], category: "approach", format: "guide", intent: "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい" },
-] as const;
+const KIND_LABEL: Record<PlanItem["kind"], string> = {
+  "type-theme": "タイプ別",
+  summary: "16タイプまとめ",
+  compat: "相性",
+  lovetype: "ラブタイプ",
+  topic: "テーマ",
+};
 
 function loadPlan(): PlanItem[] {
-  if (fs.existsSync(PLAN_FILE)) return JSON.parse(fs.readFileSync(PLAN_FILE, "utf8")).items;
-  return THEMES.flatMap((t) =>
-    MBTI_CODES.map((m) => ({
-      id: `${t.theme}:${m}`,
-      theme: t.theme,
-      mbti: m,
-      slug: `${m.toLowerCase()}-${t.slug}`,
-      mainKeyword: `${m} ${t.kw}`,
-      relatedKeywords: [...t.rel.map((r) => `${m} ${r}`), `${MBTI_NICKNAMES[m]}タイプ 恋愛`],
-      category: t.category,
-      format: t.format,
-      intent: t.intent,
-      status: "planned" as const,
-    })),
-  );
+  if (!fs.existsSync(PLAN_FILE)) throw new Error(`${rel(PLAN_FILE)} がありません`);
+  return JSON.parse(fs.readFileSync(PLAN_FILE, "utf8")).items;
 }
 
 function savePlan(items: PlanItem[]) {
-  fs.mkdirSync(path.dirname(PLAN_FILE), { recursive: true });
   // 既存記事と照合して進み具合を更新
   const slugs = new Set(readColumnFiles().map((c) => c.fm.slug));
   for (const i of items) if (slugs.has(i.slug) && i.status !== "skipped") i.status = "drafted";
-  fs.writeFileSync(
-    PLAN_FILE,
-    JSON.stringify({ note: "キーワード企画（テーマ×MBTI）。status: planned=未着手 / prompted=プロンプト作成済み / drafted=記事あり / skipped=見送り", updatedAt: new Date().toISOString(), items }, null, 2) + "\n",
-  );
+  const raw = JSON.parse(fs.readFileSync(PLAN_FILE, "utf8"));
+  fs.writeFileSync(PLAN_FILE, JSON.stringify({ ...raw, updatedAt: new Date().toISOString(), items }, null, 2) + "\n");
 }
 
 function plan() {
   const items = loadPlan();
   savePlan(items);
-  const count = (s: string) => items.filter((i) => i.status === s).length;
-  console.log(C.bold(`キーワード企画 ${items.length}件`) + `  未着手 ${count("planned")} / プロンプト作成済み ${count("prompted")} / 記事あり ${count("drafted")} / 見送り ${count("skipped")}`);
-  for (const t of THEMES) {
-    const row = items.filter((i) => i.theme === t.theme).map((i) => (i.status === "drafted" ? C.green(i.mbti) : i.status === "prompted" ? C.yellow(i.mbti) : C.dim(i.mbti)));
-    console.log(`  ${t.kw.padEnd(8, "　")} ${row.join(" ")}`);
+  const count = (st: string) => items.filter((i) => i.status === st).length;
+  console.log(C.bold(`記事企画 ${items.length}件`) + `  未着手 ${count("planned")} / 記事あり ${count("drafted")} / 見送り ${count("skipped")}`);
+  for (const k of Object.keys(KIND_LABEL) as PlanItem["kind"][]) {
+    const row = items.filter((i) => i.kind === k);
+    if (!row.length) continue;
+    console.log(C.bold(`\n${KIND_LABEL[k]}（${row.length}）`));
+    for (const i of row.sort((a, b) => a.priority - b.priority)) {
+      const mark = i.status === "drafted" ? C.green("済") : i.status === "skipped" ? C.dim("見送") : i.priority === 1 ? C.yellow("★ ") : "  ";
+      console.log(`  ${mark} ${i.mainKeyword.padEnd(24, "　")} ${C.dim(i.slug)}`);
+    }
   }
-  console.log(C.dim(`\n${rel(PLAN_FILE)} を更新しました`));
 }
 
 // ---------------------------------------------------------------- generate
 function buildPrompt(item: PlanItem, existing: RawColumn[]): string {
   const cat = COLUMN_CATEGORIES.find((c) => c.slug === item.category)!;
-  const same = existing.filter((c) => c.fm.mbti?.includes(item.mbti) || c.fm.theme === item.theme).map((c) => `- ${c.fm.title}（/column/${c.fm.slug}/）`);
+  const same = existing
+    .filter((c) => c.fm.mbti?.some((m) => item.mbti.includes(m)) || (item.theme && c.fm.theme === item.theme))
+    .map((c) => `- ${c.fm.title}（/column/${c.fm.slug}/）`);
+  const types = item.mbti.length ? item.mbti.map((m) => `${m}（${MBTI_NICKNAMES[m as keyof typeof MBTI_NICKNAMES]}）`).join("・") : "16タイプ全体";
   return `あなたは女性向け恋愛心理メディア「恋のタイプ分析室」の編集者です。以下の条件で、恋愛コラム1本を日本語で書いてください。
 
 # 記事の条件
 - メインキーワード: ${item.mainKeyword}
 - 関連キーワード: ${item.relatedKeywords.join("、")}
 - 検索意図: ${item.intent}
-- 対象MBTI: ${item.mbti}（${MBTI_NICKNAMES[item.mbti as keyof typeof MBTI_NICKNAMES]}）
+- 対象: ${types}${item.angle ? `\n- 切り口: ${item.angle}` : ""}
 - カテゴリ: ${cat.label}（category: ${item.category}）
 - 構成パターン: ${item.format}
 
 # 守ること（品質ルール）
-1. ${item.mbti}ならではの内容にする。MBTI名を入れ替えれば他タイプにも使える一般論は書かない（機械的に類似度をチェックしています）
+1. ${types}ならではの内容にする。MBTI名を入れ替えれば他タイプにも使える一般論は書かない（機械的に類似度をチェックしています）
 2. 検索意図に冒頭ですぐ答える。水増し・同じことの繰り返しをしない。本文は2500〜6000文字
 3. 体験談・読者の声・独自調査・アンケート・統計の数値を創作しない。「〇〇%の人が」「当サイトの調査」は禁止
 4. 心理学・研究に触れる場合は、実在して確認できる出典を sources に入れる。確認できない場合は触れない
@@ -304,10 +306,10 @@ mainKeyword: "${item.mainKeyword}"
 relatedKeywords: ${JSON.stringify(item.relatedKeywords)}
 description: "（80〜120文字の meta description）"
 category: "${item.category}"
-mbti: ["${item.mbti}"]
+mbti: ${JSON.stringify(item.mbti)}
 loveTypes: []   # 本文で触れたラブタイプのコード（例: "LCRO"）
 format: "${item.format}"
-theme: "${item.theme}"
+theme: "${item.theme ?? item.slug}"
 points: ["この記事でわかること1", "2", "3"]
 thumbnailAlt: "（サムネイルの説明文）"
 sources: []     # [{title, url, publisher}] 実在が確認できるもののみ

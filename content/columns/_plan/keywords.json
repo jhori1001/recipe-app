@@ -1,1366 +1,784 @@
 {
-  "note": "キーワード企画（テーマ×MBTI）。status: planned=未着手 / prompted=プロンプト作成済み / drafted=記事あり / skipped=見送り",
-  "updatedAt": "2026-12-10T00:38:29.023Z",
+  "note": "記事企画。テーマ×16タイプを機械的に全部作ると量産記事と見なされやすいため、検索されやすいと考えられる組み合わせ・16タイプまとめ・相性・ラブタイプ・テーマ記事を混ぜている。priority 1=優先 / 2=通常 / 3=反応を見てから。優先度は一般的な傾向にもとづく仮の判断で、検索ボリュームは未計測（公開後に Search Console のデータで見直す）",
+  "updatedAt": "2026-12-10T00:59:53.217Z",
   "items": [
     {
-      "id": "love-signs:INTJ",
-      "theme": "love-signs",
-      "mbti": "INTJ",
-      "slug": "intj-love-signs",
-      "mainKeyword": "INTJ 脈ありサイン",
-      "relatedKeywords": [
-        "INTJ 好きな人にとる態度",
-        "INTJ LINE 脈あり",
-        "INTJ 恋愛",
-        "建築家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:INTP",
-      "theme": "love-signs",
-      "mbti": "INTP",
-      "slug": "intp-love-signs",
-      "mainKeyword": "INTP 脈ありサイン",
-      "relatedKeywords": [
-        "INTP 好きな人にとる態度",
-        "INTP LINE 脈あり",
-        "INTP 恋愛",
-        "論理学者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ENTJ",
-      "theme": "love-signs",
-      "mbti": "ENTJ",
-      "slug": "entj-love-signs",
-      "mainKeyword": "ENTJ 脈ありサイン",
-      "relatedKeywords": [
-        "ENTJ 好きな人にとる態度",
-        "ENTJ LINE 脈あり",
-        "ENTJ 恋愛",
-        "指揮官タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ENTP",
-      "theme": "love-signs",
-      "mbti": "ENTP",
-      "slug": "entp-love-signs",
-      "mainKeyword": "ENTP 脈ありサイン",
-      "relatedKeywords": [
-        "ENTP 好きな人にとる態度",
-        "ENTP LINE 脈あり",
-        "ENTP 恋愛",
-        "討論者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:INFJ",
-      "theme": "love-signs",
-      "mbti": "INFJ",
-      "slug": "infj-love-signs",
-      "mainKeyword": "INFJ 脈ありサイン",
-      "relatedKeywords": [
-        "INFJ 好きな人にとる態度",
-        "INFJ LINE 脈あり",
-        "INFJ 恋愛",
-        "提唱者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:INFP",
-      "theme": "love-signs",
-      "mbti": "INFP",
-      "slug": "infp-love-signs",
-      "mainKeyword": "INFP 脈ありサイン",
-      "relatedKeywords": [
-        "INFP 好きな人にとる態度",
-        "INFP LINE 脈あり",
-        "INFP 恋愛",
-        "仲介者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "drafted"
-    },
-    {
-      "id": "love-signs:ENFJ",
-      "theme": "love-signs",
-      "mbti": "ENFJ",
-      "slug": "enfj-love-signs",
-      "mainKeyword": "ENFJ 脈ありサイン",
-      "relatedKeywords": [
-        "ENFJ 好きな人にとる態度",
-        "ENFJ LINE 脈あり",
-        "ENFJ 恋愛",
-        "主人公タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ENFP",
-      "theme": "love-signs",
-      "mbti": "ENFP",
-      "slug": "enfp-love-signs",
-      "mainKeyword": "ENFP 脈ありサイン",
-      "relatedKeywords": [
-        "ENFP 好きな人にとる態度",
-        "ENFP LINE 脈あり",
-        "ENFP 恋愛",
-        "運動家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ISTJ",
-      "theme": "love-signs",
-      "mbti": "ISTJ",
-      "slug": "istj-love-signs",
-      "mainKeyword": "ISTJ 脈ありサイン",
-      "relatedKeywords": [
-        "ISTJ 好きな人にとる態度",
-        "ISTJ LINE 脈あり",
-        "ISTJ 恋愛",
-        "管理者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ISFJ",
-      "theme": "love-signs",
-      "mbti": "ISFJ",
-      "slug": "isfj-love-signs",
-      "mainKeyword": "ISFJ 脈ありサイン",
-      "relatedKeywords": [
-        "ISFJ 好きな人にとる態度",
-        "ISFJ LINE 脈あり",
-        "ISFJ 恋愛",
-        "擁護者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ESTJ",
-      "theme": "love-signs",
-      "mbti": "ESTJ",
-      "slug": "estj-love-signs",
-      "mainKeyword": "ESTJ 脈ありサイン",
-      "relatedKeywords": [
-        "ESTJ 好きな人にとる態度",
-        "ESTJ LINE 脈あり",
-        "ESTJ 恋愛",
-        "幹部タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ESFJ",
-      "theme": "love-signs",
-      "mbti": "ESFJ",
-      "slug": "esfj-love-signs",
-      "mainKeyword": "ESFJ 脈ありサイン",
-      "relatedKeywords": [
-        "ESFJ 好きな人にとる態度",
-        "ESFJ LINE 脈あり",
-        "ESFJ 恋愛",
-        "領事タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ISTP",
-      "theme": "love-signs",
-      "mbti": "ISTP",
-      "slug": "istp-love-signs",
-      "mainKeyword": "ISTP 脈ありサイン",
-      "relatedKeywords": [
-        "ISTP 好きな人にとる態度",
-        "ISTP LINE 脈あり",
-        "ISTP 恋愛",
-        "巨匠タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ISFP",
-      "theme": "love-signs",
-      "mbti": "ISFP",
-      "slug": "isfp-love-signs",
-      "mainKeyword": "ISFP 脈ありサイン",
-      "relatedKeywords": [
-        "ISFP 好きな人にとる態度",
-        "ISFP LINE 脈あり",
-        "ISFP 恋愛",
-        "冒険家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
-    },
-    {
-      "id": "love-signs:ESTP",
-      "theme": "love-signs",
-      "mbti": "ESTP",
+      "id": "estp-love-signs",
+      "kind": "type-theme",
+      "priority": 1,
       "slug": "estp-love-signs",
       "mainKeyword": "ESTP 脈ありサイン",
       "relatedKeywords": [
         "ESTP 好きな人にとる態度",
         "ESTP LINE 脈あり",
-        "ESTP 恋愛",
         "起業家タイプ 恋愛"
       ],
       "category": "signs",
+      "mbti": [
+        "ESTP"
+      ],
       "format": "checklist",
-      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "drafted"
-    },
-    {
-      "id": "love-signs:ESFP",
       "theme": "love-signs",
-      "mbti": "ESFP",
-      "slug": "esfp-love-signs",
-      "mainKeyword": "ESFP 脈ありサイン",
-      "relatedKeywords": [
-        "ESFP 好きな人にとる態度",
-        "ESFP LINE 脈あり",
-        "ESFP 恋愛",
-        "エンターテイナータイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "checklist",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "no-signs:INTJ",
-      "theme": "no-signs",
-      "mbti": "INTJ",
-      "slug": "intj-not-interested",
-      "mainKeyword": "INTJ 脈なし",
-      "relatedKeywords": [
-        "INTJ 脈なしサイン",
-        "INTJ 脈あり 違い",
-        "INTJ 素っ気ない",
-        "建築家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "drafted"
-    },
-    {
-      "id": "no-signs:INTP",
-      "theme": "no-signs",
-      "mbti": "INTP",
-      "slug": "intp-not-interested",
-      "mainKeyword": "INTP 脈なし",
-      "relatedKeywords": [
-        "INTP 脈なしサイン",
-        "INTP 脈あり 違い",
-        "INTP 素っ気ない",
-        "論理学者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ENTJ",
-      "theme": "no-signs",
-      "mbti": "ENTJ",
-      "slug": "entj-not-interested",
-      "mainKeyword": "ENTJ 脈なし",
-      "relatedKeywords": [
-        "ENTJ 脈なしサイン",
-        "ENTJ 脈あり 違い",
-        "ENTJ 素っ気ない",
-        "指揮官タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ENTP",
-      "theme": "no-signs",
-      "mbti": "ENTP",
-      "slug": "entp-not-interested",
-      "mainKeyword": "ENTP 脈なし",
-      "relatedKeywords": [
-        "ENTP 脈なしサイン",
-        "ENTP 脈あり 違い",
-        "ENTP 素っ気ない",
-        "討論者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:INFJ",
-      "theme": "no-signs",
-      "mbti": "INFJ",
-      "slug": "infj-not-interested",
-      "mainKeyword": "INFJ 脈なし",
-      "relatedKeywords": [
-        "INFJ 脈なしサイン",
-        "INFJ 脈あり 違い",
-        "INFJ 素っ気ない",
-        "提唱者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:INFP",
-      "theme": "no-signs",
-      "mbti": "INFP",
-      "slug": "infp-not-interested",
-      "mainKeyword": "INFP 脈なし",
-      "relatedKeywords": [
-        "INFP 脈なしサイン",
-        "INFP 脈あり 違い",
-        "INFP 素っ気ない",
-        "仲介者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ENFJ",
-      "theme": "no-signs",
-      "mbti": "ENFJ",
-      "slug": "enfj-not-interested",
-      "mainKeyword": "ENFJ 脈なし",
-      "relatedKeywords": [
-        "ENFJ 脈なしサイン",
-        "ENFJ 脈あり 違い",
-        "ENFJ 素っ気ない",
-        "主人公タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ENFP",
-      "theme": "no-signs",
-      "mbti": "ENFP",
-      "slug": "enfp-not-interested",
-      "mainKeyword": "ENFP 脈なし",
-      "relatedKeywords": [
-        "ENFP 脈なしサイン",
-        "ENFP 脈あり 違い",
-        "ENFP 素っ気ない",
-        "運動家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ISTJ",
-      "theme": "no-signs",
-      "mbti": "ISTJ",
-      "slug": "istj-not-interested",
-      "mainKeyword": "ISTJ 脈なし",
-      "relatedKeywords": [
-        "ISTJ 脈なしサイン",
-        "ISTJ 脈あり 違い",
-        "ISTJ 素っ気ない",
-        "管理者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ISFJ",
-      "theme": "no-signs",
-      "mbti": "ISFJ",
-      "slug": "isfj-not-interested",
-      "mainKeyword": "ISFJ 脈なし",
-      "relatedKeywords": [
-        "ISFJ 脈なしサイン",
-        "ISFJ 脈あり 違い",
-        "ISFJ 素っ気ない",
-        "擁護者タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ESTJ",
-      "theme": "no-signs",
-      "mbti": "ESTJ",
-      "slug": "estj-not-interested",
-      "mainKeyword": "ESTJ 脈なし",
-      "relatedKeywords": [
-        "ESTJ 脈なしサイン",
-        "ESTJ 脈あり 違い",
-        "ESTJ 素っ気ない",
-        "幹部タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ESFJ",
-      "theme": "no-signs",
-      "mbti": "ESFJ",
-      "slug": "esfj-not-interested",
-      "mainKeyword": "ESFJ 脈なし",
-      "relatedKeywords": [
-        "ESFJ 脈なしサイン",
-        "ESFJ 脈あり 違い",
-        "ESFJ 素っ気ない",
-        "領事タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ISTP",
-      "theme": "no-signs",
-      "mbti": "ISTP",
-      "slug": "istp-not-interested",
-      "mainKeyword": "ISTP 脈なし",
-      "relatedKeywords": [
-        "ISTP 脈なしサイン",
-        "ISTP 脈あり 違い",
-        "ISTP 素っ気ない",
-        "巨匠タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ISFP",
-      "theme": "no-signs",
-      "mbti": "ISFP",
-      "slug": "isfp-not-interested",
-      "mainKeyword": "ISFP 脈なし",
-      "relatedKeywords": [
-        "ISFP 脈なしサイン",
-        "ISFP 脈あり 違い",
-        "ISFP 素っ気ない",
-        "冒険家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ESTP",
-      "theme": "no-signs",
-      "mbti": "ESTP",
-      "slug": "estp-not-interested",
-      "mainKeyword": "ESTP 脈なし",
-      "relatedKeywords": [
-        "ESTP 脈なしサイン",
-        "ESTP 脈あり 違い",
-        "ESTP 素っ気ない",
-        "起業家タイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "no-signs:ESFP",
-      "theme": "no-signs",
-      "mbti": "ESFP",
-      "slug": "esfp-not-interested",
-      "mainKeyword": "ESFP 脈なし",
-      "relatedKeywords": [
-        "ESFP 脈なしサイン",
-        "ESFP 脈あり 違い",
-        "ESFP 素っ気ない",
-        "エンターテイナータイプ 恋愛"
-      ],
-      "category": "signs",
-      "format": "comparison",
-      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと、脈ありとの違い、勘違いしやすいパターン、関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "line:INTJ",
-      "theme": "line",
-      "mbti": "INTJ",
-      "slug": "intj-line-reply",
-      "mainKeyword": "INTJ LINE",
-      "relatedKeywords": [
-        "INTJ 返信 遅い",
-        "INTJ LINE 脈あり",
-        "INTJ 既読無視",
-        "建築家タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:INTP",
-      "theme": "line",
-      "mbti": "INTP",
-      "slug": "intp-line-reply",
-      "mainKeyword": "INTP LINE",
-      "relatedKeywords": [
-        "INTP 返信 遅い",
-        "INTP LINE 脈あり",
-        "INTP 既読無視",
-        "論理学者タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ENTJ",
-      "theme": "line",
-      "mbti": "ENTJ",
-      "slug": "entj-line-reply",
-      "mainKeyword": "ENTJ LINE",
-      "relatedKeywords": [
-        "ENTJ 返信 遅い",
-        "ENTJ LINE 脈あり",
-        "ENTJ 既読無視",
-        "指揮官タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ENTP",
-      "theme": "line",
-      "mbti": "ENTP",
-      "slug": "entp-line-reply",
-      "mainKeyword": "ENTP LINE",
-      "relatedKeywords": [
-        "ENTP 返信 遅い",
-        "ENTP LINE 脈あり",
-        "ENTP 既読無視",
-        "討論者タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:INFJ",
-      "theme": "line",
-      "mbti": "INFJ",
-      "slug": "infj-line-reply",
-      "mainKeyword": "INFJ LINE",
-      "relatedKeywords": [
-        "INFJ 返信 遅い",
-        "INFJ LINE 脈あり",
-        "INFJ 既読無視",
-        "提唱者タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:INFP",
-      "theme": "line",
-      "mbti": "INFP",
+      "id": "infp-line-reply",
+      "kind": "type-theme",
+      "priority": 1,
       "slug": "infp-line-reply",
       "mainKeyword": "INFP LINE",
       "relatedKeywords": [
         "INFP 返信 遅い",
         "INFP LINE 脈あり",
-        "INFP 既読無視",
         "仲介者タイプ 恋愛"
       ],
       "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "drafted"
-    },
-    {
-      "id": "line:ENFJ",
-      "theme": "line",
-      "mbti": "ENFJ",
-      "slug": "enfj-line-reply",
-      "mainKeyword": "ENFJ LINE",
-      "relatedKeywords": [
-        "ENFJ 返信 遅い",
-        "ENFJ LINE 脈あり",
-        "ENFJ 既読無視",
-        "主人公タイプ 恋愛"
+      "mbti": [
+        "INFP"
       ],
-      "category": "line",
       "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ENFP",
       "theme": "line",
-      "mbti": "ENFP",
-      "slug": "enfp-line-reply",
-      "mainKeyword": "ENFP LINE",
-      "relatedKeywords": [
-        "ENFP 返信 遅い",
-        "ENFP LINE 脈あり",
-        "ENFP 既読無視",
-        "運動家タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "drafted"
+      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツ",
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "line:ISTJ",
-      "theme": "line",
-      "mbti": "ISTJ",
-      "slug": "istj-line-reply",
-      "mainKeyword": "ISTJ LINE",
+      "id": "intj-not-interested",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "intj-not-interested",
+      "mainKeyword": "INTJ 脈なし",
       "relatedKeywords": [
-        "ISTJ 返信 遅い",
-        "ISTJ LINE 脈あり",
-        "ISTJ 既読無視",
-        "管理者タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ISFJ",
-      "theme": "line",
-      "mbti": "ISFJ",
-      "slug": "isfj-line-reply",
-      "mainKeyword": "ISFJ LINE",
-      "relatedKeywords": [
-        "ISFJ 返信 遅い",
-        "ISFJ LINE 脈あり",
-        "ISFJ 既読無視",
-        "擁護者タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ESTJ",
-      "theme": "line",
-      "mbti": "ESTJ",
-      "slug": "estj-line-reply",
-      "mainKeyword": "ESTJ LINE",
-      "relatedKeywords": [
-        "ESTJ 返信 遅い",
-        "ESTJ LINE 脈あり",
-        "ESTJ 既読無視",
-        "幹部タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ESFJ",
-      "theme": "line",
-      "mbti": "ESFJ",
-      "slug": "esfj-line-reply",
-      "mainKeyword": "ESFJ LINE",
-      "relatedKeywords": [
-        "ESFJ 返信 遅い",
-        "ESFJ LINE 脈あり",
-        "ESFJ 既読無視",
-        "領事タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ISTP",
-      "theme": "line",
-      "mbti": "ISTP",
-      "slug": "istp-line-reply",
-      "mainKeyword": "ISTP LINE",
-      "relatedKeywords": [
-        "ISTP 返信 遅い",
-        "ISTP LINE 脈あり",
-        "ISTP 既読無視",
-        "巨匠タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ISFP",
-      "theme": "line",
-      "mbti": "ISFP",
-      "slug": "isfp-line-reply",
-      "mainKeyword": "ISFP LINE",
-      "relatedKeywords": [
-        "ISFP 返信 遅い",
-        "ISFP LINE 脈あり",
-        "ISFP 既読無視",
-        "冒険家タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ESTP",
-      "theme": "line",
-      "mbti": "ESTP",
-      "slug": "estp-line-reply",
-      "mainKeyword": "ESTP LINE",
-      "relatedKeywords": [
-        "ESTP 返信 遅い",
-        "ESTP LINE 脈あり",
-        "ESTP 既読無視",
-        "起業家タイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "line:ESFP",
-      "theme": "line",
-      "mbti": "ESFP",
-      "slug": "esfp-line-reply",
-      "mainKeyword": "ESFP LINE",
-      "relatedKeywords": [
-        "ESFP 返信 遅い",
-        "ESFP LINE 脈あり",
-        "ESFP 既読無視",
-        "エンターテイナータイプ 恋愛"
-      ],
-      "category": "line",
-      "format": "examples",
-      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:INTJ",
-      "theme": "cooling",
-      "mbti": "INTJ",
-      "slug": "intj-cooling-moments",
-      "mainKeyword": "INTJ 冷める瞬間",
-      "relatedKeywords": [
-        "INTJ 冷める",
-        "INTJ 冷めやすい",
-        "INTJ 好きじゃなくなる",
+        "INTJ 脈なしサイン",
+        "INTJ 素っ気ない",
         "建築家タイプ 恋愛"
       ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:INTP",
-      "theme": "cooling",
-      "mbti": "INTP",
-      "slug": "intp-cooling-moments",
-      "mainKeyword": "INTP 冷める瞬間",
-      "relatedKeywords": [
-        "INTP 冷める",
-        "INTP 冷めやすい",
-        "INTP 好きじゃなくなる",
-        "論理学者タイプ 恋愛"
+      "category": "signs",
+      "mbti": [
+        "INTJ"
       ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと脈ありとの違い、勘違いしやすいパターン",
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "cooling:ENTJ",
-      "theme": "cooling",
-      "mbti": "ENTJ",
-      "slug": "entj-cooling-moments",
-      "mainKeyword": "ENTJ 冷める瞬間",
-      "relatedKeywords": [
-        "ENTJ 冷める",
-        "ENTJ 冷めやすい",
-        "ENTJ 好きじゃなくなる",
-        "指揮官タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ENTP",
-      "theme": "cooling",
-      "mbti": "ENTP",
-      "slug": "entp-cooling-moments",
-      "mainKeyword": "ENTP 冷める瞬間",
-      "relatedKeywords": [
-        "ENTP 冷める",
-        "ENTP 冷めやすい",
-        "ENTP 好きじゃなくなる",
-        "討論者タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:INFJ",
-      "theme": "cooling",
-      "mbti": "INFJ",
-      "slug": "infj-cooling-moments",
-      "mainKeyword": "INFJ 冷める瞬間",
-      "relatedKeywords": [
-        "INFJ 冷める",
-        "INFJ 冷めやすい",
-        "INFJ 好きじゃなくなる",
-        "提唱者タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:INFP",
-      "theme": "cooling",
-      "mbti": "INFP",
-      "slug": "infp-cooling-moments",
-      "mainKeyword": "INFP 冷める瞬間",
-      "relatedKeywords": [
-        "INFP 冷める",
-        "INFP 冷めやすい",
-        "INFP 好きじゃなくなる",
-        "仲介者タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ENFJ",
-      "theme": "cooling",
-      "mbti": "ENFJ",
-      "slug": "enfj-cooling-moments",
-      "mainKeyword": "ENFJ 冷める瞬間",
-      "relatedKeywords": [
-        "ENFJ 冷める",
-        "ENFJ 冷めやすい",
-        "ENFJ 好きじゃなくなる",
-        "主人公タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ENFP",
-      "theme": "cooling",
-      "mbti": "ENFP",
+      "id": "enfp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 1,
       "slug": "enfp-cooling-moments",
       "mainKeyword": "ENFP 冷める瞬間",
       "relatedKeywords": [
         "ENFP 冷める",
         "ENFP 冷めやすい",
-        "ENFP 好きじゃなくなる",
         "運動家タイプ 恋愛"
       ],
       "category": "cooling",
+      "mbti": [
+        "ENFP"
+      ],
       "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "drafted"
-    },
-    {
-      "id": "cooling:ISTJ",
       "theme": "cooling",
-      "mbti": "ISTJ",
-      "slug": "istj-cooling-moments",
-      "mainKeyword": "ISTJ 冷める瞬間",
-      "relatedKeywords": [
-        "ISTJ 冷める",
-        "ISTJ 冷めやすい",
-        "ISTJ 好きじゃなくなる",
-        "管理者タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
       "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "cooling:ISFJ",
-      "theme": "cooling",
-      "mbti": "ISFJ",
-      "slug": "isfj-cooling-moments",
-      "mainKeyword": "ISFJ 冷める瞬間",
-      "relatedKeywords": [
-        "ISFJ 冷める",
-        "ISFJ 冷めやすい",
-        "ISFJ 好きじゃなくなる",
-        "擁護者タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ESTJ",
-      "theme": "cooling",
-      "mbti": "ESTJ",
-      "slug": "estj-cooling-moments",
-      "mainKeyword": "ESTJ 冷める瞬間",
-      "relatedKeywords": [
-        "ESTJ 冷める",
-        "ESTJ 冷めやすい",
-        "ESTJ 好きじゃなくなる",
-        "幹部タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ESFJ",
-      "theme": "cooling",
-      "mbti": "ESFJ",
-      "slug": "esfj-cooling-moments",
-      "mainKeyword": "ESFJ 冷める瞬間",
-      "relatedKeywords": [
-        "ESFJ 冷める",
-        "ESFJ 冷めやすい",
-        "ESFJ 好きじゃなくなる",
-        "領事タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ISTP",
-      "theme": "cooling",
-      "mbti": "ISTP",
-      "slug": "istp-cooling-moments",
-      "mainKeyword": "ISTP 冷める瞬間",
-      "relatedKeywords": [
-        "ISTP 冷める",
-        "ISTP 冷めやすい",
-        "ISTP 好きじゃなくなる",
-        "巨匠タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "drafted"
-    },
-    {
-      "id": "cooling:ISFP",
-      "theme": "cooling",
-      "mbti": "ISFP",
-      "slug": "isfp-cooling-moments",
-      "mainKeyword": "ISFP 冷める瞬間",
-      "relatedKeywords": [
-        "ISFP 冷める",
-        "ISFP 冷めやすい",
-        "ISFP 好きじゃなくなる",
-        "冒険家タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ESTP",
-      "theme": "cooling",
-      "mbti": "ESTP",
-      "slug": "estp-cooling-moments",
-      "mainKeyword": "ESTP 冷める瞬間",
-      "relatedKeywords": [
-        "ESTP 冷める",
-        "ESTP 冷めやすい",
-        "ESTP 好きじゃなくなる",
-        "起業家タイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "cooling:ESFP",
-      "theme": "cooling",
-      "mbti": "ESFP",
-      "slug": "esfp-cooling-moments",
-      "mainKeyword": "ESFP 冷める瞬間",
-      "relatedKeywords": [
-        "ESFP 冷める",
-        "ESFP 冷めやすい",
-        "ESFP 好きじゃなくなる",
-        "エンターテイナータイプ 恋愛"
-      ],
-      "category": "cooling",
-      "format": "qa",
-      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:INTJ",
-      "theme": "get-closer",
-      "mbti": "INTJ",
-      "slug": "intj-get-closer",
-      "mainKeyword": "INTJ 距離の縮め方",
-      "relatedKeywords": [
-        "INTJ アプローチ",
-        "INTJ 落とし方",
-        "INTJ 心を開く",
-        "建築家タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:INTP",
-      "theme": "get-closer",
-      "mbti": "INTP",
-      "slug": "intp-get-closer",
-      "mainKeyword": "INTP 距離の縮め方",
-      "relatedKeywords": [
-        "INTP アプローチ",
-        "INTP 落とし方",
-        "INTP 心を開く",
-        "論理学者タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:ENTJ",
-      "theme": "get-closer",
-      "mbti": "ENTJ",
-      "slug": "entj-get-closer",
-      "mainKeyword": "ENTJ 距離の縮め方",
-      "relatedKeywords": [
-        "ENTJ アプローチ",
-        "ENTJ 落とし方",
-        "ENTJ 心を開く",
-        "指揮官タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:ENTP",
-      "theme": "get-closer",
-      "mbti": "ENTP",
-      "slug": "entp-get-closer",
-      "mainKeyword": "ENTP 距離の縮め方",
-      "relatedKeywords": [
-        "ENTP アプローチ",
-        "ENTP 落とし方",
-        "ENTP 心を開く",
-        "討論者タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:INFJ",
-      "theme": "get-closer",
-      "mbti": "INFJ",
-      "slug": "infj-get-closer",
-      "mainKeyword": "INFJ 距離の縮め方",
-      "relatedKeywords": [
-        "INFJ アプローチ",
-        "INFJ 落とし方",
-        "INFJ 心を開く",
-        "提唱者タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:INFP",
-      "theme": "get-closer",
-      "mbti": "INFP",
-      "slug": "infp-get-closer",
-      "mainKeyword": "INFP 距離の縮め方",
-      "relatedKeywords": [
-        "INFP アプローチ",
-        "INFP 落とし方",
-        "INFP 心を開く",
-        "仲介者タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:ENFJ",
-      "theme": "get-closer",
-      "mbti": "ENFJ",
-      "slug": "enfj-get-closer",
-      "mainKeyword": "ENFJ 距離の縮め方",
-      "relatedKeywords": [
-        "ENFJ アプローチ",
-        "ENFJ 落とし方",
-        "ENFJ 心を開く",
-        "主人公タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:ENFP",
-      "theme": "get-closer",
-      "mbti": "ENFP",
-      "slug": "enfp-get-closer",
-      "mainKeyword": "ENFP 距離の縮め方",
-      "relatedKeywords": [
-        "ENFP アプローチ",
-        "ENFP 落とし方",
-        "ENFP 心を開く",
-        "運動家タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:ISTJ",
-      "theme": "get-closer",
-      "mbti": "ISTJ",
-      "slug": "istj-get-closer",
-      "mainKeyword": "ISTJ 距離の縮め方",
-      "relatedKeywords": [
-        "ISTJ アプローチ",
-        "ISTJ 落とし方",
-        "ISTJ 心を開く",
-        "管理者タイプ 恋愛"
-      ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
-    },
-    {
-      "id": "get-closer:ISFJ",
-      "theme": "get-closer",
-      "mbti": "ISFJ",
+      "id": "isfj-get-closer",
+      "kind": "type-theme",
+      "priority": 1,
       "slug": "isfj-get-closer",
       "mainKeyword": "ISFJ 距離の縮め方",
       "relatedKeywords": [
         "ISFJ アプローチ",
         "ISFJ 落とし方",
-        "ISFJ 心を開く",
         "擁護者タイプ 恋愛"
       ],
       "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "drafted"
-    },
-    {
-      "id": "get-closer:ESTJ",
-      "theme": "get-closer",
-      "mbti": "ESTJ",
-      "slug": "estj-get-closer",
-      "mainKeyword": "ESTJ 距離の縮め方",
-      "relatedKeywords": [
-        "ESTJ アプローチ",
-        "ESTJ 落とし方",
-        "ESTJ 心を開く",
-        "幹部タイプ 恋愛"
+      "mbti": [
+        "ISFJ"
       ],
-      "category": "approach",
       "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
+      "theme": "get-closer",
+      "intent": "そのタイプの好きな人と仲良くなる方法を段階ごとの行動・会話例で",
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "get-closer:ESFJ",
-      "theme": "get-closer",
-      "mbti": "ESFJ",
-      "slug": "esfj-get-closer",
-      "mainKeyword": "ESFJ 距離の縮め方",
+      "id": "infp-love-signs",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "infp-love-signs",
+      "mainKeyword": "INFP 脈ありサイン",
       "relatedKeywords": [
-        "ESFJ アプローチ",
-        "ESFJ 落とし方",
-        "ESFJ 心を開く",
-        "領事タイプ 恋愛"
+        "INFP 好きな人にとる態度",
+        "INFP LINE 脈あり",
+        "仲介者タイプ 恋愛"
       ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
+      "category": "signs",
+      "mbti": [
+        "INFP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "get-closer:ISTP",
-      "theme": "get-closer",
-      "mbti": "ISTP",
-      "slug": "istp-get-closer",
-      "mainKeyword": "ISTP 距離の縮め方",
+      "id": "enfp-line-reply",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "enfp-line-reply",
+      "mainKeyword": "ENFP LINE",
       "relatedKeywords": [
-        "ISTP アプローチ",
-        "ISTP 落とし方",
-        "ISTP 心を開く",
+        "ENFP 返信 遅い",
+        "ENFP LINE 脈あり",
+        "運動家タイプ 恋愛"
+      ],
+      "category": "line",
+      "mbti": [
+        "ENFP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツ",
+      "status": "drafted",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "istp-cooling-moments",
+      "mainKeyword": "ISTP 冷める瞬間",
+      "relatedKeywords": [
+        "ISTP 冷める",
+        "ISTP 冷めやすい",
         "巨匠タイプ 恋愛"
       ],
-      "category": "approach",
-      "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
-      "status": "planned"
+      "category": "cooling",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
+      "status": "drafted",
+      "loveTypes": []
     },
     {
-      "id": "get-closer:ISFP",
-      "theme": "get-closer",
-      "mbti": "ISFP",
-      "slug": "isfp-get-closer",
-      "mainKeyword": "ISFP 距離の縮め方",
+      "id": "infj-love-signs",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "infj-love-signs",
+      "mainKeyword": "INFJ 脈ありサイン",
       "relatedKeywords": [
-        "ISFP アプローチ",
-        "ISFP 落とし方",
-        "ISFP 心を開く",
+        "INFJ 好きな人にとる態度",
+        "INFJ LINE 脈あり",
+        "提唱者タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
+      "angle": "好意を隠すのが上手いINFJの「ドアスラム」とは違う、心を開いているサイン",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intj-love-signs",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "intj-love-signs",
+      "mainKeyword": "INTJ 脈ありサイン",
+      "relatedKeywords": [
+        "INTJ 好きな人にとる態度",
+        "INTJ LINE 脈あり",
+        "建築家タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "INTJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
+      "angle": "論理的なINTJが好きな人にだけ見せる「時間の使い方」の変化",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-love-signs",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "enfp-love-signs",
+      "mainKeyword": "ENFP 脈ありサイン",
+      "relatedKeywords": [
+        "ENFP 好きな人にとる態度",
+        "ENFP LINE 脈あり",
+        "運動家タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENFP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
+      "angle": "誰にでも明るいENFPの好意と社交性の見分け方",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entp-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entp-love-signs",
+      "mainKeyword": "ENTP 脈ありサイン",
+      "relatedKeywords": [
+        "ENTP 好きな人にとる態度",
+        "ENTP LINE 脈あり",
+        "討論者タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENTP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
+      "angle": "からかい・議論が増えるのはなぜか",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-love-signs",
+      "mainKeyword": "ISFP 脈ありサイン",
+      "relatedKeywords": [
+        "ISFP 好きな人にとる態度",
+        "ISFP LINE 脈あり",
         "冒険家タイプ 恋愛"
       ],
+      "category": "signs",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
+      "angle": "言葉より態度・センスで伝えるISFP",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-line-reply",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "infj-line-reply",
+      "mainKeyword": "INFJ LINE",
+      "relatedKeywords": [
+        "INFJ 返信 遅い",
+        "INFJ LINE 脈あり",
+        "提唱者タイプ 恋愛"
+      ],
+      "category": "line",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツ",
+      "angle": "返信の丁寧さと、急に距離を置くときのLINE",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intj-line-reply",
+      "mainKeyword": "INTJ LINE",
+      "relatedKeywords": [
+        "INTJ 返信 遅い",
+        "INTJ LINE 脈あり",
+        "建築家タイプ 恋愛"
+      ],
+      "category": "line",
+      "mbti": [
+        "INTJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツ",
+      "angle": "短文・用件中心のINTJのLINEで温度を読む",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 1,
+      "slug": "infj-cooling-moments",
+      "mainKeyword": "INFJ 冷める瞬間",
+      "relatedKeywords": [
+        "INFJ 冷める",
+        "INFJ 冷めやすい",
+        "提唱者タイプ 恋愛"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
+      "angle": "INFJが突然心を閉ざす理由と予兆",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infp-cooling-moments",
+      "mainKeyword": "INFP 冷める瞬間",
+      "relatedKeywords": [
+        "INFP 冷める",
+        "INFP 冷めやすい",
+        "仲介者タイプ 恋愛"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "INFP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
+      "angle": "理想と現実のギャップで冷めるINFP",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intj-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intj-get-closer",
+      "mainKeyword": "INTJ 距離の縮め方",
+      "relatedKeywords": [
+        "INTJ アプローチ",
+        "INTJ 落とし方",
+        "建築家タイプ 恋愛"
+      ],
       "category": "approach",
+      "mbti": [
+        "INTJ"
+      ],
       "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
+      "theme": "get-closer",
+      "intent": "そのタイプの好きな人と仲良くなる方法を段階ごとの行動・会話例で",
+      "angle": "知的な会話から距離を縮める",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infp-get-closer",
+      "mainKeyword": "INFP 距離の縮め方",
+      "relatedKeywords": [
+        "INFP アプローチ",
+        "INFP 落とし方",
+        "仲介者タイプ 恋愛"
+      ],
+      "category": "approach",
+      "mbti": [
+        "INFP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "そのタイプの好きな人と仲良くなる方法を段階ごとの行動・会話例で",
+      "angle": "INFPの心の扉を開く安心感のつくり方",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infj-not-interested",
+      "mainKeyword": "INFJ 脈なし",
+      "relatedKeywords": [
+        "INFJ 脈なしサイン",
+        "INFJ 素っ気ない",
+        "提唱者タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "相手の態度が脈なしなのか不安。脈なしのサインと脈ありとの違い、勘違いしやすいパターン",
+      "angle": "INFJの「優しいけど脈なし」の見分け方",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-line-reply-all",
+      "kind": "summary",
+      "priority": 1,
+      "slug": "mbti-line-reply-all",
+      "mainKeyword": "MBTI LINE 特徴",
+      "relatedKeywords": [
+        "MBTI 返信 遅い タイプ",
+        "MBTI LINE 脈あり"
+      ],
+      "category": "line",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "line-summary",
+      "intent": "16タイプのLINEの特徴を一覧で比べたい",
+      "angle": "16タイプを4グループで整理した早見表。個別記事があるタイプはリンク",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-love-signs-all",
+      "kind": "summary",
+      "priority": 1,
+      "slug": "mbti-love-signs-all",
+      "mainKeyword": "MBTI 脈ありサイン",
+      "relatedKeywords": [
+        "MBTI 好きな人にとる態度",
+        "MBTI 好意 わかりやすい"
+      ],
+      "category": "signs",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "signs-summary",
+      "intent": "16タイプの好意の表し方をまとめて知りたい",
+      "angle": "「言葉に出る／行動に出る／態度に出る」で分類した早見表",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-cooling-all",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-cooling-all",
+      "mainKeyword": "MBTI 冷める瞬間",
+      "relatedKeywords": [
+        "MBTI 冷めやすい",
+        "MBTI 蛙化"
+      ],
+      "category": "cooling",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "cooling-summary",
+      "intent": "タイプ別に冷めるきっかけを知りたい",
+      "angle": "冷めやすさの順位付けはせず、きっかけの違いで整理",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-jealousy-all",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-jealousy-all",
+      "mainKeyword": "MBTI 嫉妬",
+      "relatedKeywords": [
+        "MBTI 束縛",
+        "MBTI 嫉妬 表し方"
+      ],
+      "category": "jealousy",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "jealousy-summary",
+      "intent": "タイプ別の嫉妬の出方と伝え方",
+      "angle": "嫉妬「しやすさ」ではなく「出方」の違いで整理",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-approach-all",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-approach-all",
+      "mainKeyword": "MBTI 落とし方",
+      "relatedKeywords": [
+        "MBTI アプローチ",
+        "MBTI 好きな人 仲良くなる"
+      ],
+      "category": "approach",
+      "mbti": [],
+      "format": "guide",
+      "theme": "approach-summary",
+      "intent": "タイプ別のアプローチの方向性を知りたい",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-enfj-compat",
+      "kind": "compat",
+      "priority": 1,
+      "slug": "infp-enfj-compatibility",
+      "mainKeyword": "INFP ENFJ 相性",
+      "relatedKeywords": [
+        "INFP ENFJ 恋愛",
+        "INFP ENFJ カップル"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "INFP",
+        "ENFJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-INFP-ENFJ",
+      "intent": "INFPとENFJの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
+      "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-entp-compat",
+      "kind": "compat",
+      "priority": 1,
+      "slug": "infj-entp-compatibility",
+      "mainKeyword": "INFJ ENTP 相性",
+      "relatedKeywords": [
+        "INFJ ENTP 恋愛",
+        "INFJ ENTP カップル"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "INFJ",
+        "ENTP"
+      ],
+      "format": "comparison",
+      "theme": "compat-INFJ-ENTP",
+      "intent": "INFJとENTPの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
+      "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intj-enfp-compat",
+      "kind": "compat",
+      "priority": 1,
+      "slug": "intj-enfp-compatibility",
+      "mainKeyword": "INTJ ENFP 相性",
+      "relatedKeywords": [
+        "INTJ ENFP 恋愛",
+        "INTJ ENFP カップル"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "INTJ",
+        "ENFP"
+      ],
+      "format": "comparison",
+      "theme": "compat-INTJ-ENFP",
+      "intent": "INTJとENFPの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
+      "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfj-estp-compat",
+      "kind": "compat",
+      "priority": 2,
+      "slug": "isfj-estp-compatibility",
+      "mainKeyword": "ISFJ ESTP 相性",
+      "relatedKeywords": [
+        "ISFJ ESTP 恋愛",
+        "ISFJ ESTP カップル"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ISFJ",
+        "ESTP"
+      ],
+      "format": "comparison",
+      "theme": "compat-ISFJ-ESTP",
+      "intent": "ISFJとESTPの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
+      "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-infj-compat",
+      "kind": "compat",
+      "priority": 2,
+      "slug": "infp-infj-compatibility",
+      "mainKeyword": "INFP INFJ 相性",
+      "relatedKeywords": [
+        "INFP INFJ 恋愛",
+        "INFP INFJ カップル"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "INFP",
+        "INFJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-INFP-INFJ",
+      "intent": "INFPとINFJの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
+      "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-infj-compat",
+      "kind": "compat",
+      "priority": 2,
+      "slug": "enfp-infj-compatibility",
+      "mainKeyword": "ENFP INFJ 相性",
+      "relatedKeywords": [
+        "ENFP INFJ 恋愛",
+        "ENFP INFJ カップル"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ENFP",
+        "INFJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-ENFP-INFJ",
+      "intent": "ENFPとINFJの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
+      "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "lovetype-lcro",
+      "kind": "lovetype",
+      "priority": 2,
+      "slug": "lovetype-lcro",
+      "mainKeyword": "ラブタイプ ボス猫",
+      "relatedKeywords": [
+        "ボス猫 恋愛",
+        "ボス猫 MBTI"
+      ],
+      "category": "lovetype",
+      "mbti": [],
+      "loveTypes": [
+        "LCRO"
+      ],
+      "format": "guide",
+      "theme": "lovetype-LCRO",
+      "intent": "ラブタイプ「ボス猫」の恋愛傾向と、MBTIとの組み合わせによる違い",
+      "angle": "MBTI4グループとの組み合わせで違いを解説。ラブタイプ名称の利用条件は公開前に確認",
       "status": "planned"
     },
     {
-      "id": "get-closer:ESTP",
-      "theme": "get-closer",
-      "mbti": "ESTP",
-      "slug": "estp-get-closer",
-      "mainKeyword": "ESTP 距離の縮め方",
+      "id": "lovetype-fcpe",
+      "kind": "lovetype",
+      "priority": 2,
+      "slug": "lovetype-fcpe",
+      "mainKeyword": "ラブタイプ 忠犬ハチ公",
       "relatedKeywords": [
-        "ESTP アプローチ",
-        "ESTP 落とし方",
-        "ESTP 心を開く",
-        "起業家タイプ 恋愛"
+        "忠犬ハチ公 恋愛",
+        "忠犬ハチ公 MBTI"
       ],
-      "category": "approach",
+      "category": "lovetype",
+      "mbti": [],
+      "loveTypes": [
+        "FCPE"
+      ],
       "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
+      "theme": "lovetype-FCPE",
+      "intent": "ラブタイプ「忠犬ハチ公」の恋愛傾向と、MBTIとの組み合わせによる違い",
+      "angle": "MBTI4グループとの組み合わせで違いを解説。ラブタイプ名称の利用条件は公開前に確認",
       "status": "planned"
     },
     {
-      "id": "get-closer:ESFP",
-      "theme": "get-closer",
-      "mbti": "ESFP",
-      "slug": "esfp-get-closer",
-      "mainKeyword": "ESFP 距離の縮め方",
+      "id": "lovetype-fapo",
+      "kind": "lovetype",
+      "priority": 3,
+      "slug": "lovetype-fapo",
+      "mainKeyword": "ラブタイプ デビル天使",
       "relatedKeywords": [
-        "ESFP アプローチ",
-        "ESFP 落とし方",
-        "ESFP 心を開く",
-        "エンターテイナータイプ 恋愛"
+        "デビル天使 恋愛",
+        "デビル天使 MBTI"
       ],
-      "category": "approach",
+      "category": "lovetype",
+      "mbti": [],
+      "loveTypes": [
+        "FAPO"
+      ],
       "format": "guide",
-      "intent": "そのタイプの好きな人と仲良くなる方法を、段階ごとの具体的な行動・会話例で知りたい",
+      "theme": "lovetype-FAPO",
+      "intent": "ラブタイプ「デビル天使」の恋愛傾向と、MBTIとの組み合わせによる違い",
+      "angle": "MBTI4グループとの組み合わせで違いを解説。ラブタイプ名称の利用条件は公開前に確認",
       "status": "planned"
+    },
+    {
+      "id": "mbti-lovetype-guide",
+      "kind": "topic",
+      "priority": 1,
+      "slug": "mbti-lovetype-guide",
+      "mainKeyword": "MBTI ラブタイプ 組み合わせ",
+      "relatedKeywords": [
+        "MBTI ラブタイプ 違い",
+        "ラブタイプ診断 MBTI"
+      ],
+      "category": "lovetype",
+      "mbti": [],
+      "format": "guide",
+      "theme": "hub-guide",
+      "intent": "MBTIとラブタイプの違い、組み合わせると何がわかるのか",
+      "angle": "サイトの入口になる解説記事。256タイプ分析への導線",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "read-no-reply",
+      "kind": "topic",
+      "priority": 2,
+      "slug": "read-no-reply-psychology",
+      "mainKeyword": "既読スルー 心理 MBTI",
+      "relatedKeywords": [
+        "既読無視 好きな人",
+        "既読スルー 脈なし"
+      ],
+      "category": "psychology",
+      "mbti": [],
+      "format": "qa",
+      "theme": "read-no-reply",
+      "intent": "好きな人の既読スルーの理由を知りたい。タイプによる違い",
+      "angle": "理由を断定せず、考えられる背景をタイプのグループ別に",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "reunion-by-group",
+      "kind": "topic",
+      "priority": 3,
+      "slug": "mbti-reunion",
+      "mainKeyword": "MBTI 復縁",
+      "relatedKeywords": [
+        "MBTI 別れた後",
+        "MBTI 元恋人 連絡"
+      ],
+      "category": "breakup",
+      "mbti": [],
+      "format": "qa",
+      "theme": "reunion",
+      "intent": "別れた相手との復縁を考えるときの、タイプ別の考え方",
+      "angle": "復縁できると約束しない。距離の置き方を中心に",
+      "status": "planned",
+      "loveTypes": []
     }
   ]
 }
