@@ -130,7 +130,9 @@ title: チェックリスト
 
 ## 5. 記事の作り方（AI・API不要）
 
-外部APIや有料サービスは使わない。プロンプトを書き出し、普段使っている ChatGPT などに手で貼る。
+基本は Claude Code のセッション内で Claude が直接記事を書く（外部API・追加料金なし）。「次の記事を3本書いて」と頼めば、企画リスト（`_plan/keywords.json`）から未着手のものを選んで執筆・サムネイル生成・品質チェックまで行い、確認待ちの状態で push する。
+
+別のAI（ChatGPT など）で書く場合は、次の手順でプロンプトを書き出して取り込める。
 
 1. `npm run columns:generate` … 未着手の企画から3件分のプロンプトを `content/columns/_prompts/{slug}.prompt.md` に書き出す（検索意図が重複する企画は自動で除外）
 2. プロンプトを ChatGPT などに貼り、出力を `xxx.md` として保存

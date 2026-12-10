@@ -1,6 +1,6 @@
 {
   "note": "キーワード企画（テーマ×MBTI）。status: planned=未着手 / prompted=プロンプト作成済み / drafted=記事あり / skipped=見送り",
-  "updatedAt": "2026-12-09T14:43:12.623Z",
+  "updatedAt": "2026-12-10T00:38:29.023Z",
   "items": [
     {
       "id": "love-signs:INTJ",
@@ -102,7 +102,7 @@
       "category": "signs",
       "format": "checklist",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
-      "status": "planned"
+      "status": "drafted"
     },
     {
       "id": "love-signs:ENFJ",
@@ -680,7 +680,7 @@
       "category": "line",
       "format": "examples",
       "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツを例文で知りたい",
-      "status": "planned"
+      "status": "drafted"
     },
     {
       "id": "line:ISTJ",
@@ -1037,7 +1037,7 @@
       "category": "cooling",
       "format": "qa",
       "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
-      "status": "planned"
+      "status": "drafted"
     },
     {
       "id": "cooling:ISFP",
