@@ -1,6 +1,10 @@
 /**
  * サイト全体の設定。環境変数で上書きできる値は .env.example を参照。
  */
+import { PRODUCTION_BRANCH } from "./columns";
+
+/** Cloudflare Pages のプレビュー（本番以外のブランチ）では、設定に関係なく検索エンジンに載せない */
+const isPreviewDeploy = !!process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== PRODUCTION_BRANCH;
 
 export const SITE = {
   name: "恋のタイプ分析室",
@@ -13,8 +17,8 @@ export const SITE = {
   locale: "ja_JP",
   gaId: process.env.NEXT_PUBLIC_GA_ID || "",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
-  /** 権利確認が終わるまでは false（全ページ noindex & robots.txt で全拒否） */
-  allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true",
+  /** 権利確認が終わるまでは false（全ページ noindex & robots.txt で全拒否）。プレビューデプロイでは常に false */
+  allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" && !isPreviewDeploy,
   /** 制作済み・確認済みの記事をプレビュー表示（開発時は自動で true） */
   showDrafts: process.env.NEXT_PUBLIC_SHOW_DRAFTS === "true" || process.env.NODE_ENV === "development",
   contactFormUrl: process.env.NEXT_PUBLIC_CONTACT_FORM_URL || "",

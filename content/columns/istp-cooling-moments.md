@@ -32,14 +32,14 @@ cta:
   typeMbti: ISTP
 noteUrl: null
 createdAt: '2026-12-10T09:20:00+09:00'
-publishAt: null
+publishAt: '2026-12-13T12:00:00+09:00'
 publishedAt: null
 updatedAt: '2026-12-10T09:20:00+09:00'
-status: review
+status: scheduled
 quality:
   passed: true
   score: 100
-  checkedAt: '2026-12-10T04:13:01.269Z'
+  checkedAt: '2026-12-10T06:58:48.779Z'
   errors: []
   warnings: []
 ---

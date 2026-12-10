@@ -248,6 +248,21 @@ for (const w of WIDTHS) {
     await page.goto(BASE + "/", { waitUntil: "networkidle" });
     const cards = await page.locator("#home-column ~ * [data-column-card], [aria-labelledby=home-column] [data-column-card]").count();
     cards > 0 && cards <= 6 ? pass(`トップのコラム欄に最新${cards}件`) : fail(`トップのコラム欄の件数が不正: ${cards}`);
+  }
+  // 公開済みの記事ページ（本番ビルド）：H1・構造化データ・index 可否が設定どおりか
+  for (const c of colIndex.filter((x) => x.status === "published").slice(0, 3)) {
+    await page.goto(BASE + `/column/${c.slug}/`, { waitUntil: "networkidle" });
+    const ld = await page.locator('script[type="application/ld+json"]').allTextContents();
+    const robotsMeta = await page.locator('meta[name="robots"]').getAttribute("content");
+    const allow = !fs.readFileSync(path.join(out, "robots.txt"), "utf8").includes("Disallow: /\n");
+    (await page.locator("h1").count()) === 1 && ld.some((t) => t.includes('"Article"')) && (allow ? !robotsMeta?.includes("noindex") : robotsMeta?.includes("noindex"))
+      ? pass(`公開済みコラム ${c.slug}（H1・構造化データ・${robotsMeta}）`)
+      : fail(`公開済みコラム ${c.slug} が不正（robots: ${robotsMeta}）`);
+  }
+  // 以下はプレビュー用の記事がそろっているビルドだけで確認する
+  if (colIndex.length && ["estp-love-signs", "enfp-cooling-moments", "infp-line-reply"].every((s) => colIndex.some((c) => c.slug === s))) {
+    await page.goto(BASE + "/", { waitUntil: "networkidle" });
+    const cards = await page.locator("#home-column ~ * [data-column-card], [aria-labelledby=home-column] [data-column-card]").count();
     await page.locator("[aria-labelledby=home-column] [role=tab]", { hasText: "LINE・連絡" }).click();
     const afterTab = await page.locator("[aria-labelledby=home-column] [data-column-card]").count();
     afterTab >= 1 && afterTab < cards ? pass("トップのカテゴリ切り替え") : fail(`カテゴリ切り替えが効かない: ${afterTab}`);

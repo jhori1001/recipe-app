@@ -20,11 +20,13 @@ PASS 未回答項目があると総合一致度を表示しない
 PASS レーダーチャート・項目別グラフを表示
 PASS 保存したタイプを削除できる
 PASS 自己分析ページで好きな相手のタイプを選んで誘導
-PASS 記事を表示（プレビュー有効のビルド）
+PASS 未公開記事は準備中表示・noindex（noindex, follow）
 PASS ヘッダーに「恋愛コラム」
 PASS フッターにコラム一覧へのリンク
 PASS サイトマップには公開済みコラムのみ
 PASS トップのコラム欄に最新6件
+PASS 公開済みコラム intj-not-interested（H1・構造化データ・noindex, follow）
+PASS 公開済みコラム mbti-lovetype-guide（H1・構造化データ・noindex, follow）
 PASS トップのカテゴリ切り替え
 PASS コラム一覧のMBTI絞り込み（?mbti=INFP → 3件）
 PASS 絞り込み表示でも canonical は /column/
@@ -40,4 +42,4 @@ PASS 関連記事のサムネイルは WebP・遅延読み込み
 PASS 相性チェックで相手のMBTIを自動選択
 PASS タイプページから関連コラムへのリンク
 
-41 passed / 0 failed
+43 passed / 0 failed

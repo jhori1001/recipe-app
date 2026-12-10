@@ -35,14 +35,14 @@ cta:
   typeMbti: ISFJ
 noteUrl: null
 createdAt: '2026-12-09T09:40:00+09:00'
-publishAt: null
+publishAt: '2026-12-11T12:00:00+09:00'
 publishedAt: null
 updatedAt: '2026-12-09T09:40:00+09:00'
-status: review
+status: scheduled
 quality:
   passed: true
   score: 100
-  checkedAt: '2026-12-10T04:13:01.246Z'
+  checkedAt: '2026-12-10T06:58:48.651Z'
   errors: []
   warnings: []
 ---

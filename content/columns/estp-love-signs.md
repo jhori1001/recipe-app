@@ -34,14 +34,14 @@ cta:
   typeMbti: ESTP
 noteUrl: null
 createdAt: '2026-12-09T09:00:00+09:00'
-publishAt: null
+publishAt: '2026-12-13T07:00:00+09:00'
 publishedAt: null
 updatedAt: '2026-12-09T09:00:00+09:00'
-status: review
+status: scheduled
 quality:
   passed: true
   score: 100
-  checkedAt: '2026-12-10T04:13:01.022Z'
+  checkedAt: '2026-12-10T06:58:48.759Z'
   errors: []
   warnings: []
 ---

@@ -477,6 +477,7 @@ function stats() {
  *   columns:queue -- --seed 7           … 別の並びにする
  *   columns:queue -- --from 2027-01-05  … 公開開始日（既定は翌日）
  *   columns:queue -- --approve          … 保存したキューどおりに公開予約へ切り替える（権利確認・承認のあとで実行）
+ *     --include-past                     … 過去の日時の枠も含める（次のビルドですぐ公開される）
  */
 const QUEUE_FILE = path.join(ROOT, COLUMN_DIR, "_plan", "publish-queue.json");
 interface QueueEntry { slug: string; title: string; category: string; publishAt: string }
@@ -488,7 +489,7 @@ function queue() {
     const q = JSON.parse(fs.readFileSync(QUEUE_FILE, "utf8")) as { entries: QueueEntry[] };
     const now = Date.now();
     const past = q.entries.filter((e) => Date.parse(e.publishAt) <= now);
-    if (past.length) throw new Error(`過去の日時が ${past.length} 件あります。--from で開始日を指定してキューを作り直してください`);
+    if (past.length && !flag("include-past")) throw new Error(`過去の日時が ${past.length} 件あります。--from で開始日を指定してキューを作り直してください`);
     for (const e of q.entries) {
       const c = all.find((x) => x.fm.slug === e.slug);
       if (!c) throw new Error(`記事が見つかりません: ${e.slug}`);
