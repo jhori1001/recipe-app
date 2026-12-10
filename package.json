@@ -26,6 +26,7 @@
     "columns:approve": "tsx scripts/columns.ts approve",
     "columns:publish": "tsx scripts/columns.ts publish",
     "columns:plan": "tsx scripts/columns.ts plan",
+    "columns:queue": "tsx scripts/columns.ts queue",
     "columns:generate": "tsx scripts/columns.ts generate",
     "columns:import": "tsx scripts/columns.ts import",
     "columns:link": "tsx scripts/columns.ts link",

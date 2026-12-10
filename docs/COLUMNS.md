@@ -122,6 +122,8 @@ title: よくある相談例
 |---|---|
 | `npm run columns:status` | 状態ごとの件数と公開予定 |
 | `npm run columns:check [-- slug] [-- --write]` | 形式・品質チェック（`--write` で結果を記事に記録） |
+| `npm run columns:queue [-- --seed N] [-- --from YYYY-MM-DD]` | 確認待ちの記事の公開順をランダムに偏りなく並べ、`_plan/publish-queue.json` に保存（記事は変更しない）。入口記事が最初、同じカテゴリ・同じMBTIは続けない |
+| `npm run columns:queue -- --approve` | 保存したキューどおりに公開予約へ切り替える（権利確認・承認のあとで実行。過去の日時が含まれる場合は `--from` で作り直す） |
 | `npm run columns:thumbs [-- slug] [-- --force]` | サムネイル生成（オリジナル。WebP＋OGP用PNG） |
 | `npm run columns:approve -- slug [--at 日時]` | 確認済み記事を公開予約にする（空き枠を自動割り当て） |
 | `npm run columns:publish [-- --dry-run]` | （任意）予定日時を過ぎた公開予約の記事ファイルを「公開済み」に書き換えて記録 |

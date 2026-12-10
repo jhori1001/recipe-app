@@ -67,3 +67,61 @@ export function nextSlot(items: Item[], now: Date, settings: ColumnSettings): st
   }
   throw new Error("公開枠が見つかりません（設定を確認してください）");
 }
+
+export interface MixItem {
+  slug: string;
+  category: string;
+  mbti: string[];
+  theme?: string;
+}
+
+/** シード付きの疑似乱数（同じシードなら同じ並びになる） */
+function seeded(seed: number) {
+  let s = seed >>> 0 || 1;
+  return () => {
+    s ^= s << 13;
+    s ^= s >>> 17;
+    s ^= s << 5;
+    return (s >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * 公開順をランダムに、偏りなく並べる。
+ * - 解説の入口（theme が hub-）は最初
+ * - 直前2本と同じカテゴリ・同じMBTIが続かないようにする（無理なときだけ条件をゆるめる）
+ */
+export function mixOrder(items: MixItem[], seed: number): MixItem[] {
+  const rand = seeded(seed);
+  const pool = [...items];
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(rand() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  const out: MixItem[] = [];
+  const hub = pool.findIndex((x) => x.theme?.startsWith("hub-"));
+  if (hub >= 0) out.push(...pool.splice(hub, 1));
+  const clash = (a: MixItem, b: MixItem, strict: boolean) =>
+    a.category === b.category || (strict && a.mbti.some((m) => b.mbti.includes(m)));
+  while (pool.length) {
+    const recent = out.slice(-2);
+    let idx = pool.findIndex((x) => recent.every((r) => !clash(x, r, true)));
+    if (idx < 0) idx = pool.findIndex((x) => !out.length || !clash(x, out[out.length - 1], true));
+    if (idx < 0) idx = pool.findIndex((x) => !out.length || !clash(x, out[out.length - 1], false));
+    if (idx < 0) idx = 0;
+    out.push(...pool.splice(idx, 1));
+  }
+  return out;
+}
+
+/** 公開枠（1日 publishPerDay 本、publishTimes の時刻）を from の日から順に割り当てる */
+export function assignSlots(count: number, fromDay: string, settings: ColumnSettings): string[] {
+  const times = [...settings.publishTimes].sort().slice(0, settings.publishPerDay);
+  const start = Date.parse(`${fromDay}T00:00:00+09:00`);
+  const out: string[] = [];
+  for (let d = 0; out.length < count; d++) {
+    const day = jstDay(new Date(start + d * 86400000 + 12 * 3600000));
+    for (const t of times) if (out.length < count) out.push(`${day}T${t}:00+09:00`);
+  }
+  return out;
+}

@@ -20,7 +20,7 @@ import { COLUMN_DIR, COLUMN_STATUS_LABEL, COLUMN_CATEGORIES } from "../config/co
 import { MBTI_NICKNAMES } from "../config/mbti";
 import { readColumnFiles, type RawColumn } from "../src/lib/columns/loader";
 import { checkQuality } from "../src/lib/columns/quality";
-import { DEFAULT_SETTINGS, nextSlot, selectDue, jstDay, type ColumnSettings } from "../src/lib/columns/publish";
+import { DEFAULT_SETTINGS, nextSlot, selectDue, jstDay, mixOrder, assignSlots, type ColumnSettings } from "../src/lib/columns/publish";
 import type { ColumnFrontmatter } from "../src/lib/columns/types";
 import { ROOT, C, rel } from "./lib";
 
@@ -470,6 +470,65 @@ function stats() {
   console.log("reports/columns-stats.md を作成しました");
 }
 
+// ---------------------------------------------------------------- queue
+/**
+ * 公開順をランダムに偏りなく並べて「公開キュー」を作る（記事ファイルは変更しない）。
+ *   columns:queue                       … 並びを表示して _plan/publish-queue.json に保存
+ *   columns:queue -- --seed 7           … 別の並びにする
+ *   columns:queue -- --from 2027-01-05  … 公開開始日（既定は翌日）
+ *   columns:queue -- --approve          … 保存したキューどおりに公開予約へ切り替える（権利確認・承認のあとで実行）
+ */
+const QUEUE_FILE = path.join(ROOT, COLUMN_DIR, "_plan", "publish-queue.json");
+interface QueueEntry { slug: string; title: string; category: string; publishAt: string }
+
+function queue() {
+  const all = readColumnFiles();
+  if (flag("approve")) {
+    if (!fs.existsSync(QUEUE_FILE)) throw new Error("公開キューがありません。先に npm run columns:queue を実行してください");
+    const q = JSON.parse(fs.readFileSync(QUEUE_FILE, "utf8")) as { entries: QueueEntry[] };
+    const now = Date.now();
+    const past = q.entries.filter((e) => Date.parse(e.publishAt) <= now);
+    if (past.length) throw new Error(`過去の日時が ${past.length} 件あります。--from で開始日を指定してキューを作り直してください`);
+    for (const e of q.entries) {
+      const c = all.find((x) => x.fm.slug === e.slug);
+      if (!c) throw new Error(`記事が見つかりません: ${e.slug}`);
+      if (c.fm.status !== "review") { console.log(C.dim(`  スキップ（${c.fm.status}）: ${e.slug}`)); continue; }
+      const { quality } = qualityOf(c, all);
+      if (!quality.passed) throw new Error(`品質チェックNGのため中止: ${e.slug}`);
+      writeColumn(c.file, { ...c.fm, status: "scheduled", publishAt: e.publishAt, quality }, c.body);
+      log({ action: "approve", slug: e.slug, publishAt: e.publishAt, via: "queue" });
+      console.log(C.green(`  公開予約: ${e.publishAt}  ${e.slug}`));
+    }
+    return;
+  }
+  const s = settings();
+  const seed = Number(opt("seed") ?? Date.now() % 100000);
+  const from = opt("from") ?? jstDay(new Date(Date.now() + 86400000));
+  const targets = all.filter((c) => c.fm.status === "review" && qualityOf(c, all).quality.passed);
+  const order = mixOrder(
+    targets.map((c) => ({ slug: c.fm.slug!, category: c.fm.category!, mbti: c.fm.mbti ?? [], theme: c.fm.theme })),
+    seed,
+  );
+  const slots = assignSlots(order.length, from, s);
+  const entries: QueueEntry[] = order.map((o, i) => {
+    const c = targets.find((x) => x.fm.slug === o.slug)!;
+    return { slug: o.slug, title: c.fm.shortTitle ?? c.fm.title!, category: o.category, publishAt: slots[i] };
+  });
+  let day = "";
+  for (const e of entries) {
+    const d = e.publishAt.slice(0, 10);
+    if (d !== day) console.log(C.bold(`\n${d}`));
+    day = d;
+    console.log(`  ${e.publishAt.slice(11, 16)}  ${e.title}`);
+  }
+  fs.mkdirSync(path.dirname(QUEUE_FILE), { recursive: true });
+  fs.writeFileSync(
+    QUEUE_FILE,
+    JSON.stringify({ note: "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える", seed, from, createdAt: new Date().toISOString(), entries }, null, 2) + "\n",
+  );
+  console.log(`\n${entries.length}本 / 1日${s.publishPerDay}本 / シード ${seed} → ${rel(QUEUE_FILE)} に保存（記事はまだ「確認待ち」のまま）`);
+}
+
 // ----------------------------------------------------------------
 const cmd = process.argv[2];
 const run: Record<string, () => unknown> = {
@@ -485,6 +544,7 @@ const run: Record<string, () => unknown> = {
   },
   link,
   stats,
+  queue,
 };
 if (!run[cmd]) {
   console.log(`使い方: tsx scripts/columns.ts <${Object.keys(run).join("|")}>`);

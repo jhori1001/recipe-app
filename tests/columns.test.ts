@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { checkQuality, maskTypeNames, similarity, structureSimilarity, validateFrontmatter } from "@/lib/columns/quality";
 import { renderColumn } from "@/lib/columns/markdown";
-import { selectDue, nextSlot, jstDay, DEFAULT_SETTINGS } from "@/lib/columns/publish";
+import { selectDue, nextSlot, jstDay, DEFAULT_SETTINGS, mixOrder, assignSlots } from "@/lib/columns/publish";
 import { isVisible, readColumnFiles, resolveStatus } from "@/lib/columns/loader";
 import { pageWindow } from "@/components/column/ColumnBrowser";
 import type { ColumnFrontmatter } from "@/lib/columns/types";
@@ -187,5 +187,28 @@ describe("恋愛コラム：ページ送り", () => {
   it("多数のページでも番号を省略して表示", () => {
     expect(pageWindow(1, 3)).toEqual([1, 2, 3]);
     expect(pageWindow(10, 250)).toEqual([1, 0, 8, 9, 10, 11, 12, 0, 250]);
+  });
+});
+
+describe("恋愛コラム：公開キュー", () => {
+  const items = [
+    { slug: "hub", category: "lovetype", mbti: [], theme: "hub-guide" },
+    { slug: "a1", category: "signs", mbti: ["INFP"] },
+    { slug: "a2", category: "signs", mbti: ["INTJ"] },
+    { slug: "b1", category: "line", mbti: ["INFP"] },
+    { slug: "b2", category: "line", mbti: ["ENFP"] },
+    { slug: "c1", category: "cooling", mbti: ["ISTP"] },
+    { slug: "d1", category: "compatibility", mbti: ["INTJ", "ENFP"] },
+  ];
+  it("入口記事が最初で、同じカテゴリが連続しない。シードが同じなら同じ並び", () => {
+    const o = mixOrder(items, 42);
+    expect(o[0].slug).toBe("hub");
+    expect(o).toHaveLength(items.length);
+    for (let i = 1; i < o.length; i++) expect(o[i].category).not.toBe(o[i - 1].category);
+    expect(mixOrder(items, 42).map((x) => x.slug)).toEqual(o.map((x) => x.slug));
+  });
+  it("1日3本ずつ枠を割り当てる", () => {
+    const slots = assignSlots(4, "2027-01-05", DEFAULT_SETTINGS);
+    expect(slots).toEqual(["2027-01-05T07:00:00+09:00", "2027-01-05T12:00:00+09:00", "2027-01-05T20:00:00+09:00", "2027-01-06T07:00:00+09:00"]);
   });
 });
