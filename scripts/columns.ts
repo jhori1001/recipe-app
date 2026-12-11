@@ -164,7 +164,8 @@ async function publish() {
         continue;
       }
       try {
-        const iso = now.toISOString();
+        // 公開日時は予約した日時にそろえる（ビルド時の判定・サイトマップの日付と一致させる）
+        const iso = c.fm.publishAt ?? now.toISOString();
         writeColumn(c.file, { ...c.fm, status: "published", publishedAt: iso, updatedAt: iso, quality }, c.body);
         log({ action: "publish", slug: c.fm.slug, id: c.fm.id, result: "ok", publishAt: c.fm.publishAt });
         console.log(C.green(`  公開しました: ${c.fm.slug}`));

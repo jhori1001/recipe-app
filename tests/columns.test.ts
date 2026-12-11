@@ -212,3 +212,16 @@ describe("恋愛コラム：公開キュー", () => {
     expect(slots).toEqual(["2027-01-05T07:00:00+09:00", "2027-01-05T12:00:00+09:00", "2027-01-05T20:00:00+09:00", "2027-01-06T07:00:00+09:00"]);
   });
 });
+
+describe("恋愛コラム：反映が遅れたときの公開", () => {
+  it("前日分の反映が遅れても、当日の枠を食いつぶさない", () => {
+    const mk = (slug: string, publishAt: string) => ({ slug, status: "scheduled" as const, publishAt, publishedAt: null });
+    const items = [
+      mk("y1", "2026-12-10T07:00:00+09:00"), mk("y2", "2026-12-10T12:00:00+09:00"), mk("y3", "2026-12-10T20:00:00+09:00"),
+      mk("t1", "2026-12-11T07:00:00+09:00"), mk("t2", "2026-12-11T12:00:00+09:00"),
+    ];
+    const { due, deferred } = selectDue(items, new Date("2026-12-11T09:30:00+09:00"), DEFAULT_SETTINGS);
+    expect(due.map((d) => d.slug)).toEqual(["y1", "y2", "y3", "t1"]);
+    expect(deferred).toHaveLength(0);
+  });
+});

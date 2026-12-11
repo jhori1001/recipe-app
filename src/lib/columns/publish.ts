@@ -38,14 +38,29 @@ export function jstDay(iso: string | Date): string {
 type Item = Pick<ColumnFrontmatter, "slug" | "status" | "publishAt" | "publishedAt">;
 
 /** 今回公開する記事を選ぶ（公開予約で予定時刻を過ぎたもの。今日の残り枠まで） */
+/**
+ * 公開対象を選ぶ。公開予約の日時（publishAt）を過ぎた記事が対象。
+ * 1日の上限は「公開予約の日」ごとに数える（前日分の反映が遅れても、当日の枠を食いつぶさない）。
+ */
 export function selectDue<T extends Item>(items: T[], now: Date, settings: ColumnSettings): { due: T[]; deferred: T[]; publishedToday: number } {
   const today = jstDay(now);
-  const publishedToday = items.filter((c) => c.status === "published" && c.publishedAt && jstDay(c.publishedAt) === today).length;
+  const perDay = new Map<string, number>();
+  for (const c of items) if (c.status === "published" && c.publishedAt) perDay.set(jstDay(c.publishedAt), (perDay.get(jstDay(c.publishedAt)) ?? 0) + 1);
+  const publishedToday = perDay.get(today) ?? 0;
   const ready = items
     .filter((c) => c.status === "scheduled" && c.publishAt && Date.parse(c.publishAt) <= now.getTime())
     .sort((a, b) => Date.parse(a.publishAt!) - Date.parse(b.publishAt!) || a.slug.localeCompare(b.slug));
-  const room = Math.max(0, settings.publishPerDay - publishedToday);
-  return { due: ready.slice(0, room), deferred: ready.slice(room), publishedToday };
+  const due: T[] = [];
+  const deferred: T[] = [];
+  for (const c of ready) {
+    const day = jstDay(c.publishAt!);
+    const used = perDay.get(day) ?? 0;
+    if (used < settings.publishPerDay) {
+      due.push(c);
+      perDay.set(day, used + 1);
+    } else deferred.push(c);
+  }
+  return { due, deferred, publishedToday };
 }
 
 /** 承認時の公開予定日時：今より後で、1日の上限に空きがある最初の枠 */
