@@ -15,7 +15,8 @@ export const SITE = {
   /** 公開URL。環境変数が無い場合、本番ビルドでは独自ドメイン、開発中は localhost */
   url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://koi-type-lab.com" : "http://localhost:3000")).replace(/\/$/, ""),
   locale: "ja_JP",
-  gaId: process.env.NEXT_PUBLIC_GA_ID || "",
+  /** GA4 測定ID。プレビューデプロイでは計測しない（本番のデータに混ぜないため） */
+  gaId: isPreviewDeploy ? "" : process.env.NEXT_PUBLIC_GA_ID || "",
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
   /** 権利確認が終わるまでは false（全ページ noindex & robots.txt で全拒否）。プレビューデプロイでは常に false */
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" && !isPreviewDeploy,
