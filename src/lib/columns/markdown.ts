@@ -83,11 +83,17 @@ function renderBox(kind: BoxKind, text: string): string {
   return `<aside class="box box-${kind}"><p class="box-title"><span aria-hidden="true">${BOX[kind].icon}</span>${inline(title)}</p>${inner}${note}</aside>`;
 }
 
+/** renderColumn の実行中だけ使う「リンクしてよいコラムか」の判定 */
+let linkableColumn: ((slug: string) => boolean) | null = null;
+
 const baseRenderer = {
   html({ text }: { text: string }) {
     return esc(text);
   },
   link({ href, text }: { href: string; text: string }) {
+    // まだ公開されていないコラムへのリンクは、リンク切れにしないよう文字だけにする
+    const col = href.match(/^\/column\/([a-z0-9-]+)\/?(?:[?#].*)?$/);
+    if (col && linkableColumn && !linkableColumn(col[1])) return text;
     const safe = /^(https?:\/\/|\/|#)/.test(href) ? href : "#";
     const ext = /^https?:\/\//.test(safe);
     return `<a href="${esc(safe)}"${ext ? ' target="_blank" rel="noopener noreferrer"' : ""}>${text}</a>`;
@@ -163,7 +169,16 @@ export interface RenderedColumn {
 const stripInline = (s: string) => s.replace(/[*_`~]/g, "").replace(/\[([^\]]+)\]\([^)]*\)/g, "$1").trim();
 
 /** 本文を ## 見出しごとのセクションに分けて HTML にする（記事中盤のCTA差し込み・目次生成のため） */
-export function renderColumn(body: string): RenderedColumn {
+export function renderColumn(body: string, opts: { isLinkableColumn?: (slug: string) => boolean } = {}): RenderedColumn {
+  linkableColumn = opts.isLinkableColumn ?? null;
+  try {
+    return renderColumnInner(body);
+  } finally {
+    linkableColumn = null;
+  }
+}
+
+function renderColumnInner(body: string): RenderedColumn {
   const lines = body.replace(/\r\n/g, "\n").split("\n");
   const chunks: { heading: string | null; lines: string[] }[] = [{ heading: null, lines: [] }];
   let inFence = false;

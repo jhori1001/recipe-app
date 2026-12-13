@@ -80,6 +80,11 @@ broken.size ? fail(`内部リンク切れ ${broken.size}件: ${[...broken].slice
 
 // ---------- 画面幅ごとの表示確認 ----------
 const browser = await chromium.launch();
+// 外部の計測タグ（GA4）はネットワークに依存しないよう空のスクリプトで置き換える
+async function stubAnalytics(ctx) {
+  await ctx.route("**://www.googletagmanager.com/**", (r) => r.fulfill({ status: 200, contentType: "text/javascript", body: "" }));
+  await ctx.route("**://*.google-analytics.com/**", (r) => r.fulfill({ status: 204, body: "" }));
+}
 const PAGES = [
   ["top", "/"],
   ["types", "/types/"],
@@ -106,6 +111,7 @@ const PAGES = [
 const WIDTHS = [320, 375, 390, 430, 768, 1280];
 for (const w of WIDTHS) {
   const ctx = await browser.newContext({ viewport: { width: w, height: 900 }, deviceScaleFactor: 1 });
+  await stubAnalytics(ctx);
   const page = await ctx.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
@@ -132,6 +138,7 @@ for (const w of WIDTHS) {
 // タブレット
 {
   const ctx = await browser.newContext({ ...devices["iPad (gen 7)"] });
+  await stubAnalytics(ctx);
   const page = await ctx.newPage();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
   const overflow = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
@@ -143,6 +150,7 @@ for (const w of WIDTHS) {
 // ---------- 操作フロー ----------
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1, acceptDownloads: true });
+  await stubAnalytics(ctx);
   const page = await ctx.newPage();
   await page.goto(BASE + "/", { waitUntil: "networkidle" });
 

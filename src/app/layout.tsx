@@ -4,6 +4,7 @@ import { SITE } from "@config/site";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Analytics } from "@/components/Analytics";
+import { GoogleTag } from "@/components/GoogleTag";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
@@ -26,6 +27,9 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="ja">
+      <head>
+        <GoogleTag />
+      </head>
       <body className="min-h-dvh">
         <Header />
         <main>{children}</main>

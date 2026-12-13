@@ -4,6 +4,9 @@
 import { PRODUCTION_BRANCH } from "./columns";
 
 /** Cloudflare Pages のプレビュー（本番以外のブランチ）では、設定に関係なく検索エンジンに載せない */
+/** GA4 の測定ID（公開値）。ビルド環境の環境変数が無くても本番ビルドでは必ず入るよう、ここに既定値として置く */
+const GA_MEASUREMENT_ID = "G-YSFEL0Q7VK";
+
 const isPreviewDeploy = !!process.env.CF_PAGES_BRANCH && process.env.CF_PAGES_BRANCH !== PRODUCTION_BRANCH;
 
 export const SITE = {
@@ -16,7 +19,7 @@ export const SITE = {
   url: (process.env.NEXT_PUBLIC_SITE_URL || (process.env.NODE_ENV === "production" ? "https://koi-type-lab.com" : "http://localhost:3000")).replace(/\/$/, ""),
   locale: "ja_JP",
   /** GA4 測定ID。プレビューデプロイでは計測しない（本番のデータに混ぜないため） */
-  gaId: isPreviewDeploy ? "" : process.env.NEXT_PUBLIC_GA_ID || "",
+  gaId: isPreviewDeploy ? "" : process.env.NEXT_PUBLIC_GA_ID || (process.env.NODE_ENV === "production" ? GA_MEASUREMENT_ID : ""),
   gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
   /** 権利確認が終わるまでは false（全ページ noindex & robots.txt で全拒否）。プレビューデプロイでは常に false */
   allowIndexing: process.env.NEXT_PUBLIC_ALLOW_INDEXING === "true" && !isPreviewDeploy,

@@ -62,7 +62,7 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
   if (!c) notFound();
 
   const cat = columnCategory(c.category);
-  const { introHtml, sections } = renderColumn(c.body);
+  const { introHtml, sections } = renderColumn(c.body, { isLinkableColumn: (s) => !!getColumn(s) });
   const related = relatedColumns(c).map(toColumnSummary);
   const mainMbti = c.cta.typeMbti ?? c.mbti[0];
   const typeSlug = c.cta.typeSlug;

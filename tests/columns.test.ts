@@ -106,6 +106,14 @@ describe("恋愛コラム：構成の似かより", () => {
 });
 
 describe("恋愛コラム：本文の変換", () => {
+  it("未公開のコラムへのリンクは文字だけにする", () => {
+    const md = "## A\n[公開済み](/column/a/)と[未公開](/column/b/)と[外部](https://example.com)";
+    const html = renderColumn(md, { isLinkableColumn: (s) => s === "a" }).sections[0].html;
+    expect(html).toContain('href="/column/a/"');
+    expect(html).not.toContain('href="/column/b/"');
+    expect(html).toContain("未公開");
+    expect(html).toContain('href="https://example.com"');
+  });
   it("よくある相談例ボックスには実在の人物ではない旨が入る", () => {
     const html = renderColumn("## A\n```case\n同じサークルの人が…\n```\n").sections[0].html;
     expect(html).toContain("box-case");
