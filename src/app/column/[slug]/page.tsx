@@ -70,7 +70,16 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
   const partnerMbti = c.cta.partnerMbti ?? mainMbti;
   const typeHref = typeSlug ? `/types/${typeSlug}/partner/` : mainMbti ? `/types/#${mainMbti.toLowerCase()}` : "/types/";
   const compatHref = typeSlug ? `/compatibility/?partner=${typeSlug}` : partnerMbti ? `/compatibility/?pm=${partnerMbti}` : "/compatibility/";
-  const note = c.noteUrl ? Object.values(publishedNotes()).find((n) => n.url === c.noteUrl) ?? null : null;
+  const allNotes = Object.values(publishedNotes());
+  const note = c.noteUrl ? allNotes.find((n) => n.url === c.noteUrl) ?? null : null;
+  // 個別指定がなければ、記事のMBTIに合う公開済みnoteを自動で出す（記事のラブタイプを優先・最大4件）
+  const mbtiNotes =
+    note || !mainMbti
+      ? []
+      : allNotes
+          .filter((n) => n.id.startsWith(`${mainMbti}_`))
+          .sort((a, b) => Number(c.loveTypes.includes(b.id.split("_")[1] as never)) - Number(c.loveTypes.includes(a.id.split("_")[1] as never)))
+          .slice(0, 4);
   const midAt = Math.max(1, Math.ceil(sections.length / 2));
   const url = absoluteUrl(`/column/${c.slug}/`);
   const published = dateOf(c);
@@ -234,6 +243,23 @@ export default async function ColumnPage({ params }: { params: Promise<{ slug: s
               noteで読む（{note.price}円）
             </ColumnCtaLink>
             <p className="mt-2 text-[0.6875rem] text-ink-soft">外部サイト（note）に移動します</p>
+          </section>
+        )}
+
+        {mbtiNotes.length > 0 && (
+          <section className="card mt-4 p-5" aria-label="関連するnote" data-column-notes={mbtiNotes.length}>
+            <p className="chip mx-auto block w-fit bg-pink-50 text-pink-700">有料記事（note）</p>
+            <p className="mt-2 text-center text-sm font-bold">{mainMbti}の好きな人について、もっと詳しく</p>
+            <ul className="mt-3 space-y-2">
+              {mbtiNotes.map((n) => (
+                <li key={n.id}>
+                  <ColumnCtaLink href={n.url} slug={c.slug} target="note" position="bottom" external className="btn-secondary w-full text-left">
+                    {n.title}（{n.price}円）
+                  </ColumnCtaLink>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-2 text-center text-[0.6875rem] text-ink-soft">外部サイト（note）に移動します。内容は恋愛の結果を保証するものではありません。</p>
           </section>
         )}
 
