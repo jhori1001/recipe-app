@@ -21,6 +21,7 @@
     "schemas": "tsx scripts/build-schemas.ts",
     "notes:export": "tsx scripts/notes.ts export",
     "notes:import": "tsx scripts/notes.ts import",
+    "notes:sync": "NODE_USE_ENV_PROXY=1 tsx scripts/notes-sync.ts",
     "columns:status": "tsx scripts/columns.ts status",
     "columns:check": "tsx scripts/columns.ts check",
     "columns:approve": "tsx scripts/columns.ts approve",
