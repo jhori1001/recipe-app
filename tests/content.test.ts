@@ -92,6 +92,7 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
     fs.rmSync(path.join(tmp, "content/articles/partner/isfj-fare.md"), { force: true });
     // 有料note管理データ：管理データの更新だけで購入ボタンの表示が切り替わることを確認する
     const notes = readJson("content/notes/notes.json");
+    for (const e of notes.items) Object.assign(e, { title: null, url: null, status: "unproduced", urlVerified: false, verifiedAt: null });
     const set = (id: string, v: object) => Object.assign(notes.items.find((e: { id: string }) => e.id === id), v);
     set("ISFJ_FARE", { status: "published", urlVerified: true, url: "https://note.com/someone/n/n1234abcd", title: "テストnote" }); // 表示
     set("INTJ_FAPE", { status: "url_registered", urlVerified: true, url: "https://note.com/someone/n/n9999", title: "未公開のnote" }); // 未公開

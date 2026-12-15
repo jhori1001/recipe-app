@@ -1,5 +1,5 @@
-PASS note購入導線が管理データと一致（購入ボタン 0件 / 有料記事準備中 256件）
-PASS 内部リンク切れなし（544 HTML）
+PASS note購入導線が管理データと一致（購入ボタン 106件 / 有料記事準備中 150件）
+PASS 内部リンク切れなし（554 HTML）
 PASS [320px] 21ページ表示・はみ出し確認
 PASS [375px] 21ページ表示・はみ出し確認
 PASS [390px] 21ページ表示・はみ出し確認
@@ -25,11 +25,11 @@ PASS ヘッダーに「恋愛コラム」
 PASS フッターにコラム一覧へのリンク
 PASS サイトマップには公開済みコラムのみ
 PASS トップのコラム欄に最新6件
-PASS 公開済みコラム istp-cooling-moments（H1・構造化データ・index, follow）
-PASS 公開済みコラム estp-love-signs（H1・構造化データ・index, follow）
-PASS 公開済みコラム infj-line-reply（H1・構造化データ・index, follow）
+PASS 公開済みコラム infj-love-signs（H1・構造化データ・index, follow）
+PASS 公開済みコラム intj-enfp-compatibility（H1・構造化データ・index, follow）
+PASS 公開済みコラム intj-love-signs（H1・構造化データ・index, follow）
 PASS トップのカテゴリ切り替え
-PASS コラム一覧のMBTI絞り込み（?mbti=INFP → 2件）
+PASS コラム一覧のMBTI絞り込み（?mbti=INFP → 3件）
 PASS 絞り込み表示でも canonical は /column/
 PASS キーワード検索
 PASS 記事ページのH1は1つ

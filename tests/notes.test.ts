@@ -5,12 +5,18 @@ import { validateNotes, isNotePurchasable, purchasableNotes, type NotesRegistry 
 import { noteIdOf, TYPE_MASTER } from "@/lib/master";
 
 const ROOT = path.resolve(__dirname, "..");
-const load = (): NotesRegistry => JSON.parse(fs.readFileSync(path.join(ROOT, "content/notes/notes.json"), "utf8"));
+const loadLive = (): NotesRegistry => JSON.parse(fs.readFileSync(path.join(ROOT, "content/notes/notes.json"), "utf8"));
+/** 実データの登録状況に左右されないよう、全行を「未制作」に戻した管理データで検証する */
+const load = (): NotesRegistry => {
+  const reg = loadLive();
+  for (const e of reg.items) Object.assign(e, { title: null, url: null, status: "unproduced", urlVerified: false, verifiedAt: null });
+  return reg;
+};
 const row = (reg: NotesRegistry, id: string) => reg.items.find((e) => e.id === id)!;
 
 describe("有料note管理データ", () => {
   it("同梱データは256件・固有IDが一意・エラーなし・価格500円", () => {
-    const reg = load();
+    const reg = loadLive();
     const { entries, issues } = validateNotes(reg);
     expect(issues.filter((i) => i.level === "error")).toEqual([]);
     expect(entries.size).toBe(256);
