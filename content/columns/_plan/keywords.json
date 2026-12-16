@@ -700,7 +700,7 @@
       "theme": "lovetype-FCPE",
       "intent": "ラブタイプ「忠犬ハチ公」の恋愛傾向と、MBTIとの組み合わせによる違い",
       "angle": "MBTI4グループとの組み合わせで違いを解説。ラブタイプ名称の利用条件は公開前に確認",
-      "status": "planned"
+      "status": "drafted"
     },
     {
       "id": "lovetype-fapo",
@@ -1974,7 +1974,7 @@
       "format": "qa",
       "theme": "jealousy",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -1995,7 +1995,7 @@
       "format": "qa",
       "theme": "jealousy",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2016,7 +2016,7 @@
       "format": "qa",
       "theme": "jealousy",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2079,7 +2079,7 @@
       "format": "guide",
       "theme": "tendency",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
