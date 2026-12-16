@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 17546,
+  "seed": 24891,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:30:17.859Z",
+  "createdAt": "2026-12-16T23:33:45.216Z",
   "entries": [
     {
-      "slug": "enfp-jealousy",
-      "title": "ENFPの嫉妬｜明るさの裏の不安",
-      "category": "jealousy",
+      "slug": "enfp-infj-compatibility",
+      "title": "ENFPとINFJの恋愛相性｜惹かれ合う理由とすれ違い",
+      "category": "compatibility",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "esfp-get-closer",
-      "title": "ESFPとの距離の縮め方｜楽しい人から特別な存在へ",
-      "category": "approach",
+      "slug": "mbti-cooling-all",
+      "title": "MBTI別・恋愛で冷める瞬間を4グループで解説",
+      "category": "cooling",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "infp-not-interested",
-      "title": "INFPの脈なしサイン｜心を開かない状態の見分け方",
-      "category": "signs",
+      "slug": "enfj-love-tendency",
+      "title": "ENFJの恋愛傾向｜好きなタイプと付き合ってからの変化",
+      "category": "tendency",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "enfj-jealousy",
-      "title": "ENFJの嫉妬｜理解ある恋人でいようとする葛藤",
-      "category": "jealousy",
+      "slug": "lovetype-lcro",
+      "title": "ラブタイプ「ボス猫」の恋愛傾向と付き合い方",
+      "category": "lovetype",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "infp-jealousy",
-      "title": "INFPの嫉妬｜抱えこむ寂しさのサイン",
-      "category": "jealousy",
+      "slug": "infp-infj-compatibility",
+      "title": "INFPとINFJの恋愛相性｜似ているからこそのすれ違い",
+      "category": "compatibility",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]

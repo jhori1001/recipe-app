@@ -488,7 +488,7 @@
       "theme": "cooling-summary",
       "intent": "タイプ別に冷めるきっかけを知りたい",
       "angle": "冷めやすさの順位付けはせず、きっかけの違いで整理",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -635,7 +635,7 @@
       "theme": "compat-INFP-INFJ",
       "intent": "INFPとINFJの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
       "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -657,7 +657,7 @@
       "theme": "compat-ENFP-INFJ",
       "intent": "ENFPとINFJの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
       "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -679,7 +679,7 @@
       "theme": "lovetype-LCRO",
       "intent": "ラブタイプ「ボス猫」の恋愛傾向と、MBTIとの組み合わせによる違い",
       "angle": "MBTI4グループとの組み合わせで違いを解説。ラブタイプ名称の利用条件は公開前に確認",
-      "status": "planned"
+      "status": "drafted"
     },
     {
       "id": "lovetype-fcpe",
@@ -2058,7 +2058,7 @@
       "format": "guide",
       "theme": "tendency",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
