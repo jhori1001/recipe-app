@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 59379,
+  "seed": 27655,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:20:59.561Z",
+  "createdAt": "2026-12-16T23:23:47.875Z",
   "entries": [
     {
-      "slug": "istp-line-reply",
-      "title": "ISTPのLINE｜そっけない返信は脈なし？",
+      "slug": "esfp-line-reply",
+      "title": "ESFPのLINE｜本命への返信の見分け方",
       "category": "line",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "infj-get-closer",
-      "title": "INFJとの距離の縮め方｜会話と行動のコツ",
-      "category": "approach",
+      "slug": "enfj-cooling-moments",
+      "title": "ENFJが冷める瞬間｜尽くし疲れの5パターン",
+      "category": "cooling",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "enfp-not-interested",
-      "title": "ENFPの脈なしサイン｜好奇心が離れたときの態度",
-      "category": "signs",
+      "slug": "istp-get-closer",
+      "title": "ISTPとの距離の縮め方｜押さずに近づくコツ",
+      "category": "approach",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "isfp-cooling-moments",
-      "title": "ISFPが冷める瞬間｜自分らしさを否定されたとき",
-      "category": "cooling",
+      "slug": "isfp-not-interested",
+      "title": "ISFPの脈なしサイン｜人見知りとの違い",
+      "category": "signs",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "infj-jealousy",
-      "title": "INFJの嫉妬｜表に出さない嫉妬のサイン",
-      "category": "jealousy",
+      "slug": "enfp-get-closer",
+      "title": "ENFPとの距離の縮め方｜5つのアプローチ",
+      "category": "approach",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
