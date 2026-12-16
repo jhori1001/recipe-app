@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 30186,
+  "seed": 30289,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:37:10.561Z",
+  "createdAt": "2026-12-16T23:40:30.624Z",
   "entries": [
     {
-      "slug": "isfp-love-tendency",
-      "title": "ISFPの恋愛傾向｜好きなタイプと愛情表現",
-      "category": "tendency",
+      "slug": "enfj-isfp-compatibility",
+      "title": "ENFJとISFPの恋愛相性｜心地よい距離の見つけ方",
+      "category": "compatibility",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "istp-jealousy",
-      "title": "ISTPは嫉妬しない？クールな人のやきもち",
-      "category": "jealousy",
+      "slug": "infj-love-tendency",
+      "title": "INFJの恋愛傾向｜恋の段階ごとに見る特徴",
+      "category": "tendency",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "lovetype-fcpe",
-      "title": "ラブタイプ「忠犬ハチ公」の恋愛傾向",
-      "category": "lovetype",
+      "slug": "mbti-jealousy-all",
+      "title": "MBTI別・嫉妬の表れ方を4タイプで解説",
+      "category": "jealousy",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "isfp-jealousy",
-      "title": "ISFPの嫉妬｜3つのシーンで見る言わないやきもち",
-      "category": "jealousy",
+      "slug": "enfp-love-tendency",
+      "title": "ENFPの恋愛傾向｜いいところと難しいところ",
+      "category": "tendency",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "esfp-jealousy",
-      "title": "ESFPの嫉妬｜顔に出るやきもちと受け止め方",
-      "category": "jealousy",
+      "slug": "infp-love-tendency",
+      "title": "INFPの恋愛傾向｜理想の恋と好きなタイプ",
+      "category": "tendency",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
