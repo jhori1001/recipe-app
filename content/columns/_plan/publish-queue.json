@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 27655,
+  "seed": 1248,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:23:47.875Z",
+  "createdAt": "2026-12-16T23:26:41.500Z",
   "entries": [
     {
-      "slug": "esfp-line-reply",
-      "title": "ESFPのLINE｜本命への返信の見分け方",
-      "category": "line",
+      "slug": "istp-not-interested",
+      "title": "ISTPの脈なしサイン｜クールと無関心の違い",
+      "category": "signs",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "enfj-cooling-moments",
-      "title": "ENFJが冷める瞬間｜尽くし疲れの5パターン",
-      "category": "cooling",
+      "slug": "isfp-get-closer",
+      "title": "ISFPとの距離の縮め方｜「好き」を共有するコツ",
+      "category": "approach",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "istp-get-closer",
-      "title": "ISTPとの距離の縮め方｜押さずに近づくコツ",
-      "category": "approach",
+      "slug": "enfj-not-interested",
+      "title": "ENFJの脈なしサイン｜「特別」がない状態とは",
+      "category": "signs",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "isfp-not-interested",
-      "title": "ISFPの脈なしサイン｜人見知りとの違い",
-      "category": "signs",
+      "slug": "enfj-get-closer",
+      "title": "ENFJとの距離の縮め方｜支え合える相手になる",
+      "category": "approach",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "enfp-get-closer",
-      "title": "ENFPとの距離の縮め方｜5つのアプローチ",
-      "category": "approach",
+      "slug": "esfp-not-interested",
+      "title": "ESFPの脈なしサイン｜盛り上がるのに進展しない理由",
+      "category": "signs",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
