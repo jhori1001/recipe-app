@@ -91,7 +91,8 @@ describe("恋愛コラム：品質チェック", () => {
       const r = checkQuality(c, all);
       expect(r.quality.errors, c.file).toEqual([]);
     }
-  });
+    // 記事数に比例して総当たりの類似度計算が増えるため、余裕を持たせる
+  }, 60_000);
 });
 
 describe("恋愛コラム：構成の似かより", () => {
