@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 30289,
+  "seed": 86925,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:40:30.624Z",
+  "createdAt": "2026-12-16T23:44:47.281Z",
   "entries": [
     {
-      "slug": "enfj-isfp-compatibility",
-      "title": "ENFJとISFPの恋愛相性｜心地よい距離の見つけ方",
-      "category": "compatibility",
+      "slug": "lovetype-fapo",
+      "title": "ラブタイプ「デビル天使」の恋愛傾向",
+      "category": "lovetype",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "infj-love-tendency",
-      "title": "INFJの恋愛傾向｜恋の段階ごとに見る特徴",
+      "slug": "istp-love-tendency",
+      "title": "ISTPの恋愛傾向｜5つのキーワードで読み解く",
       "category": "tendency",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "mbti-jealousy-all",
-      "title": "MBTI別・嫉妬の表れ方を4タイプで解説",
-      "category": "jealousy",
+      "slug": "enfp-infp-compatibility",
+      "title": "ENFPとINFPの恋愛相性｜似た者同士の心地よさ",
+      "category": "compatibility",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "enfp-love-tendency",
-      "title": "ENFPの恋愛傾向｜いいところと難しいところ",
+      "slug": "esfp-love-tendency",
+      "title": "ESFPの恋愛傾向｜恋愛あるある8つ",
       "category": "tendency",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "infp-love-tendency",
-      "title": "INFPの恋愛傾向｜理想の恋と好きなタイプ",
-      "category": "tendency",
+      "slug": "infj-enfj-compatibility",
+      "title": "INFJとENFJの恋愛相性｜支え合う2人の関係",
+      "category": "compatibility",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]

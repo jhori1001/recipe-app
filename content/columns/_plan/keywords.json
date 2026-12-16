@@ -721,7 +721,7 @@
       "theme": "lovetype-FAPO",
       "intent": "ラブタイプ「デビル天使」の恋愛傾向と、MBTIとの組み合わせによる違い",
       "angle": "MBTI4グループとの組み合わせで違いを解説。ラブタイプ名称の利用条件は公開前に確認",
-      "status": "planned"
+      "status": "drafted"
     },
     {
       "id": "mbti-lovetype-guide",
@@ -2100,7 +2100,7 @@
       "format": "guide",
       "theme": "tendency",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2121,7 +2121,7 @@
       "format": "guide",
       "theme": "tendency",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2331,7 +2331,7 @@
       "format": "comparison",
       "theme": "compat-ENFP-INFP",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2352,7 +2352,7 @@
       "format": "comparison",
       "theme": "compat-INFJ-ENFJ",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
