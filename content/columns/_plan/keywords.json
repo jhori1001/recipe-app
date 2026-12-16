@@ -1,6 +1,6 @@
 {
   "note": "記事企画。テーマ×16タイプを機械的に全部作ると量産記事と見なされやすいため、検索されやすいと考えられる組み合わせ・16タイプまとめ・相性・ラブタイプ・テーマ記事を混ぜている。priority 1=優先 / 2=通常 / 3=反応を見てから。優先度は一般的な傾向にもとづく仮の判断で、検索ボリュームは未計測（公開後に Search Console のデータで見直す）",
-  "updatedAt": "2026-12-10T04:11:06.884Z",
+  "updatedAt": "2026-12-16T23:10:54.793Z",
   "items": [
     {
       "id": "estp-love-signs",
@@ -277,7 +277,7 @@
       "theme": "love-signs",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
       "angle": "言葉より態度・センスで伝えるISFP",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -299,7 +299,7 @@
       "theme": "line",
       "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツ",
       "angle": "返信の丁寧さと、急に距離を置くときのLINE",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -343,7 +343,7 @@
       "theme": "cooling",
       "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
       "angle": "INFJが突然心を閉ざす理由と予兆",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -365,7 +365,7 @@
       "theme": "cooling",
       "intent": "そのタイプが恋愛で冷めるきっかけと、冷めかけのサイン、気持ちを保つ関わり方",
       "angle": "理想と現実のギャップで冷めるINFP",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -758,7 +758,7 @@
       "theme": "read-no-reply",
       "intent": "好きな人の既読スルーの理由を知りたい。タイプによる違い",
       "angle": "理由を断定せず、考えられる背景をタイプのグループ別に",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -777,6 +777,1716 @@
       "theme": "reunion",
       "intent": "別れた相手との復縁を考えるときの、タイプ別の考え方",
       "angle": "復縁できると約束しない。距離の置き方を中心に",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-love-signs",
+      "mainKeyword": "ENFJ 脈ありサイン",
+      "relatedKeywords": [
+        "ENFJ 好きな人にとる態度",
+        "ENFJ 好意 サイン",
+        "主人公タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "drafted",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-love-signs",
+      "mainKeyword": "ESFP 脈ありサイン",
+      "relatedKeywords": [
+        "ESFP 好きな人にとる態度",
+        "ESFP 好意 サイン",
+        "エンターテイナータイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "drafted",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istp-love-signs",
+      "mainKeyword": "ISTP 脈ありサイン",
+      "relatedKeywords": [
+        "ISTP 好きな人にとる態度",
+        "ISTP 好意 サイン",
+        "巨匠タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "drafted",
+      "loveTypes": []
+    },
+    {
+      "id": "isfj-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfj-love-signs",
+      "mainKeyword": "ISFJ 脈ありサイン",
+      "relatedKeywords": [
+        "ISFJ 好きな人にとる態度",
+        "ISFJ 好意 サイン",
+        "擁護者タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ISFJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfj-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfj-love-signs",
+      "mainKeyword": "ESFJ 脈ありサイン",
+      "relatedKeywords": [
+        "ESFJ 好きな人にとる態度",
+        "ESFJ 好意 サイン",
+        "領事タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ESFJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istj-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istj-love-signs",
+      "mainKeyword": "ISTJ 脈ありサイン",
+      "relatedKeywords": [
+        "ISTJ 好きな人にとる態度",
+        "ISTJ 好意 サイン",
+        "管理者タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ISTJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estj-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estj-love-signs",
+      "mainKeyword": "ESTJ 脈ありサイン",
+      "relatedKeywords": [
+        "ESTJ 好きな人にとる態度",
+        "ESTJ 好意 サイン",
+        "幹部タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ESTJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intp-love-signs",
+      "mainKeyword": "INTP 脈ありサイン",
+      "relatedKeywords": [
+        "INTP 好きな人にとる態度",
+        "INTP 好意 サイン",
+        "論理学者タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "INTP"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entj-love-signs",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entj-love-signs",
+      "mainKeyword": "ENTJ 脈ありサイン",
+      "relatedKeywords": [
+        "ENTJ 好きな人にとる態度",
+        "ENTJ 好意 サイン",
+        "指揮官タイプ 恋愛"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENTJ"
+      ],
+      "format": "checklist",
+      "theme": "love-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-line-reply",
+      "mainKeyword": "ENFJ LINE",
+      "relatedKeywords": [
+        "ENFJ LINE 脈あり",
+        "ENFJ 返信 遅い",
+        "主人公タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-line-reply",
+      "mainKeyword": "ISFP LINE",
+      "relatedKeywords": [
+        "ISFP LINE 脈あり",
+        "ISFP 返信 遅い",
+        "冒険家タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-line-reply",
+      "mainKeyword": "ESFP LINE",
+      "relatedKeywords": [
+        "ESFP LINE 脈あり",
+        "ESFP 返信 遅い",
+        "エンターテイナータイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istp-line-reply",
+      "mainKeyword": "ISTP LINE",
+      "relatedKeywords": [
+        "ISTP LINE 脈あり",
+        "ISTP 返信 遅い",
+        "巨匠タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estp-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estp-line-reply",
+      "mainKeyword": "ESTP LINE",
+      "relatedKeywords": [
+        "ESTP LINE 脈あり",
+        "ESTP 返信 遅い",
+        "起業家タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ESTP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfj-line-reply",
+      "mainKeyword": "ISFJ LINE",
+      "relatedKeywords": [
+        "ISFJ LINE 脈あり",
+        "ISFJ 返信 遅い",
+        "擁護者タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ISFJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfj-line-reply",
+      "mainKeyword": "ESFJ LINE",
+      "relatedKeywords": [
+        "ESFJ LINE 脈あり",
+        "ESFJ 返信 遅い",
+        "領事タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ESFJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istj-line-reply",
+      "mainKeyword": "ISTJ LINE",
+      "relatedKeywords": [
+        "ISTJ LINE 脈あり",
+        "ISTJ 返信 遅い",
+        "管理者タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ISTJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estj-line-reply",
+      "mainKeyword": "ESTJ LINE",
+      "relatedKeywords": [
+        "ESTJ LINE 脈あり",
+        "ESTJ 返信 遅い",
+        "幹部タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ESTJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intp-line-reply",
+      "mainKeyword": "INTP LINE",
+      "relatedKeywords": [
+        "INTP LINE 脈あり",
+        "INTP 返信 遅い",
+        "論理学者タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "INTP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entp-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entp-line-reply",
+      "mainKeyword": "ENTP LINE",
+      "relatedKeywords": [
+        "ENTP LINE 脈あり",
+        "ENTP 返信 遅い",
+        "討論者タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ENTP"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entj-line-reply",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entj-line-reply",
+      "mainKeyword": "ENTJ LINE",
+      "relatedKeywords": [
+        "ENTJ LINE 脈あり",
+        "ENTJ 返信 遅い",
+        "指揮官タイプ LINE"
+      ],
+      "category": "line",
+      "mbti": [
+        "ENTJ"
+      ],
+      "format": "examples",
+      "theme": "line",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-cooling-moments",
+      "mainKeyword": "ENFJ 冷める瞬間",
+      "relatedKeywords": [
+        "ENFJ 冷める",
+        "ENFJ 急に冷める",
+        "主人公タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-cooling-moments",
+      "mainKeyword": "ISFP 冷める瞬間",
+      "relatedKeywords": [
+        "ISFP 冷める",
+        "ISFP 急に冷める",
+        "冒険家タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-cooling-moments",
+      "mainKeyword": "ESFP 冷める瞬間",
+      "relatedKeywords": [
+        "ESFP 冷める",
+        "ESFP 急に冷める",
+        "エンターテイナータイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estp-cooling-moments",
+      "mainKeyword": "ESTP 冷める瞬間",
+      "relatedKeywords": [
+        "ESTP 冷める",
+        "ESTP 急に冷める",
+        "起業家タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ESTP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intj-cooling-moments",
+      "mainKeyword": "INTJ 冷める瞬間",
+      "relatedKeywords": [
+        "INTJ 冷める",
+        "INTJ 急に冷める",
+        "建築家タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "INTJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intp-cooling-moments",
+      "mainKeyword": "INTP 冷める瞬間",
+      "relatedKeywords": [
+        "INTP 冷める",
+        "INTP 急に冷める",
+        "論理学者タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "INTP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entp-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entp-cooling-moments",
+      "mainKeyword": "ENTP 冷める瞬間",
+      "relatedKeywords": [
+        "ENTP 冷める",
+        "ENTP 急に冷める",
+        "討論者タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ENTP"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entj-cooling-moments",
+      "mainKeyword": "ENTJ 冷める瞬間",
+      "relatedKeywords": [
+        "ENTJ 冷める",
+        "ENTJ 急に冷める",
+        "指揮官タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ENTJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfj-cooling-moments",
+      "mainKeyword": "ISFJ 冷める瞬間",
+      "relatedKeywords": [
+        "ISFJ 冷める",
+        "ISFJ 急に冷める",
+        "擁護者タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ISFJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfj-cooling-moments",
+      "mainKeyword": "ESFJ 冷める瞬間",
+      "relatedKeywords": [
+        "ESFJ 冷める",
+        "ESFJ 急に冷める",
+        "領事タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ESFJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istj-cooling-moments",
+      "mainKeyword": "ISTJ 冷める瞬間",
+      "relatedKeywords": [
+        "ISTJ 冷める",
+        "ISTJ 急に冷める",
+        "管理者タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ISTJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estj-cooling-moments",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estj-cooling-moments",
+      "mainKeyword": "ESTJ 冷める瞬間",
+      "relatedKeywords": [
+        "ESTJ 冷める",
+        "ESTJ 急に冷める",
+        "幹部タイプ 恋愛 冷める"
+      ],
+      "category": "cooling",
+      "mbti": [
+        "ESTJ"
+      ],
+      "format": "qa",
+      "theme": "cooling",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infp-not-interested",
+      "mainKeyword": "INFP 脈なし",
+      "relatedKeywords": [
+        "INFP 脈なしサイン",
+        "INFP 興味ない人への態度",
+        "仲介者タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "INFP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-not-interested",
+      "mainKeyword": "ENFJ 脈なし",
+      "relatedKeywords": [
+        "ENFJ 脈なしサイン",
+        "ENFJ 興味ない人への態度",
+        "主人公タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfp-not-interested",
+      "mainKeyword": "ENFP 脈なし",
+      "relatedKeywords": [
+        "ENFP 脈なしサイン",
+        "ENFP 興味ない人への態度",
+        "運動家タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENFP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-not-interested",
+      "mainKeyword": "ISFP 脈なし",
+      "relatedKeywords": [
+        "ISFP 脈なしサイン",
+        "ISFP 興味ない人への態度",
+        "冒険家タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-not-interested",
+      "mainKeyword": "ESFP 脈なし",
+      "relatedKeywords": [
+        "ESFP 脈なしサイン",
+        "ESFP 興味ない人への態度",
+        "エンターテイナータイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istp-not-interested",
+      "mainKeyword": "ISTP 脈なし",
+      "relatedKeywords": [
+        "ISTP 脈なしサイン",
+        "ISTP 興味ない人への態度",
+        "巨匠タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intp-not-interested",
+      "mainKeyword": "INTP 脈なし",
+      "relatedKeywords": [
+        "INTP 脈なしサイン",
+        "INTP 興味ない人への態度",
+        "論理学者タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "INTP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entp-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entp-not-interested",
+      "mainKeyword": "ENTP 脈なし",
+      "relatedKeywords": [
+        "ENTP 脈なしサイン",
+        "ENTP 興味ない人への態度",
+        "討論者タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ENTP"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estj-not-interested",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estj-not-interested",
+      "mainKeyword": "ESTJ 脈なし",
+      "relatedKeywords": [
+        "ESTJ 脈なしサイン",
+        "ESTJ 興味ない人への態度",
+        "幹部タイプ 脈なし"
+      ],
+      "category": "signs",
+      "mbti": [
+        "ESTJ"
+      ],
+      "format": "comparison",
+      "theme": "no-signs",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infj-get-closer",
+      "mainKeyword": "INFJ 距離の縮め方",
+      "relatedKeywords": [
+        "INFJ 落とし方",
+        "INFJ アプローチ",
+        "提唱者タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-get-closer",
+      "mainKeyword": "ENFJ 距離の縮め方",
+      "relatedKeywords": [
+        "ENFJ 落とし方",
+        "ENFJ アプローチ",
+        "主人公タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfp-get-closer",
+      "mainKeyword": "ENFP 距離の縮め方",
+      "relatedKeywords": [
+        "ENFP 落とし方",
+        "ENFP アプローチ",
+        "運動家タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ENFP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-get-closer",
+      "mainKeyword": "ISFP 距離の縮め方",
+      "relatedKeywords": [
+        "ISFP 落とし方",
+        "ISFP アプローチ",
+        "冒険家タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-get-closer",
+      "mainKeyword": "ESFP 距離の縮め方",
+      "relatedKeywords": [
+        "ESFP 落とし方",
+        "ESFP アプローチ",
+        "エンターテイナータイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istp-get-closer",
+      "mainKeyword": "ISTP 距離の縮め方",
+      "relatedKeywords": [
+        "ISTP 落とし方",
+        "ISTP アプローチ",
+        "巨匠タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intp-get-closer",
+      "mainKeyword": "INTP 距離の縮め方",
+      "relatedKeywords": [
+        "INTP 落とし方",
+        "INTP アプローチ",
+        "論理学者タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "INTP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "estj-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "estj-get-closer",
+      "mainKeyword": "ESTJ 距離の縮め方",
+      "relatedKeywords": [
+        "ESTJ 落とし方",
+        "ESTJ アプローチ",
+        "幹部タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ESTJ"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istj-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istj-get-closer",
+      "mainKeyword": "ISTJ 距離の縮め方",
+      "relatedKeywords": [
+        "ISTJ 落とし方",
+        "ISTJ アプローチ",
+        "管理者タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ISTJ"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "entp-get-closer",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "entp-get-closer",
+      "mainKeyword": "ENTP 距離の縮め方",
+      "relatedKeywords": [
+        "ENTP 落とし方",
+        "ENTP アプローチ",
+        "討論者タイプ 仲良くなる方法"
+      ],
+      "category": "approach",
+      "mbti": [
+        "ENTP"
+      ],
+      "format": "guide",
+      "theme": "get-closer",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infj-jealousy",
+      "mainKeyword": "INFJ 嫉妬",
+      "relatedKeywords": [
+        "INFJ 嫉妬 態度",
+        "INFJ やきもち",
+        "提唱者タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infp-jealousy",
+      "mainKeyword": "INFP 嫉妬",
+      "relatedKeywords": [
+        "INFP 嫉妬 態度",
+        "INFP やきもち",
+        "仲介者タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "INFP"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-jealousy",
+      "mainKeyword": "ENFJ 嫉妬",
+      "relatedKeywords": [
+        "ENFJ 嫉妬 態度",
+        "ENFJ やきもち",
+        "主人公タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfp-jealousy",
+      "mainKeyword": "ENFP 嫉妬",
+      "relatedKeywords": [
+        "ENFP 嫉妬 態度",
+        "ENFP やきもち",
+        "運動家タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "ENFP"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-jealousy",
+      "mainKeyword": "ISFP 嫉妬",
+      "relatedKeywords": [
+        "ISFP 嫉妬 態度",
+        "ISFP やきもち",
+        "冒険家タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-jealousy",
+      "mainKeyword": "ESFP 嫉妬",
+      "relatedKeywords": [
+        "ESFP 嫉妬 態度",
+        "ESFP やきもち",
+        "エンターテイナータイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istp-jealousy",
+      "mainKeyword": "ISTP 嫉妬",
+      "relatedKeywords": [
+        "ISTP 嫉妬 態度",
+        "ISTP やきもち",
+        "巨匠タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfj-jealousy",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfj-jealousy",
+      "mainKeyword": "ESFJ 嫉妬",
+      "relatedKeywords": [
+        "ESFJ 嫉妬 態度",
+        "ESFJ やきもち",
+        "領事タイプ 束縛"
+      ],
+      "category": "jealousy",
+      "mbti": [
+        "ESFJ"
+      ],
+      "format": "qa",
+      "theme": "jealousy",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfj-love-tendency",
+      "mainKeyword": "ENFJ 恋愛傾向",
+      "relatedKeywords": [
+        "ENFJ 恋愛",
+        "ENFJ 好きなタイプ",
+        "主人公タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "ENFJ"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "isfp-love-tendency",
+      "mainKeyword": "ISFP 恋愛傾向",
+      "relatedKeywords": [
+        "ISFP 恋愛",
+        "ISFP 好きなタイプ",
+        "冒険家タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "ISFP"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "esfp-love-tendency",
+      "mainKeyword": "ESFP 恋愛傾向",
+      "relatedKeywords": [
+        "ESFP 恋愛",
+        "ESFP 好きなタイプ",
+        "エンターテイナータイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "ESFP"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "istp-love-tendency",
+      "mainKeyword": "ISTP 恋愛傾向",
+      "relatedKeywords": [
+        "ISTP 恋愛",
+        "ISTP 好きなタイプ",
+        "巨匠タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "ISTP"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infj-love-tendency",
+      "mainKeyword": "INFJ 恋愛傾向",
+      "relatedKeywords": [
+        "INFJ 恋愛",
+        "INFJ 好きなタイプ",
+        "提唱者タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "INFJ"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infp-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "infp-love-tendency",
+      "mainKeyword": "INFP 恋愛傾向",
+      "relatedKeywords": [
+        "INFP 恋愛",
+        "INFP 好きなタイプ",
+        "仲介者タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "INFP"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "enfp-love-tendency",
+      "mainKeyword": "ENFP 恋愛傾向",
+      "relatedKeywords": [
+        "ENFP 恋愛",
+        "ENFP 好きなタイプ",
+        "運動家タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "ENFP"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-love-tendency",
+      "kind": "type-theme",
+      "priority": 2,
+      "slug": "intp-love-tendency",
+      "mainKeyword": "INTP 恋愛傾向",
+      "relatedKeywords": [
+        "INTP 恋愛",
+        "INTP 好きなタイプ",
+        "論理学者タイプ 恋愛傾向"
+      ],
+      "category": "tendency",
+      "mbti": [
+        "INTP"
+      ],
+      "format": "guide",
+      "theme": "tendency",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfj-isfp-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "enfj-isfp-compatibility",
+      "mainKeyword": "ENFJ ISFP 相性",
+      "relatedKeywords": [
+        "ENFJ ISFP 恋愛",
+        "主人公 冒険家 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ENFJ",
+        "ISFP"
+      ],
+      "format": "comparison",
+      "theme": "compat-ENFJ-ISFP",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "isfp-estj-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "isfp-estj-compatibility",
+      "mainKeyword": "ISFP ESTJ 相性",
+      "relatedKeywords": [
+        "ISFP ESTJ 恋愛",
+        "冒険家 幹部 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ISFP",
+        "ESTJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-ISFP-ESTJ",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "istp-esfj-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "istp-esfj-compatibility",
+      "mainKeyword": "ISTP ESFJ 相性",
+      "relatedKeywords": [
+        "ISTP ESFJ 恋愛",
+        "巨匠 領事 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ISTP",
+        "ESFJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-ISTP-ESFJ",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "esfp-istj-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "esfp-istj-compatibility",
+      "mainKeyword": "ESFP ISTJ 相性",
+      "relatedKeywords": [
+        "ESFP ISTJ 恋愛",
+        "エンターテイナー 管理者 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ESFP",
+        "ISTJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-ESFP-ISTJ",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "intp-entj-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "intp-entj-compatibility",
+      "mainKeyword": "INTP ENTJ 相性",
+      "relatedKeywords": [
+        "INTP ENTJ 恋愛",
+        "論理学者 指揮官 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "INTP",
+        "ENTJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-INTP-ENTJ",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "enfp-infp-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "enfp-infp-compatibility",
+      "mainKeyword": "ENFP INFP 相性",
+      "relatedKeywords": [
+        "ENFP INFP 恋愛",
+        "運動家 仲介者 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "ENFP",
+        "INFP"
+      ],
+      "format": "comparison",
+      "theme": "compat-ENFP-INFP",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "infj-enfj-compatibility",
+      "kind": "pair",
+      "priority": 2,
+      "slug": "infj-enfj-compatibility",
+      "mainKeyword": "INFJ ENFJ 相性",
+      "relatedKeywords": [
+        "INFJ ENFJ 恋愛",
+        "提唱者 主人公 相性"
+      ],
+      "category": "compatibility",
+      "mbti": [
+        "INFJ",
+        "ENFJ"
+      ],
+      "format": "comparison",
+      "theme": "compat-INFJ-ENFJ",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "lovetype-lcpe",
+      "kind": "lovetype",
+      "priority": 2,
+      "slug": "lovetype-lcpe",
+      "mainKeyword": "ラブタイプ ツンデレヤンキー",
+      "relatedKeywords": [
+        "ツンデレヤンキー 恋愛",
+        "ツンデレヤンキー 特徴"
+      ],
+      "category": "lovetype",
+      "mbti": [],
+      "format": "guide",
+      "theme": "lovetype-LCPE",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": [
+        "LCPE"
+      ]
+    },
+    {
+      "id": "lovetype-fcre",
+      "kind": "lovetype",
+      "priority": 2,
+      "slug": "lovetype-fcre",
+      "mainKeyword": "ラブタイプ ちゃっかりうさぎ",
+      "relatedKeywords": [
+        "ちゃっかりうさぎ 恋愛",
+        "ちゃっかりうさぎ 特徴"
+      ],
+      "category": "lovetype",
+      "mbti": [],
+      "format": "guide",
+      "theme": "lovetype-FCRE",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": [
+        "FCRE"
+      ]
+    },
+    {
+      "id": "lovetype-fape",
+      "kind": "lovetype",
+      "priority": 2,
+      "slug": "lovetype-fape",
+      "mainKeyword": "ラブタイプ 最後の恋人",
+      "relatedKeywords": [
+        "最後の恋人 恋愛",
+        "最後の恋人 特徴"
+      ],
+      "category": "lovetype",
+      "mbti": [],
+      "format": "guide",
+      "theme": "lovetype-FAPE",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": [
+        "FAPE"
+      ]
+    },
+    {
+      "id": "mbti-not-interested-all",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-not-interested-all",
+      "mainKeyword": "MBTI 脈なしサイン",
+      "relatedKeywords": [],
+      "category": "signs",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "no-signs-summary",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-confession",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-confession",
+      "mainKeyword": "MBTI 告白",
+      "relatedKeywords": [],
+      "category": "approach",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "confession-summary",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-first-date",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-first-date",
+      "mainKeyword": "MBTI 初デート",
+      "relatedKeywords": [],
+      "category": "approach",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "first-date-summary",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-ichizu-ranking",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-ichizu-ranking",
+      "mainKeyword": "MBTI 一途 ランキング",
+      "relatedKeywords": [],
+      "category": "ranking",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "ichizu-summary",
+      "intent": "",
+      "status": "planned",
+      "loveTypes": []
+    },
+    {
+      "id": "mbti-long-distance",
+      "kind": "summary",
+      "priority": 2,
+      "slug": "mbti-long-distance",
+      "mainKeyword": "MBTI 遠距離恋愛",
+      "relatedKeywords": [],
+      "category": "tendency",
+      "mbti": [],
+      "format": "comparison",
+      "theme": "long-distance-summary",
+      "intent": "",
       "status": "planned",
       "loveTypes": []
     }

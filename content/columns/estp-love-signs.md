@@ -29,7 +29,10 @@ sources:
   - title: MBTI Basics
     url: 'https://www.myersbriggs.org/my-mbti-personality-type/mbti-basics/'
     publisher: The Myers & Briggs Foundation
-relatedIds: []
+relatedIds:
+  - C0021
+  - C0016
+  - C0023
 cta:
   typeMbti: ESTP
 noteUrl: null
@@ -41,7 +44,7 @@ status: published
 quality:
   passed: true
   score: 100
-  checkedAt: '2026-12-12T22:03:58.392Z'
+  checkedAt: '2026-12-16T23:14:39.211Z'
   errors: []
   warnings: []
 ---
