@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 7478,
+  "seed": 94475,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:55:07.862Z",
+  "createdAt": "2026-12-16T23:58:14.910Z",
   "entries": [
     {
-      "slug": "lovetype-lcpe",
-      "title": "ラブタイプ「ツンデレヤンキー」の恋愛傾向",
-      "category": "lovetype",
+      "slug": "intp-cooling-moments",
+      "title": "INTPが冷める瞬間と関係の立て直し方",
+      "category": "cooling",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "intj-cooling-moments",
-      "title": "INTJが冷める瞬間と関係の立て直し方",
-      "category": "cooling",
+      "slug": "esfj-jealousy",
+      "title": "ESFJの嫉妬の特徴と向き合い方",
+      "category": "jealousy",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "istj-love-signs",
-      "title": "ISTJの脈ありサインと見分け方",
+      "slug": "entp-not-interested",
+      "title": "ENTPの脈なしサインと見抜き方",
       "category": "signs",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "isfj-line-reply",
-      "title": "ISFJのLINEの特徴と本音の読み方",
-      "category": "line",
+      "slug": "intp-get-closer",
+      "title": "INTPとの距離の縮め方とアプローチ",
+      "category": "approach",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "estj-love-signs",
-      "title": "ESTJの脈ありサインと見分け方",
-      "category": "signs",
+      "slug": "esfj-line-reply",
+      "title": "ESFJのLINEの特徴と好きな人へのLINE",
+      "category": "line",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
