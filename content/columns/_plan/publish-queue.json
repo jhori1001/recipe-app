@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 74752,
+  "seed": 59379,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:17:54.970Z",
+  "createdAt": "2026-12-16T23:20:59.561Z",
   "entries": [
     {
-      "slug": "isfp-line-reply",
-      "title": "ISFPのLINE｜短い返信に込められた気持ち",
+      "slug": "istp-line-reply",
+      "title": "ISTPのLINE｜そっけない返信は脈なし？",
       "category": "line",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "esfp-cooling-moments",
-      "title": "ESFPが冷める瞬間｜「楽しくない」と感じる6つの場面",
-      "category": "cooling",
+      "slug": "infj-get-closer",
+      "title": "INFJとの距離の縮め方｜会話と行動のコツ",
+      "category": "approach",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "infj-not-interested",
-      "title": "INFJの脈なしサイン｜穏やかな線引きの見分け方",
+      "slug": "enfp-not-interested",
+      "title": "ENFPの脈なしサイン｜好奇心が離れたときの態度",
       "category": "signs",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "enfj-line-reply",
-      "title": "ENFJのLINE｜返信に出る本音の読み方",
-      "category": "line",
+      "slug": "isfp-cooling-moments",
+      "title": "ISFPが冷める瞬間｜自分らしさを否定されたとき",
+      "category": "cooling",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "infp-get-closer",
-      "title": "INFPとの距離の縮め方｜心の扉が開く3段階",
-      "category": "approach",
+      "slug": "infj-jealousy",
+      "title": "INFJの嫉妬｜表に出さない嫉妬のサイン",
+      "category": "jealousy",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
