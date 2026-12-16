@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 97823,
+  "seed": 6394,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:48:18.218Z",
+  "createdAt": "2026-12-16T23:51:46.786Z",
   "entries": [
     {
-      "slug": "isfj-estp-compatibility",
-      "title": "ISFJとESTPの恋愛相性｜違いを強みにするコツ",
-      "category": "compatibility",
+      "slug": "estp-line-reply",
+      "title": "ESTPのLINEの特徴と続くLINEのコツ",
+      "category": "line",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "intj-get-closer",
-      "title": "INTJとの距離の縮め方｜段階別アプローチ",
-      "category": "approach",
+      "slug": "intp-not-interested",
+      "title": "INTPの脈なしサインと見分け方",
+      "category": "signs",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "entp-love-signs",
-      "title": "ENTPの脈ありサインと見分け方",
-      "category": "signs",
+      "slug": "estp-cooling-moments",
+      "title": "ESTPが冷める瞬間と関係の立て直し方",
+      "category": "cooling",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "intj-line-reply",
-      "title": "INTJのLINEの特徴と気持ちの読み方",
-      "category": "line",
+      "slug": "isfj-love-signs",
+      "title": "ISFJの脈ありサインと見つけ方",
+      "category": "signs",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "mbti-approach-all",
-      "title": "MBTI別・好きな人へのアプローチ方法",
-      "category": "approach",
+      "slug": "esfj-love-signs",
+      "title": "ESFJの脈ありサインと見分け方",
+      "category": "signs",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]

@@ -861,7 +861,7 @@
       "format": "checklist",
       "theme": "love-signs",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -882,7 +882,7 @@
       "format": "checklist",
       "theme": "love-signs",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -1071,7 +1071,7 @@
       "format": "examples",
       "theme": "line",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -1302,7 +1302,7 @@
       "format": "qa",
       "theme": "cooling",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -1617,7 +1617,7 @@
       "format": "comparison",
       "theme": "no-signs",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
