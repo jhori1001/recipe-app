@@ -409,7 +409,7 @@
       "theme": "get-closer",
       "intent": "そのタイプの好きな人と仲良くなる方法を段階ごとの行動・会話例で",
       "angle": "INFPの心の扉を開く安心感のつくり方",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -431,7 +431,7 @@
       "theme": "no-signs",
       "intent": "相手の態度が脈なしなのか不安。脈なしのサインと脈ありとの違い、勘違いしやすいパターン",
       "angle": "INFJの「優しいけど脈なし」の見分け方",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -987,7 +987,7 @@
       "format": "examples",
       "theme": "line",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -1008,7 +1008,7 @@
       "format": "examples",
       "theme": "line",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -1281,7 +1281,7 @@
       "format": "qa",
       "theme": "cooling",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
