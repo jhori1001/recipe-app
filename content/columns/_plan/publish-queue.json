@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 1248,
+  "seed": 17546,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:26:41.500Z",
+  "createdAt": "2026-12-16T23:30:17.859Z",
   "entries": [
     {
-      "slug": "istp-not-interested",
-      "title": "ISTPの脈なしサイン｜クールと無関心の違い",
-      "category": "signs",
+      "slug": "enfp-jealousy",
+      "title": "ENFPの嫉妬｜明るさの裏の不安",
+      "category": "jealousy",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "isfp-get-closer",
-      "title": "ISFPとの距離の縮め方｜「好き」を共有するコツ",
+      "slug": "esfp-get-closer",
+      "title": "ESFPとの距離の縮め方｜楽しい人から特別な存在へ",
       "category": "approach",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "enfj-not-interested",
-      "title": "ENFJの脈なしサイン｜「特別」がない状態とは",
+      "slug": "infp-not-interested",
+      "title": "INFPの脈なしサイン｜心を開かない状態の見分け方",
       "category": "signs",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "enfj-get-closer",
-      "title": "ENFJとの距離の縮め方｜支え合える相手になる",
-      "category": "approach",
+      "slug": "enfj-jealousy",
+      "title": "ENFJの嫉妬｜理解ある恋人でいようとする葛藤",
+      "category": "jealousy",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "esfp-not-interested",
-      "title": "ESFPの脈なしサイン｜盛り上がるのに進展しない理由",
-      "category": "signs",
+      "slug": "infp-jealousy",
+      "title": "INFPの嫉妬｜抱えこむ寂しさのサイン",
+      "category": "jealousy",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
