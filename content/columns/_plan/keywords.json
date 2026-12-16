@@ -255,7 +255,7 @@
       "theme": "love-signs",
       "intent": "そのタイプの人が自分に好意を持っているか知りたい。行動・LINE・会話のサインと、社交的なだけの場合との見分け方",
       "angle": "からかい・議論が増えるのはなぜか",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -321,7 +321,7 @@
       "theme": "line",
       "intent": "そのタイプのLINEの特徴（返信の速さ・文面）と、好きな人へのLINEの変化、送り方のコツ",
       "angle": "短文・用件中心のINTJのLINEで温度を読む",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -387,7 +387,7 @@
       "theme": "get-closer",
       "intent": "そのタイプの好きな人と仲良くなる方法を段階ごとの行動・会話例で",
       "angle": "知的な会話から距離を縮める",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -525,7 +525,7 @@
       "format": "guide",
       "theme": "approach-summary",
       "intent": "タイプ別のアプローチの方向性を知りたい",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -613,7 +613,7 @@
       "theme": "compat-ISFJ-ESTP",
       "intent": "ISFJとESTPの恋愛の相性、すれ違いやすい場面と上手くいくコツ",
       "angle": "2人の価値観の違いを比較表で。相性の数値は恋愛の成功率ではないことを明記",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
