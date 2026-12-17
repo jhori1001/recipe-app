@@ -774,10 +774,10 @@
       "category": "breakup",
       "mbti": [],
       "format": "qa",
-      "theme": "reunion",
+      "theme": "reunion-summary",
       "intent": "別れた相手との復縁を考えるときの、タイプ別の考え方",
       "angle": "復縁できると約束しない。距離の置き方を中心に",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2442,7 +2442,7 @@
       "format": "comparison",
       "theme": "confession-summary",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2457,7 +2457,7 @@
       "format": "comparison",
       "theme": "first-date-summary",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2472,7 +2472,7 @@
       "format": "comparison",
       "theme": "ichizu-summary",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     },
     {
@@ -2487,7 +2487,7 @@
       "format": "comparison",
       "theme": "long-distance-summary",
       "intent": "",
-      "status": "planned",
+      "status": "drafted",
       "loveTypes": []
     }
   ]

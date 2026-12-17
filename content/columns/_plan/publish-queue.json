@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 5313,
+  "seed": 3600,
   "from": "2026-12-18",
-  "createdAt": "2026-12-17T00:01:45.754Z",
+  "createdAt": "2026-12-17T00:05:04.055Z",
   "entries": [
     {
-      "slug": "intp-love-tendency",
-      "title": "INTPの恋愛傾向と好きになり方",
+      "slug": "mbti-long-distance",
+      "title": "MBTI別・遠距離恋愛の向き合い方",
       "category": "tendency",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "lovetype-fcre",
-      "title": "ラブタイプ「ちゃっかりうさぎ」の恋愛傾向",
-      "category": "lovetype",
+      "slug": "mbti-ichizu-ranking",
+      "title": "MBTI別・一途なタイプを「一途さの形」で考察",
+      "category": "ranking",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "istp-esfj-compatibility",
-      "title": "ISTPとESFJの恋愛相性｜3つの時期で見る関係",
-      "category": "compatibility",
+      "slug": "mbti-reunion",
+      "title": "MBTI別・復縁の考え方をQ&Aで考察",
+      "category": "breakup",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "lovetype-fape",
-      "title": "ラブタイプ「最後の恋人」の恋愛傾向",
-      "category": "lovetype",
+      "slug": "mbti-confession",
+      "title": "MBTI別・告白の傾向と響く伝え方",
+      "category": "approach",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "isfp-estj-compatibility",
-      "title": "ISFPとESTJの恋愛相性｜うまくいく3つのコツ",
-      "category": "compatibility",
+      "slug": "mbti-first-date",
+      "title": "MBTI別・初デートのおすすめプラン",
+      "category": "approach",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
