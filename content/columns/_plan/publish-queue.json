@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 99836,
+  "seed": 11351,
   "from": "2026-12-18",
-  "createdAt": "2026-12-17T00:11:40.334Z",
+  "createdAt": "2026-12-17T00:15:11.767Z",
   "entries": [
     {
-      "slug": "esfp-istj-compatibility",
-      "title": "ESFPとISTJの恋愛相性｜4つのケースで解説",
-      "category": "compatibility",
+      "slug": "estj-cooling-moments",
+      "title": "ESTJが冷める瞬間と関係の立て直し方",
+      "category": "cooling",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "estj-line-reply",
-      "title": "ESTJのLINEの特徴をシーン別に解説",
-      "category": "line",
+      "slug": "istj-cooling-moments",
+      "title": "ISTJが冷める瞬間をQ&Aで解説",
+      "category": "cooling",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "mbti-not-interested-all",
-      "title": "MBTI別・脈なしサインを4グループで解説",
-      "category": "signs",
+      "slug": "esfj-cooling-moments",
+      "title": "ESFJが冷める瞬間と5つのNG行動",
+      "category": "cooling",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "intp-line-reply",
-      "title": "INTPのLINEの特徴をQ&Aで解説",
-      "category": "line",
+      "slug": "entp-cooling-moments",
+      "title": "ENTPが冷める瞬間と関係の立て直し方",
+      "category": "cooling",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "entp-line-reply",
-      "title": "ENTPのLINEあるあると気持ちの読み方",
-      "category": "line",
+      "slug": "isfj-cooling-moments",
+      "title": "ISFJが冷める瞬間と関係の立て直し方",
+      "category": "cooling",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
