@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 11351,
+  "seed": 26447,
   "from": "2026-12-18",
-  "createdAt": "2026-12-17T00:15:11.767Z",
+  "createdAt": "2026-12-17T00:18:46.922Z",
   "entries": [
     {
-      "slug": "estj-cooling-moments",
-      "title": "ESTJが冷める瞬間と関係の立て直し方",
-      "category": "cooling",
+      "slug": "intp-entj-compatibility",
+      "title": "INTPとENTJの恋愛相性｜考える人と動かす人",
+      "category": "compatibility",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "istj-cooling-moments",
-      "title": "ISTJが冷める瞬間をQ&Aで解説",
-      "category": "cooling",
+      "slug": "entp-get-closer",
+      "title": "ENTPとの距離の縮め方と会話テーマ",
+      "category": "approach",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "esfj-cooling-moments",
-      "title": "ESFJが冷める瞬間と5つのNG行動",
+      "slug": "entj-cooling-moments",
+      "title": "ENTJが冷める瞬間と関係の立て直し方",
       "category": "cooling",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "entp-cooling-moments",
-      "title": "ENTPが冷める瞬間と関係の立て直し方",
-      "category": "cooling",
+      "slug": "istj-get-closer",
+      "title": "ISTJとの距離の縮め方を時期別に解説",
+      "category": "approach",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "isfj-cooling-moments",
-      "title": "ISFJが冷める瞬間と関係の立て直し方",
-      "category": "cooling",
+      "slug": "estj-get-closer",
+      "title": "ESTJとの距離の縮め方とアプローチ",
+      "category": "approach",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
