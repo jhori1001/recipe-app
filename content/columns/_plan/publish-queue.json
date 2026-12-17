@@ -1,37 +1,37 @@
 {
   "note": "公開順の案。記事の状態は変わらない。権利確認・承認のあと npm run columns:queue -- --approve で公開予約に切り替える",
-  "seed": 94475,
+  "seed": 5313,
   "from": "2026-12-18",
-  "createdAt": "2026-12-16T23:58:14.910Z",
+  "createdAt": "2026-12-17T00:01:45.754Z",
   "entries": [
     {
-      "slug": "intp-cooling-moments",
-      "title": "INTPが冷める瞬間と関係の立て直し方",
-      "category": "cooling",
+      "slug": "intp-love-tendency",
+      "title": "INTPの恋愛傾向と好きになり方",
+      "category": "tendency",
       "publishAt": "2026-12-18T07:00:00+09:00"
     },
     {
-      "slug": "esfj-jealousy",
-      "title": "ESFJの嫉妬の特徴と向き合い方",
-      "category": "jealousy",
+      "slug": "lovetype-fcre",
+      "title": "ラブタイプ「ちゃっかりうさぎ」の恋愛傾向",
+      "category": "lovetype",
       "publishAt": "2026-12-18T12:00:00+09:00"
     },
     {
-      "slug": "entp-not-interested",
-      "title": "ENTPの脈なしサインと見抜き方",
-      "category": "signs",
+      "slug": "istp-esfj-compatibility",
+      "title": "ISTPとESFJの恋愛相性｜3つの時期で見る関係",
+      "category": "compatibility",
       "publishAt": "2026-12-18T20:00:00+09:00"
     },
     {
-      "slug": "intp-get-closer",
-      "title": "INTPとの距離の縮め方とアプローチ",
-      "category": "approach",
+      "slug": "lovetype-fape",
+      "title": "ラブタイプ「最後の恋人」の恋愛傾向",
+      "category": "lovetype",
       "publishAt": "2026-12-19T07:00:00+09:00"
     },
     {
-      "slug": "esfj-line-reply",
-      "title": "ESFJのLINEの特徴と好きな人へのLINE",
-      "category": "line",
+      "slug": "isfp-estj-compatibility",
+      "title": "ISFPとESTJの恋愛相性｜うまくいく3つのコツ",
+      "category": "compatibility",
       "publishAt": "2026-12-19T12:00:00+09:00"
     }
   ]
