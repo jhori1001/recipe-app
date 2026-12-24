@@ -88,7 +88,8 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
               loveTypeCode={master.loveTypeCode}
               image={view.image}
               alt={view.imageAlt}
-              size={140}
+              size={view.image ? 240 : 140}
+              shape="card"
               className="mx-auto animate-pop"
               showPendingLabel={!view.image}
             />

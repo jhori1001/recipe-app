@@ -11,6 +11,7 @@ export function TypeIllustration({
   size = 160,
   className = "",
   showPendingLabel = false,
+  shape = "circle",
 }: {
   mbti: string;
   loveTypeCode: string;
@@ -19,11 +20,13 @@ export function TypeIllustration({
   size?: number;
   className?: string;
   showPendingLabel?: boolean;
+  /** 個別イラスト画像の切り抜き方。全身を見せたい大きい表示では card を使う */
+  shape?: "circle" | "card";
 }) {
   if (image) {
     // 静的書き出しのため next/image の最適化は使わない
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={image} alt={alt} width={size} height={size} className={`rounded-full object-cover ${className}`} loading="lazy" />;
+    return <img src={image} alt={alt} width={size} height={size} className={`${shape === "card" ? "rounded-3xl" : "rounded-full"} object-cover ${className}`} loading="lazy" />;
   }
   return (
     <div className={`relative inline-block ${className}`} style={{ width: size, height: size }}>
