@@ -1,0 +1,12 @@
+@font-face{font-family:Maru;font-weight:400;src:url(fonts/zen-maru-gothic-japanese-400-normal.woff2)}
+@font-face{font-family:Maru;font-weight:700;src:url(fonts/zen-maru-gothic-japanese-700-normal.woff2)}
+@font-face{font-family:Maru;font-weight:900;src:url(fonts/zen-maru-gothic-japanese-900-normal.woff2)}
+@font-face{font-family:Dela;src:url(fonts/dela-gothic-one-japanese-400-normal.woff2)}
+@font-face{font-family:Yusei;src:url(fonts/yusei-magic-japanese-400-normal.woff2)}
+@font-face{font-family:Pop;src:url(fonts/mochiy-pop-one-japanese-400-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:Maru;font-weight:700;color:#4a3b45;position:relative;line-height:1.35}
+.sc{position:absolute;inset:0}.abs{position:absolute}.c{text-align:center}
+[data-in]{will-change:transform}
+.inl{display:inline-block}

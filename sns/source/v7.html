@@ -1,0 +1,31 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><script src=ill.js></script><style>
+body{font-family:Dela;font-weight:400;color:#1d1a2b}
+.burst{position:absolute;left:-600px;top:-300px;width:2280px;height:2280px}
+.pan{position:absolute;inset:0}
+.type{position:absolute;top:190px;left:310px;font-size:176px;line-height:1;color:#fff;-webkit-text-stroke:22px #1d1a2b;paint-order:stroke fill}
+.how{position:absolute;top:385px;left:322px;font-size:50px;background:#1d1a2b;color:#fff;padding:8px 26px;border-radius:14px}
+.av{position:absolute;left:55px;top:195px;width:240px;height:240px;border:10px solid #1d1a2b;border-radius:50%;background:#fff;overflow:hidden}.av svg{width:100%;height:100%}
+.chat{position:absolute;left:60px;right:60px;top:520px;height:610px;background:#fff;border:10px solid #1d1a2b;border-radius:50px;padding:30px 34px;box-shadow:16px 16px 0 #1d1a2b;display:flex;flex-direction:column;gap:16px;font-family:Maru;font-weight:900}
+.m{font-size:58px;padding:20px 36px;border-radius:40px;line-height:1.35}
+.th{align-self:flex-start;background:#eceaf5;border-bottom-left-radius:8px;transform-origin:0 100%}.me{align-self:flex-end;background:#ff4f86;color:#fff;border-bottom-right-radius:8px;transform-origin:100% 100%}
+.kd{align-self:center;font-size:40px;color:#8b86a0;padding:10px}
+.hon{position:absolute;left:60px;right:60px;top:1185px;text-align:center}
+.hon div.x{background:#ffe63b;border:10px solid #1d1a2b;border-radius:36px;padding:24px 20px 30px;font-size:66px;line-height:1.35;box-shadow:12px 12px 0 #1d1a2b}
+.hon small{font-size:40px;color:#e0245e;display:block}
+</style><body>
+<svg class=burst id=bu viewBox="-100 -100 200 200"></svg>
+<div class=sc data-t="0,2.8"><div class="abs c" style="top:350px;width:1080px;font-size:170px;line-height:1.25;color:#fff;-webkit-text-stroke:26px #1d1a2b;paint-order:stroke fill"><div data-in="0,fade,.03">嫉妬した<br>ときの</div><div data-in=".3,pop,.35" data-sfx=hit style="font-size:225px;color:#ffe63b">LINE</div></div><div class="abs c" style="top:1130px;width:1080px;font-size:74px"><div data-in=".9,up,.3" data-sfx=pop><span style="background:#1d1a2b;color:#fff;border-radius:20px;padding:16px 40px">MBTI別にしてみた</span></div></div></div>
+<div id=ps></div>
+<div class=sc data-t="25.3,30.2" data-sfx=whoosh><div class="abs c" style="top:300px;width:1080px;font-size:138px;line-height:1.3;color:#fff;-webkit-text-stroke:24px #1d1a2b;paint-order:stroke fill"><div data-in=".05,pop,.35" data-sfx=hit>あの人は<br><span style="color:#ffe63b">どれだった？</span></div></div><div class="abs c" style="top:720px;width:1080px;font-size:62px"><div data-in=".7,pop,.35" data-sfx=pop><span style="background:#ff4f86;color:#fff;border:8px solid #1d1a2b;border-radius:60px;padding:14px 40px">MBTIをコメントで！</span></div></div>
+<div class=abs style="left:90px;right:90px;top:900px"><div data-in="1.3,up,.35" data-sfx=ding class=c style="background:#fff;border:10px solid #1d1a2b;border-radius:44px;padding:34px 20px;box-shadow:14px 14px 0 #1d1a2b;font-size:52px;line-height:1.5">タイプ別の恋愛を無料で読める<div style="font-size:84px;color:#e0245e">恋のタイプ分析室</div><div style="font-family:Maru;font-weight:900;font-size:50px">koi-type-lab.com</div></div></div><div class="abs c" style="top:1330px;width:1080px;font-family:Maru;font-weight:900;font-size:29px;line-height:1.5"><div data-in="1.3,fade">※会話は再現イメージです<br>性格分類をもとにした独自の考察で、個人差があります</div></div></div>
+<script src=lib.js></script><script>
+const Q='飲み会、楽しかった〜！';
+const P=[['ENFP','冗談にまぜる','FCPE',[[1.0,'th','ふーん笑'],[1.6,'th','こっちとも遊んでよね！']],'「笑」の中身、わりと本気','#46c98b','#7fe0b1'],['ISTP','急に寝る','LCRO',[[1.0,'th','そう'],[1.5,'th','よかったね'],[2.1,'th','寝る']],'切り上げの早さが答え','#ffb52e','#ffd06e'],['INFJ','さりげなく確認','LCRE',[[1.0,'th','よかったね😊'],[1.8,'th','ちなみに誰が来てたの？']],'「ちなみに」が本題','#8b7bff','#b0a5ff'],['ESFP','ぜんぶ言う','LCPO',[[1.0,'th','楽しそうだったね〜'],[1.6,'th','こっちより楽しかった？笑'],[2.2,'th','ねえ、本当に〜？']],'かわいく圧をかけてくる','#ff7d4d','#ffa583'],['INTP','ひとりで分析','FARO',[[.95,'kd','既読　─　3時間後'],[1.9,'th','ごめん、考えごとしてた']],'考えてたの、それです','#38b6ff','#7fd0ff']];
+const T0=2.8,L=4.5;
+$('#ps').innerHTML=P.map((p,i)=>`<div class=sc data-t="${(T0+i*L).toFixed(2)},${(T0+(i+1)*L).toFixed(2)}" data-sfx=whoosh><div class=pan><div class=av>${ILLX(p[0],p[2])}</div><div class=type><div data-in=".08,pop,.35" data-sfx=hit>${p[0]}</div></div><div class=how><div data-in=".3,fade,.2">${p[1]}</div></div><div class=chat><div class="m me" data-a=.4>${Q}</div>${p[3].map(m=>`<div class="${m[1]=='kd'?'m kd':'m '+m[1]}" data-a=${m[0]}>${m[2]}</div>`).join('')}</div><div class=hon><div class=x data-in="2.75,pop,.35" data-sfx=right><small>本音</small>${p[4]}</div></div></div></div>`).join('');
+function ILLX(m,l){return ILL2[m+'_'+l]}
+init();P.forEach((p,i)=>{CUES.push([T0+i*L+.4,'send']);p[3].forEach(m=>CUES.push([T0+i*L+m[0],m[1]=='kd'?'tick':'recv']))});
+let r='';for(let i=0;i<20;i++){const a=i*18*Math.PI/180,b=(i*18+9)*Math.PI/180;r+=`<path d="M0 0L${160*Math.cos(a)} ${160*Math.sin(a)}L${160*Math.cos(b)} ${160*Math.sin(b)}z"/>`}$('#bu').innerHTML=`<g>${r}</g>`;
+window.frame=t=>{const i=Math.floor((t-T0)/L);const c=t<T0||i>4?['#ff6fa0','#ff97bb']:[P[i][5],P[i][6]];document.body.style.background=c[0];$('#bu').style.fill=c[1];$('#bu g').setAttribute('transform',`rotate(${t*9})`);
+ $$('#ps .sc').forEach((s,k)=>{const u=t-T0-k*L;if(u<0||u>=L)return;$('.pan',s).style.transform=`translateX(${(1-eo(cl(u/.3)))*1100}px)`;$('.av',s).style.transform=`rotate(${Math.sin(t*6)*5}deg)`;$$('.m',s).forEach(e=>{const v=u-+e.dataset.a;e.style.opacity=v<0?0:1;e.style.transform=`scale(${v<0?0:lerp(.5,1,back(cl(v/.3)))})`})})};
+</script>

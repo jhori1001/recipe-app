@@ -1,0 +1,1 @@
+const {chromium}=require('playwright');(async()=>{const b=await chromium.launch();for(const v of process.argv.slice(2)){const p=await b.newPage();await p.goto('file://'+__dirname+'/'+v+'.html');require('fs').writeFileSync(v+'.cues.json',JSON.stringify(await p.evaluate(()=>CUES)))}await b.close()})()

@@ -1,0 +1,37 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+body{font-family:Pop;font-weight:400;background:#191724;color:#fff}
+.half{position:absolute;left:0;width:1080px;height:720px;text-align:center}
+.A{top:420px;height:520px}.B{top:940px;height:980px}
+.in{position:absolute;left:0;right:0;top:0;height:520px;display:flex;align-items:center;justify-content:center;gap:70px}
+.l{font-size:180px;line-height:1;width:150px}.s{font-size:78px;line-height:1.35;text-align:left}
+.top{position:absolute;top:0;left:0;right:0;height:420px;background:#191724;text-align:center;padding-top:195px}
+.top b{font-weight:400;color:#ffe14d;font-size:104px}.top span{font-size:62px}
+.qn{position:absolute;left:60px;top:205px;font-size:46px;background:#ffe14d;color:#191724;border-radius:20px;padding:8px 22px}
+.vs{position:absolute;left:440px;top:840px;width:200px;height:200px}
+.why{position:absolute;left:70px;width:940px;background:#fff;color:#191724;border-radius:40px;padding:26px 30px;font-size:54px;line-height:1.4;text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.4)}
+.maru{position:absolute;left:50%;top:50%;width:300px;height:300px;margin:-150px}
+</style><body>
+<div class=sc data-t="0,2.8"><div class=abs id=hookbg style="inset:0;background:linear-gradient(160deg,#ff4d8d 50%,#2f7bff 50.1%)"></div>
+<div class="abs c" style="top:350px;width:1080px;font-size:250px;line-height:1.2"><div data-in="0,fade,.03">脈あり</div></div><div class="abs c" style="top:660px;width:1080px;font-size:190px;line-height:1.2"><div data-in=".3,pop,.35" data-sfx=hit>どっち？</div></div>
+<div class="abs c" style="top:1030px;width:1080px;font-size:74px;line-height:1.5"><div data-in=".9,up,.3" data-sfx=pop><span style="background:#ffe14d;color:#191724;border-radius:60px;padding:18px 44px">3問できたら恋愛上級者</span></div></div></div>
+<div id=qs></div>
+<div class=sc data-t="25.2,30.2" data-sfx=whoosh><div class=abs style="inset:0;background:#ffe14d"></div><div class="abs c" style="top:330px;width:1080px;font-size:150px;line-height:1.3;color:#191724"><div data-in="0.05,pop,.35" data-sfx=hit>何問正解？</div></div>
+<div class="abs c" style="top:560px;width:1080px;font-size:70px"><div data-in=".6,pop,.35" data-sfx=pop><span style="background:#ff4d8d;border-radius:60px;padding:16px 46px">コメントで教えて！</span></div></div>
+<div class="abs c" style="top:810px;width:1080px;color:#191724;font-size:58px;line-height:1.5"><div data-in="1.2,up,.35" data-sfx=ding>あの人のタイプの<br>脈ありサインを調べるなら<div style="font-size:96px;color:#e2306f;margin-top:20px">恋のタイプ分析室</div><div style="font-family:Maru;font-weight:900;font-size:56px">koi-type-lab.com</div></div></div>
+<div class="abs c" style="top:1330px;width:1080px;color:#191724;font-family:Maru;font-size:29px;line-height:1.6"><div data-in="1.2,fade">※性格分類をもとにした独自の考察です<br>気持ちの表れ方には個人差があります</div></div></div>
+<script src=lib.js></script><script>
+const Q=[['ENFP','テンション高く<br>話してくれる','あなたのことを<br>質問してくる','B','明るさは、わりと誰にでも。<br>質問の多さは興味のサイン','#ff4d8d','#2f7bff'],['ISTP','困ってたら<br>黙って助ける','返信が<br>とにかく丁寧','A','返信は短めがふつう。<br>好意は「行動」に出やすい','#ff7a2f','#7a4dff'],['INTJ','いっぱい<br>ほめてくれる','忙しくても<br>予定を空ける','B','時間の使い方に<br>本音が出やすいタイプ','#12a594','#e5337a'],['INFJ','自分の悩みを<br>話してくれる','話をじっくり<br>聞いてくれる','A','ふだんは聞き役。<br>自分の話は心を開いたサイン','#e08600','#3556d8']];
+const T0=2.8,L=5.6;
+$('#qs').innerHTML=Q.map((q,i)=>`<div class=sc data-t="${(T0+i*L).toFixed(2)},${(T0+(i+1)*L).toFixed(2)}" data-sfx=whoosh>
+<div class="half A" style="background:${q[5]}"><div class=in><div class=l>A</div><div class=s>${q[1]}</div></div></div><div class="half B" style="background:${q[6]}"><div class=in><div class=l>B</div><div class=s>${q[2]}</div></div></div>
+<div class=top><div data-in=".02,down,.25"><b>${q[0]}</b><br><span>脈ありに近いのは？</span></div></div><div class=qn>Q${i+1}</div>
+<svg class=maru viewBox="0 0 200 200"><circle class=ring2 cx=100 cy=100 r=84 fill=none stroke="#ffe14d" stroke-width=17 stroke-dasharray=528 stroke-linecap=round transform="rotate(-90 100 100)"/></svg>
+<div class=why style="top:${q[3]=='A'?1090:575}px"><div style="font-size:46px;color:#e2306f">正解は ${q[3]}</div>${q[4]}</div>
+<div class=vs><svg viewBox="0 0 200 200"><circle cx=100 cy=100 r=92 fill="#191724"/><circle class=ring cx=100 cy=100 r=78 fill=none stroke="#ffe14d" stroke-width=16 stroke-dasharray=490 transform="rotate(-90 100 100)"/><text class=n x=100 y=130 text-anchor=middle font-size=86 fill="#fff" font-family=Pop></text></svg></div></div>`).join('');
+init();for(let i=0;i<4;i++){for(let k=0;k<3;k++)CUES.push([T0+i*L+.9+k*.8,'tick']);CUES.push([T0+i*L+3.3,'right'])}
+window.frame=t=>{$('#hookbg').style.transform=`scale(${1.02+t*.05})`;$$('#qs .sc').forEach((s,i)=>{const u=t-T0-i*L,ans=Q[i][3];const p=cl((u-.9)/2.4),R=cl((u-3.3)/.3);
+ $('.ring',s).style.strokeDashoffset=p*490;$('.n',s).textContent=u<.9?'?':Math.max(1,3-Math.floor((u-.9)/.8));$('.vs',s).style.transform=`scale(${(u>.9?1+.12*(1-(((u-.9)/.8)%1)):1)*(1-R)})`;
+ for(const h of 'AB'){const e=$('.'+h,s),d=(1-eo(cl((u-(h=='A'?0:.12))/.35)))*1100;e.style.transform=`translateX(${h=='A'?-d:d}px)`;const w=h==ans;$('.in',e).style.opacity=w?1:1-R*.9;e.style.filter=w?'':`saturate(${1-R*.75}) brightness(${1-R*.5})`;$('.in',e).style.transform=w?`scale(${1+.1*Math.sin(R*Math.PI)})`:''}
+ const m=$('.maru',s),lb=$('.'+ans+' .l',s);if(!m._p){m._p=1;lb.style.position='relative';lb.appendChild(m)}m.style.opacity=u>3.3?.95:0;$('.ring2',s).style.strokeDashoffset=528*(1-eo(cl((u-3.3)/.35)));
+ const y=$('.why',s);y.style.opacity=u>3.65?1:0;y.style.transform=`scale(${back(cl((u-3.65)/.35))})`})};
+</script>

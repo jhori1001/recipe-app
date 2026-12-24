@@ -1,0 +1,30 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><style>
+#bg{position:absolute;inset:0}
+.phase{position:absolute;top:190px;left:0;width:1080px;text-align:center;font-weight:900;font-size:76px}
+.phase small{display:block;font-size:40px;opacity:.7;font-weight:700}
+.chat{position:absolute;left:70px;right:70px;top:400px;display:flex;flex-direction:column;gap:24px}
+.m{font-size:60px;padding:28px 42px;border-radius:46px;line-height:1.36;max-width:880px}
+.th{align-self:flex-start;background:#fff;color:#4a3b45;border-bottom-left-radius:10px;transform-origin:0 100%;box-shadow:0 8px 24px rgba(80,40,60,.12)}
+.me{align-self:flex-end;background:#f2719a;color:#fff;border-bottom-right-radius:10px;transform-origin:100% 100%}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;background:#b9acb4;margin:0 7px}
+.tag{position:absolute;left:0;width:1080px;text-align:center;font-weight:900;font-size:62px;line-height:1.4}
+.tag span{background:#4a3b45;color:#fff;padding:12px 34px;border-radius:22px;display:inline-block}
+.lead{position:absolute;width:1080px;text-align:center;font-weight:900}
+</style><body><div id=bg></div>
+<div class=sc data-t="0,2.8"><div class=lead style="top:420px;font-size:116px;line-height:1.35"><div data-in="0,fade,.03">冷め始めた人の<br>返信って</div></div><div class=lead style="top:830px;font-size:126px;line-height:1.35;color:#cf3a6c"><div data-in=".7,pop,.4" data-sfx=hit>やさしいまま<br>なんだよね</div></div></div>
+<div id=ph></div>
+<div class=sc data-t="18.4,21.8" style="color:#fff"><div class=lead style="top:430px;font-size:88px;line-height:1.5"><div data-in=".05,up,.35">怒ってない。</div><div data-in=".6,up,.35">返事もくれる。</div></div><div class=lead style="top:790px;font-size:98px;line-height:1.35;color:#ffd1df"><div data-in="1.35,pop,.45" data-sfx=hit>でも「ここ行こう」が<br>消えた。</div></div></div>
+<div class=sc data-t="26.4,30.2" style="color:#4a3b45"><div class=lead style="top:330px;font-size:122px;line-height:1.35"><div data-in="0,pop,.35" data-sfx=hit>この続き、<br><span style="color:#cf3a6c">あなたなら<br>何て返す？</span></div></div><div class=lead style="top:910px;font-size:58px"><div data-in=".7,pop,.35" data-sfx=pop><span style="background:#f2719a;color:#fff;border-radius:60px;padding:16px 46px">コメントで教えて</span></div></div>
+<div class=lead style="top:1090px;font-size:50px;line-height:1.5"><div data-in="1.1,up,.35" data-sfx=ding>静かに冷めやすいのは <b style="color:#cf3a6c">INFJ</b> かも<br>くわしくは <span style="font-size:62px;color:#cf3a6c">恋のタイプ分析室</span><br><span style="font-size:44px">koi-type-lab.com</span></div></div><div class=lead style="top:1385px;font-size:28px;font-weight:700;opacity:.7;line-height:1.5"><div data-in="1.1,fade">※会話は再現イメージです<br>性格分類をもとにした独自の考察で、個人差があります</div></div></div>
+<script src=lib.js></script><script>
+const P=[{a:2.8,b:8.1,h:'付き合って1か月',m:[[.35,'me','今度の休み、<br>どこか行かない？'],[1.5,'th','行きたい！！！'],[2.2,'th','前に話してたカフェ行こ'],[3.0,'th','楽しみで寝れないかも笑']],tag:[3.9,'自分から「ここ行こ」'],ty:[.9,1.5]},
+{a:8.1,b:12.7,h:'半年後',m:[[.35,'me','今度の休み、<br>どこか行かない？'],[1.7,'th','いいね！'],[2.4,'th','どこでもいいよ〜']],tag:[3.1,'行き先は、おまかせに'],ty:[1,1.7]},
+{a:12.7,b:18.4,h:'最近',m:[[.35,'me','今度の休み、<br>どこか行かない？'],[2.4,'th','いいね、<br>また予定見てみるね'],[3.2,'me','楽しみにしてる！'],[4.3,'th','うん😊']],ty:[1.4,2.4]},
+{a:21.8,b:26.4,h:'その夜',m:[[.3,'me','最近、少し距離を感じてて。<br>何か嫌なこと<br>しちゃってたかな'],[3.0,'th','…実は']],ty:[1.5,3.0]}];
+$('#ph').innerHTML=P.map((p,i)=>`<div class=sc data-t="${p.a},${p.b}" data-sfx=whoosh><div class=phase><div data-in=".02,down,.3">${p.h}</div></div><div class=chat>${p.m.map(m=>`<div class="m ${m[1]}">${m[2]}</div>`).join('')}<div class="m th ty" style="position:absolute"><i class=dot></i><i class=dot></i><i class=dot></i></div></div>${p.tag?`<div class=tag style="top:${i?985:1150}px"><div data-in="${p.tag[0]},pop,.35" data-sfx=soft><span>${p.tag[1]}</span></div></div>`:''}</div>`).join('');
+init();P.forEach(p=>p.m.forEach(m=>CUES.push([p.a+m[0],m[1]=='me'?'send':'recv'])));
+const C=[[0,[255,214,226],[255,240,226]],[8,[255,226,226],[246,238,232]],[12.6,[222,220,228],[206,206,216]],[18.3,[74,64,84],[52,48,66]],[21.7,[96,92,116],[70,68,92]],[26.3,[255,226,234],[255,244,234]],[31,[255,214,226],[255,244,234]]];
+window.frame=t=>{let k=C.findLastIndex(c=>t>=c[0]);let a=C[Math.max(0,k-1)],b=C[k];const q=cl((t-b[0])/.6);const mix=n=>'rgb('+b[n].map((v,i)=>Math.round(lerp(a[n][i],v,q))).join()+')';$('#bg').style.background=`linear-gradient(${mix(1)},${mix(2)})`;
+ $$('#ph .sc').forEach((s,i)=>{const p=P[i],u=t-p.a;if(u<0||t>=p.b)return;s.style.color=i==3?'#fff':'#4a3b45';const ms=$$('.m:not(.ty)',s);ms.forEach((e,j)=>{const v=u-p.m[j][0];e.style.opacity=v<0?0:1;e.style.transform=`scale(${v<0?0:lerp(.5,1,back(cl(v/.35)))})`});
+ const ty=$('.ty',s),j=p.m.findIndex(m=>m[0]>=p.ty[1]);ty.style.top=ms[j].offsetTop+'px';ty.style.display=u>p.ty[0]&&u<p.ty[1]?'':'none';[...ty.children].forEach((d,k)=>d.style.transform=`translateY(${-Math.max(0,Math.sin(t*9-k*.8))*13}px)`)})};
+</script>
