@@ -14,7 +14,7 @@ export function TypeCard({ t, href }: { t: TypeSummary; href?: string }) {
       {/* 絵はラブタイプのキャラクターなので、必ず「MBTI×ラブタイプ」の組み合わせで名前を出す */}
       <p className={`mt-2 w-full rounded-2xl px-1 py-1.5 text-[0.75rem] font-bold leading-snug ${g.bg} ${g.text}`}>
         <span className="inline-block">{t.mbti}×</span>
-        <span className="inline-block">{t.loveTypeName}</span>
+        <span className="inline-block tracking-tight">{t.loveTypeName}</span>
       </p>
       {t.displayable ? (
         <p className={`mt-1 line-clamp-2 text-[0.75rem] leading-snug ${g.text}`}>{t.catchCopy}</p>
