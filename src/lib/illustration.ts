@@ -11,6 +11,16 @@ export function loveTypeImagePath(loveTypeCode: string): string {
   return `/images/types/love-${loveTypeCode.toLowerCase()}.webp`;
 }
 
+/** 人物（MBTI）と動物（ラブタイプ）を並べて見せるための画像 */
+export function pairImagePaths(mbti: string, loveTypeCode: string) {
+  const m = mbti.toLowerCase();
+  return {
+    hero: `/images/mbti/${m}.webp`,
+    thumb: `/images/mbti/${m}-s.webp`,
+    character: `/images/types/cut-${loveTypeCode.toLowerCase()}.webp`,
+  };
+}
+
 const STAR = "0,-13 3.8,-4.5 12.8,-4 5.8,1.8 8,10.5 0,5.6 -8,10.5 -5.8,1.8 -12.8,-4 -3.8,-4.5";
 
 function accessory(motif: LoveTypeDef["motif"], c: string, pink: string): string {

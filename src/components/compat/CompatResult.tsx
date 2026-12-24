@@ -17,6 +17,7 @@ import { AnswersRadar, ItemScoreBars } from "./Charts";
 import { ShareImageButton } from "./ShareImageButton";
 import { siteHost } from "./shareImage";
 import { TypeIllustration } from "../TypeIllustration";
+import { PairCircles } from "../PairVisual";
 import { MbtiBadge, LoveBadge } from "../GroupBadge";
 import { ShareButtons } from "../ShareButtons";
 import { NoteCta } from "../NoteCta";
@@ -110,7 +111,11 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
             ].map((x, i) =>
               x ? (
                 <div key={i} className="flex flex-col items-center">
-                  <TypeIllustration mbti={x.m.mbti} loveTypeCode={x.m.loveTypeCode} image={x.s?.image} alt={`${x.m.label}のイラスト`} size={88} />
+                  {x.s?.pair && x.s.image ? (
+                    <PairCircles pair={x.s.pair} image={x.s.image} alt={`${x.m.label}のイラスト`} size={56} />
+                  ) : (
+                    <TypeIllustration mbti={x.m.mbti} loveTypeCode={x.m.loveTypeCode} image={x.s?.image} alt={`${x.m.label}のイラスト`} size={88} />
+                  )}
                   <p className="mt-1 text-[0.75rem] font-bold text-ink-soft">{x.who}</p>
                   <div className="mt-1 flex flex-wrap justify-center gap-1">
                     <MbtiBadge mbti={x.m.mbti} />

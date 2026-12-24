@@ -63,6 +63,16 @@ export interface NoteLink {
   price: number;
 }
 
+/** 人物（MBTI）と動物（ラブタイプ）を並べて見せるための画像 */
+export interface PairImages {
+  /** 人物2人の大きい絵 */
+  hero: string;
+  /** 人物2人の丸用の絵 */
+  thumb: string;
+  /** 背景なしの動物 */
+  character: string;
+}
+
 /** ページ表示用にまとめたタイプ情報 */
 export interface TypeView {
   master: TypeMaster;
@@ -77,6 +87,8 @@ export interface TypeView {
   /** 実在する画像のパス（無ければ null → 代替イラスト） */
   image: string | null;
   imageAlt: string;
+  /** 人物と動物の画像がそろっているときだけ入る */
+  pair: PairImages | null;
   /** 管理データで「公開済み・URL確認済み・URL形式が正しい」場合のみ。それ以外は null（有料記事準備中） */
   note: NoteLink | null;
 }
@@ -94,6 +106,7 @@ export interface TypeSummary {
   isSample: boolean;
   catchCopy: string | null;
   image: string | null;
+  pair: PairImages | null;
   compatibilityHints: string[];
   note: NoteLink | null;
 }

@@ -5,6 +5,7 @@ import { ARTICLE_SECTIONS, MODE_LABEL, type ArticleMode } from "@config/articleS
 import { SITE } from "@config/site";
 import { Breadcrumbs } from "./Breadcrumbs";
 import { TypeIllustration } from "./TypeIllustration";
+import { PairHero } from "./PairVisual";
 import { MbtiBadge, LoveBadge, groupClasses } from "./GroupBadge";
 import { ShareButtons } from "./ShareButtons";
 import { NoteCta } from "./NoteCta";
@@ -20,6 +21,18 @@ import type { TypeView } from "@/lib/content/types";
 
 export function typePath(slug: string, mode: ArticleMode) {
   return `/types/${slug}/${mode === "partner" ? "partner/" : ""}`;
+}
+
+function TypeBadges({ mbti, name, code }: { mbti: string; name: string; code: string }) {
+  return (
+    <div className="flex flex-wrap items-center gap-1.5">
+      <span className="rounded-full bg-white p-0.5"><MbtiBadge mbti={mbti} size="md" /></span>
+      <span className="flex items-center gap-1.5 whitespace-nowrap">
+        <span className="text-pink-300">×</span>
+        <span className="rounded-full bg-white p-0.5"><LoveBadge name={name} code={code} size="md" /></span>
+      </span>
+    </div>
+  );
 }
 
 export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }) {
@@ -82,23 +95,29 @@ export function TypeDetail({ view, mode }: { view: TypeView; mode: ArticleMode }
         </div>
 
         <header className={`card overflow-hidden text-center`}>
-          <div className={`${g.bg} px-4 pb-5 pt-6`}>
-            <TypeIllustration
-              mbti={master.mbti}
-              loveTypeCode={master.loveTypeCode}
-              image={view.image}
-              alt={view.imageAlt}
-              size={view.image ? 240 : 140}
-              shape="card"
-              className="mx-auto animate-pop"
-              showPendingLabel={!view.image}
-            />
-            <div className="mt-3 flex flex-wrap items-center justify-center gap-1.5">
-              <span className="rounded-full bg-white p-0.5"><MbtiBadge mbti={master.mbti} size="md" /></span>
-              <span className="text-pink-300">×</span>
-              <span className="rounded-full bg-white p-0.5"><LoveBadge name={master.loveTypeName} code={master.loveTypeCode} size="md" /></span>
+          {view.pair ? (
+            <div className={g.bg}>
+              <PairHero pair={view.pair} alt={view.imageAlt}>
+                <TypeBadges mbti={master.mbti} name={master.loveTypeName} code={master.loveTypeCode} />
+              </PairHero>
             </div>
-          </div>
+          ) : (
+            <div className={`${g.bg} px-4 pb-5 pt-6`}>
+              <TypeIllustration
+                mbti={master.mbti}
+                loveTypeCode={master.loveTypeCode}
+                image={view.image}
+                alt={view.imageAlt}
+                size={view.image ? 240 : 140}
+                shape="card"
+                className="mx-auto animate-pop"
+                showPendingLabel={!view.image}
+              />
+              <div className="mt-3 flex justify-center">
+                <TypeBadges mbti={master.mbti} name={master.loveTypeName} code={master.loveTypeCode} />
+              </div>
+            </div>
+          )}
           <div className="px-5 pb-6 pt-4">
             <p className="text-xs font-bold text-pink-500">{MODE_LABEL[mode]}</p>
             <h1 className="mt-1 text-[1.375rem] font-bold leading-snug sm:text-[1.625rem]">

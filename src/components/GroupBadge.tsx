@@ -25,7 +25,7 @@ export function LoveBadge({ name, code, size = "sm" }: { name: string; code?: st
   return (
     <span className={`chip bg-pink-50 text-pink-700 ${size === "md" ? "px-3.5 py-1.5 text-sm" : ""}`}>
       {name}
-      {code && <span className="ml-1 font-normal opacity-60">{code}</span>}
+      {code && <span className="ml-1 hidden font-normal opacity-60 sm:inline">{code}</span>}
     </span>
   );
 }
