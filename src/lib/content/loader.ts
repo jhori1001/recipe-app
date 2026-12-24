@@ -10,6 +10,7 @@ import { validateTypeContent, parseArticle, type Issue } from "./validate";
 import { validateNotes, purchasableNotes, type NoteIssue } from "../notes";
 import type { TypeContent, ParsedArticle, TypeView, TypeSummary, NoteLink } from "./types";
 import type { ArticleMode } from "@config/articleSections";
+import { loveTypeImagePath } from "@/lib/illustration";
 
 export const ROOT = process.cwd();
 export const CONTENT_DIR = path.join(ROOT, "content");
@@ -104,7 +105,7 @@ function buildView(master: TypeMaster): TypeView {
   const published = status === "published";
   const previewable = status === "produced" || status === "reviewed";
   const displayable = !!content && (published || isSample || (SITE.showDrafts && previewable));
-  const image = content?.imagePath && publicFileExists(content.imagePath) ? content.imagePath : null;
+  const image = [content?.imagePath, loveTypeImagePath(master.loveTypeCode)].find((p) => p && publicFileExists(p)) ?? null;
   return {
     master,
     content,

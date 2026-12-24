@@ -4,6 +4,7 @@ import { SITE } from "@config/site";
 import { MBTI_GROUPS } from "@config/mbti";
 import { SearchTabs } from "@/components/SearchTabs";
 import { TypeIllustration } from "@/components/TypeIllustration";
+import { loveTypeImagePath } from "@/lib/illustration";
 import { TypeCard } from "@/components/TypeCard";
 import { GROUP_CLASSES } from "@/components/GroupBadge";
 import { getAllSummaries } from "@/lib/content/loader";
@@ -80,7 +81,7 @@ export default function Home() {
             {HERO_CHARS.map(([m, l], i) => (
               <div key={m + l} className="animate-char-in" style={{ animationDelay: `${0.3 + i * 0.12}s` }}>
                 <div className="animate-float" style={{ animationDelay: `${i * 0.5}s` }}>
-                  <TypeIllustration mbti={m} loveTypeCode={l} alt="" size={i % 2 ? 64 : 76} />
+                  <TypeIllustration mbti={m} loveTypeCode={l} image={loveTypeImagePath(l)} alt="" size={i % 2 ? 64 : 76} />
                 </div>
               </div>
             ))}

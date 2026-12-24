@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: ready && v.content!.description ? v.content!.description : `${v.master.label}タイプの性格・恋愛傾向の分析ページです（現在準備中）。`,
     path: `/types/${slug}/`,
     noindex: !v.indexable || !hasArticle(slug, "self"),
-    image: v.image,
   });
 }
 

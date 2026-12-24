@@ -20,7 +20,6 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     description: ready && v.content!.description ? v.content!.description : `${v.master.label}タイプの好きな人を理解するためのページです（現在準備中）。`,
     path: `/types/${slug}/partner/`,
     noindex: !v.indexable || !hasArticle(slug, "partner"),
-    image: v.image,
   });
 }
 

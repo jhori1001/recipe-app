@@ -6,6 +6,11 @@
 import { MBTI_GROUPS, mbtiGroupOf, type MbtiCode } from "@config/mbti";
 import { loveTypeByCode, type LoveTypeDef } from "@config/loveTypes";
 
+/** ラブタイプ共通のキャラクター画像（MBTI別の個別画像が無いときに使う） */
+export function loveTypeImagePath(loveTypeCode: string): string {
+  return `/images/types/love-${loveTypeCode.toLowerCase()}.webp`;
+}
+
 const STAR = "0,-13 3.8,-4.5 12.8,-4 5.8,1.8 8,10.5 0,5.6 -8,10.5 -5.8,1.8 -12.8,-4 -3.8,-4.5";
 
 function accessory(motif: LoveTypeDef["motif"], c: string, pink: string): string {
