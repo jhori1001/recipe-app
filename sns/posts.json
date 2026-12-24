@@ -6,7 +6,7 @@
     {
       "id": 1,
       "status": "ready",
-      "order": 11,
+      "order": 14,
       "title": "脈ありサイン早見表",
       "file": "sns/videos/01-signs-chart.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/01-signs-chart.mp4",
@@ -21,7 +21,7 @@
     {
       "id": 2,
       "status": "ready",
-      "order": 8,
+      "order": 11,
       "title": "ISTPの返信トーク解読",
       "file": "sns/videos/02-istp-reply.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/02-istp-reply.mp4",
@@ -36,7 +36,7 @@
     {
       "id": 3,
       "status": "ready",
-      "order": 10,
+      "order": 13,
       "title": "脈ありどっちクイズ",
       "file": "sns/videos/03-which-quiz.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/03-which-quiz.mp4",
@@ -51,7 +51,7 @@
     {
       "id": 4,
       "status": "ready",
-      "order": 7,
+      "order": 10,
       "title": "忠犬ハチ公タイプのサイン5",
       "file": "sns/videos/04-hachiko-signs.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/04-hachiko-signs.mp4",
@@ -66,7 +66,7 @@
     {
       "id": 5,
       "status": "ready",
-      "order": 12,
+      "order": 15,
       "title": "サイト紹介",
       "file": "sns/videos/05-site-intro.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/05-site-intro.mp4",
@@ -81,7 +81,7 @@
     {
       "id": 6,
       "status": "ready",
-      "order": 6,
+      "order": 9,
       "title": "冷め始めた人の返信",
       "file": "sns/videos/06-cooling-reply.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/06-cooling-reply.mp4",
@@ -96,7 +96,7 @@
     {
       "id": 7,
       "status": "ready",
-      "order": 5,
+      "order": 8,
       "title": "嫉妬したときのLINE",
       "file": "sns/videos/07-jealous-line.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/07-jealous-line.mp4",
@@ -111,7 +111,7 @@
     {
       "id": 8,
       "status": "ready",
-      "order": 9,
+      "order": 12,
       "title": "大好きなのに連絡しなくなる人",
       "file": "sns/videos/08-no-contact.mp4",
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/08-no-contact.mp4",
@@ -185,8 +185,8 @@
     },
     {
       "id": 13,
-      "status": "idea",
-      "order": null,
+      "status": "ready",
+      "order": 16,
       "title": "あけおめLINE、好きな人にだけ違う",
       "hook": "あけおめLINE、脈ありはどっち？",
       "format": "LINE再現",
@@ -194,13 +194,15 @@
       "outline": "全員に送る文と、好きな人にだけ足すひとことを見比べる",
       "memo": "12/30〜1/1に投稿",
       "voice": "春日部つむぎ",
-      "file": null,
-      "video_url": null,
-      "caption": null,
+      "file": "sns/videos/13-newyear-line.mp4",
+      "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/13-newyear-line.mp4",
+      "caption": "好きな人からの「あけおめ」、AとBどっちだった？🎍\nコメントで教えて！\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#あけおめ #恋愛 #脈あり #恋愛あるある #LINE",
       "posted": {
         "instagram": null,
         "tiktok": null
-      }
+      },
+      "post_from": "2026-12-30",
+      "post_until": "2027-01-01"
     },
     {
       "id": 14,
@@ -394,8 +396,8 @@
     },
     {
       "id": 24,
-      "status": "idea",
-      "order": null,
+      "status": "ready",
+      "order": 7,
       "title": "INFPの恋の取扱説明書",
       "hook": "INFPを好きになった人へ",
       "format": "説明書ふう",
@@ -403,9 +405,9 @@
       "outline": "開封時の注意・充電方法・禁止事項・長く使うコツ",
       "memo": null,
       "voice": "春日部つむぎ",
-      "file": null,
-      "video_url": null,
-      "caption": null,
+      "file": "sns/videos/24-infp-manual.mp4",
+      "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/24-infp-manual.mp4",
+      "caption": "INFPを好きになった人へ📖\n次は誰の説明書がほしい？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#INFP #恋愛 #MBTI #mbtiあるある #取扱説明書",
       "posted": {
         "instagram": null,
         "tiktok": null
@@ -508,18 +510,18 @@
     },
     {
       "id": 30,
-      "status": "idea",
-      "order": null,
+      "status": "ready",
+      "order": 5,
       "title": "愛が重めのタイプTOP5",
       "hook": "愛が重いタイプ、1位は？",
       "format": "ランキング",
-      "seconds": 15,
+      "seconds": 20,
       "outline": "5位から順に、重さが出る行動をひとことで",
       "memo": null,
       "voice": "春日部つむぎ",
-      "file": null,
-      "video_url": null,
-      "caption": null,
+      "file": "sns/videos/30-heavy-love-top5.mp4",
+      "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/30-heavy-love-top5.mp4",
+      "caption": "愛が重めのタイプTOP5💗\nあなたは何位だった？\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※順位は独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #MBTI #mbtiあるある #愛が重い #恋愛あるある",
       "posted": {
         "instagram": null,
         "tiktok": null
@@ -698,8 +700,8 @@
     },
     {
       "id": 40,
-      "status": "idea",
-      "order": null,
+      "status": "ready",
+      "order": 6,
       "title": "送信取り消し",
       "hook": "「メッセージの送信を取り消しました」",
       "format": "ドラマ",
@@ -707,9 +709,9 @@
       "outline": "取り消した中身が、最後にひとつだけ見える",
       "memo": null,
       "voice": "春日部つむぎ",
-      "file": null,
-      "video_url": null,
-      "caption": null,
+      "file": "sns/videos/40-unsent-line.mp4",
+      "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/40-unsent-line.mp4",
+      "caption": "「メッセージの送信を取り消しました」\n消したLINE、ある？\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※この物語はフィクションです。感じ方には個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #片思い #LINE #ショートドラマ #恋愛あるある",
       "posted": {
         "instagram": null,
         "tiktok": null
@@ -850,8 +852,8 @@
     },
     {
       "id": 48,
-      "status": "idea",
-      "order": null,
+      "status": "ready",
+      "order": 17,
       "title": "止めたところが今年の恋",
       "hook": "画面を止めてみて",
       "format": "ルーレット",
@@ -859,13 +861,15 @@
       "outline": "高速で切り替わる16枚。止めた画面に恋のひとこと",
       "memo": "年始にも向く",
       "voice": "春日部つむぎ",
-      "file": null,
-      "video_url": null,
-      "caption": null,
+      "file": "sns/videos/48-stop-love-2027.mp4",
+      "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/48-stop-love-2027.mp4",
+      "caption": "画面を止めたところが、今年の恋💘\n何が出たかコメントで教えて！\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※お楽しみ用です。結果には個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛運 #今年の恋 #診断 #恋愛あるある",
       "posted": {
         "instagram": null,
         "tiktok": null
-      }
+      },
+      "post_from": "2027-01-01",
+      "post_until": "2027-01-31"
     },
     {
       "id": 49,

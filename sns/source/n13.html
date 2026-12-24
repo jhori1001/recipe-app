@@ -1,0 +1,28 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><link rel=stylesheet href=n.css><script src=ill3.js></script><style>
+body{background:#d8322f;font-weight:900;color:#3a1512}
+#sg{position:absolute;inset:0}
+.w{color:#fff}.g{color:#ffd86b}
+.card{position:absolute;left:60px;right:60px;background:#fff7ea;border-radius:44px;padding:34px 34px 34px 170px;box-shadow:0 14px 0 #9c1d1b}
+.tag{position:absolute;left:30px;top:34px;width:112px;height:112px;border-radius:30px;font-family:Dela;font-weight:400;font-size:76px;line-height:104px;text-align:center;color:#fff}
+.bub{background:#fff;border:4px solid #eadcc6;border-bottom-left-radius:8px;margin-bottom:16px}
+</style><body><svg id=sg viewBox="0 0 1080 1920"></svg>
+<div class=sc data-t="0,2.8"><div class="abs c w" style="top:330px;width:1080px"><div data-in="-.2,fade,.03" data-sfx=hit style="font-family:Yusei;font-weight:400;font-size:170px;line-height:1.2"><span class=g>あけおめ</span><br>LINE</div><div data-in="-.2,fade,.03" style="font-size:96px;margin-top:50px">脈ありは、どっち？</div></div><div class="abs c" style="top:1030px;width:1080px"><div id=ab data-in="-.2,fade,.03" style="font-family:Dela;font-weight:400;font-size:230px;color:#fff">A<span style="font-size:110px;margin:0 60px;vertical-align:35px;font-family:Maru;font-weight:900">or</span>B</div></div></div>
+<div class=sc data-t="2.8,15.2" id=q>
+<div class="abs c w" style="top:190px;width:1080px;font-size:66px"><div data-in="0,fade,.1" data-out=7.7>好きな人から、来たのは？</div></div>
+<div class="abs c w" style="top:178px;width:1080px;font-size:82px"><div data-in="8,pop,.35" data-sfx=right><span class=g>B</span> は、脈ありかも</div></div>
+<div class=card id=ca style="top:330px;height:310px"><div class=tag style="background:#3d7bd9">A</div><div class=bub data-in=".4,pop,.3" data-sfx=recv>あけましておめでとう！</div><br><div class=bub data-in="1.1,pop,.3" data-sfx=recv>今年もよろしくね🎍</div></div>
+<div class=card id=cb style="top:720px;height:430px"><div class=tag style="background:#e8851c">B</div><div class=bub data-in="2.4,pop,.3" data-sfx=recv>あけましておめでとう！</div><br><div class=bub data-in="3.1,pop,.3" data-sfx=recv><i id=h1>去年のあの店</i>、最高だった</div><br><div class=bub data-in="3.8,pop,.3" data-sfx=recv><i id=h2>また行こ</i>〜！</div></div>
+<div class="abs c" style="top:1210px;width:1080px"><div id=cd style="font-family:Dela;font-weight:400;font-size:130px;color:#ffd86b"></div></div>
+<div class="abs c w" style="top:1220px;width:1080px;font-size:66px;line-height:1.35"><div data-in="8.6,up,.3">「ふたりの思い出」と<br>「次の約束」が入ってる</div></div>
+</div>
+<div class=sc data-t="15.2,20.3" data-sfx=whoosh><div class="abs c w" style="top:380px;width:1080px;font-size:80px;line-height:1.4"><div data-in=".05,pop,.35" data-sfx=pop>Aでも、まだわからない。<br><span class=g>会話が続くか</span>を見て</div></div>
+<div class="end" style="top:760px"><div data-in="1.7,up,.3" data-sfx=ding style="background:#fff7ea;border-radius:44px;padding:40px 10px;font-size:50px;line-height:1.5">どっちが来た？コメントで教えて<div style="font-size:84px;color:#c8201d">恋のタイプ分析室</div>koi-type-lab.com</div></div>
+<div class="end nt w" style="top:1150px"><div data-in="1.7,fade">※会話は再現イメージです　音声 VOICEVOX:春日部つむぎ<br>独自の考察で、個人差があります</div></div></div>
+<script src=lib.js></script><script>
+init();[7.8,8.7,9.6].forEach(t=>CUES.push([t,'tick']));
+let g='';for(let y=0;y<42;y++)for(let x=0;x<7;x++)g+=`<g transform="translate(${x*200-(y%2)*100},${y*50})" fill="#d8322f" stroke="#e5524c" stroke-width="6"><circle r="100"/><circle r="66"/><circle r="32"/></g>`;$('#sg').innerHTML=g;
+$$('i').forEach(e=>e.style.fontStyle='normal');
+window.frame=t=>{$('#ab').style.transform=`scale(${1+.05*Math.sin(t*7)})`;const u=t-2.8;const k=u<4.9?'':u<5.8?'3':u<6.7?'2':u<7.7?'1':'';$('#cd').textContent=k;
+const a=cl((u-8)/.35);$('#ca').style.filter=`brightness(${1-.45*a})`;$('#cb').style.transform=`scale(${1+.035*back(a)})`;$('#cb').style.outline=a>0?'14px solid #ffd86b':'none';
+const b=eo(cl((u-8.7)/.4))*100,c=eo(cl((u-9.7)/.4))*100;$('#h1').style.background=`linear-gradient(90deg,#ffe173 ${b}%,transparent ${b}%)`;$('#h2').style.background=`linear-gradient(90deg,#ffe173 ${c}%,transparent ${c}%)`};
+</script>

@@ -1,0 +1,16 @@
+<!doctype html><meta charset=utf8><link rel=stylesheet href=base.css><link rel=stylesheet href=n.css><script src=ill3.js></script><style>
+body{background:#fdeef3;font-weight:900;color:#4b2440}
+#cv{position:absolute;left:70px;right:70px;top:400px;height:900px;background:#fff;border:10px solid #4b2440;border-radius:60px;text-align:center}
+#im{width:440px;height:440px;margin:40px auto 0}#im svg{width:100%;height:100%}
+#tt{font-family:Pop;font-weight:400;font-size:92px;color:#d63a78;margin-top:14px}#tx{font-size:58px;line-height:1.45;margin-top:14px}
+#hd{position:absolute;top:210px;width:1080px;text-align:center;font-family:Pop;font-weight:400;font-size:82px}
+</style><body><div id=hd></div><div id=cv><div id=im></div><div id=tt></div><div id=tx></div></div>
+<div class="abs c nt" style="top:1385px;width:1080px">※お楽しみ用です　音声 VOICEVOX:春日部つむぎ</div>
+<div class=sc data-t="0,2.4" style="background:#fdeef3"><div class="abs c" style="top:380px;width:1080px;font-family:Pop;font-weight:400;line-height:1.35"><div data-in="-.2,fade,.03" data-sfx=hit style="font-size:130px">画面を<br><span style="color:#d63a78;font-size:190px">止めて！</span></div><div data-in="-.2,fade,.03" style="font-size:84px;margin-top:40px">止まったところが<br>今年の恋<div id=rw style="display:flex;justify-content:center;gap:10px;margin-top:60px"></div></div></div></div>
+<div class=sc data-t="12.4,15.3" style="background:#fdeef3" data-sfx=whoosh><div class="abs c" style="top:330px;width:1080px;font-family:Pop;font-weight:400;font-size:120px;line-height:1.35"><div data-in=".05,pop,.3" data-sfx=hit>何が<br><span style="color:#d63a78">出た？</span></div></div><div class="abs c" style="top:700px;width:1080px;font-size:62px"><div data-in=".4,pop,.3" data-sfx=pop><span style="background:#4b2440;color:#fff;border-radius:60px;padding:14px 44px">コメントで教えて</span></div></div>
+<div class=end style="top:900px"><div data-in=".8,up,.3" data-sfx=ding style="font-size:46px;line-height:1.5">タイプ別の恋愛を無料で読める<div style="font-size:80px">恋のタイプ分析室</div>koi-type-lab.com</div></div><div class="end nt" style="top:1220px">※お楽しみ用です　音声 VOICEVOX:春日部つむぎ</div></div>
+<script src=lib.js></script><script>
+const R=[['再会','なつかしい人から<br>連絡が来るかも'],['急接近','いつもの席の隣が<br>気になりだすかも'],['両想い','もう好きだって<br>バレてるかも'],['告白','言うのは<br>あなたのほうかも'],['一目ぼれ','予定のない日に<br>出会うかも'],['じっくり','友だちの時間が<br>効いてくるかも'],['追われる恋','静かな人ほど<br>見ているかも'],['溺愛','「好き」が<br>口ぐせになるかも'],['秘密の恋','まだ誰にも<br>言えないかも'],['笑える恋','いちばん笑わせて<br>くれる人かも'],['旅先の恋','いつもと違う道で<br>始まるかも'],['年上の恋','落ち着いた声に<br>弱いかも'],['年下の恋','かわいいだけじゃ<br>ないかも'],['推し活','今年は推しが<br>恋人かも'],['仲直り','あの一言で<br>戻れるかも'],['自分磨き','自分を好きになる<br>年かも']];
+const M=Object.values(ILL3);$('#rw').innerHTML=['INFP','ENFP','ISTP','ESFP'].map(k=>`<div style="width:230px">${ILL3[k]}</div>`).join('');$$('#rw svg').forEach(e=>e.style.width='100%');init();for(let t=2.4;t<12.4;t+=.25)CUES.push([t,'key']);let last=-1;const O=[0,7,12,3,9,14,1,6,11,4,15,8,2,13,5,10];
+window.frame=t=>{$('#hd').textContent=t<7.2?'今だ！と思ったら止めて':'まだ止めてない人、今！';const i=O[Math.floor(Math.max(0,t-2.4)*7.5+1e-6)%16];if(i!=last){last=i;$('#im').innerHTML=M[i];$('#tt').textContent=R[i][0];$('#tx').innerHTML=R[i][1]}};
+</script>
