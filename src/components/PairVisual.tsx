@@ -27,7 +27,7 @@ export function PairHero({ pair, alt, children }: { pair: PairImages; alt: strin
         <img
           src={pair.character}
           alt=""
-          className="absolute -bottom-16 right-2 h-36 w-auto max-w-[9.5rem] animate-pop object-contain object-bottom drop-shadow-[0_0_2px_#fff] sm:h-40"
+          className="absolute -bottom-16 right-2 h-32 w-auto max-w-[9.5rem] animate-pop object-contain object-bottom drop-shadow-[0_0_2px_#fff] min-[380px]:h-36 sm:h-44"
         />
       </div>
       <div className="flex min-h-[4.75rem] items-center py-3 pl-3 pr-32">{children}</div>
