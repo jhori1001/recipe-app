@@ -25,6 +25,7 @@ Instagram（リール）・TikTok・YouTube（ショート）に出す動画の�
 
 - 予約したものは `posts.json` の `buffer` に番号が入る。`null` のSNSはまだ予約していない。番号があるものを、もう一度予約しない
 - 無料プランは、SNSごとに予約10本まで
+- `source/buffer.py` の `next` で次に予約するもの、`mark` で予約の記録、`sent` で投稿済みの印。毎日夜に自動で足している
 - YouTubeはBufferから1日1本までしか予約できない。12時の動画だけ出す
 
 守ること
