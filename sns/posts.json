@@ -643,8 +643,8 @@
     },
     {
       "id": 37,
-      "status": "idea",
-      "order": null,
+      "status": "ready",
+      "order": 18,
       "title": "好きな人の前だとこうなる 2/4",
       "hook": "好きな人の前だとこうなる",
       "format": "キャラあるある",
@@ -652,9 +652,9 @@
       "outline": "ツンデレヤンキー・主役体質・隠れベイビー・ボス猫",
       "memo": null,
       "voice": "春日部つむぎ",
-      "file": null,
-      "video_url": null,
-      "caption": null,
+      "file": "sns/videos/37-in-front-of-crush-2.mp4",
+      "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/37-in-front-of-crush-2.mp4",
+      "caption": "好きな人の前だと、こうなる🐯🦚🐺🐈‍⬛\nあなたの好きな人はどのタイプ？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛あるある #ラブタイプ #好きな人 #恋愛診断",
       "posted": {
         "instagram": null,
         "tiktok": null
