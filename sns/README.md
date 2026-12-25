@@ -21,6 +21,12 @@ Instagram（リール）・TikTok・YouTube（ショート）に出す動画の�
 3. 投稿できたら、`posted.instagram`・`posted.tiktok`・`posted.youtube` のうち出したものに投稿日時（日本時間）を書いて保存する。3つとも出たら `status` を `posted` にする
 4. 失敗したら何も書きかえず、理由を持ち主に伝えて止まる。同じ動画を続けて投稿し直さない
 
+## Bufferでの予約
+
+- 予約したものは `posts.json` の `buffer` に番号が入る。`null` のSNSはまだ予約していない。番号があるものを、もう一度予約しない
+- 無料プランは、SNSごとに予約10本まで
+- YouTubeはBufferから1日1本までしか予約できない。12時の動画だけ出す
+
 守ること
 
 - 1つのSNSにつき1日2本まで（12時と19時）

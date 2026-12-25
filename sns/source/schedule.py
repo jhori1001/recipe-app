@@ -11,7 +11,7 @@ YT = {1: '脈ありサイン早見表｜見分け方はここ', 2: 'ISTPの返�
       7: '嫉妬したときのLINE、タイプ別', 8: '大好きなのに連絡しなくなる人'}
 d = json.load(open(P))
 R = {q['id']: q for q in d['posts'] if q['status'] == 'ready'}
-assert all(not any(q['posted'].values()) for q in R.values()), '投稿が始まっているので中止'
+assert all(not any(q['posted'].values()) and not q.get('buffer') for q in R.values()), '投稿が始まっているので中止'
 used = set(FIRST) | set(LAST) | set(FIX)
 new = [q['id'] for q in sorted(R.values(), key=lambda q: q['order']) if q['id'] not in used]
 seq = []
