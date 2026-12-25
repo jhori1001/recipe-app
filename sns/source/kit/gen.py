@@ -1,6 +1,8 @@
 import sys,os,json,re,hashlib,numpy as np
 from vlib import *
-from c1 import *;from c2 import *
+SET2=os.environ.get('SET')=='2'
+if SET2:from c3 import *;from c4 import *
+else:from c1 import *;from c2 import *
 PAL=[('#ff4f8b','#ff6fa1','#ff8fb3','#5a0f2c'),('#7a4be0','#8d62ea','#b794ff','#2a1160'),('#1593cf','#36aae0','#7fd0f5','#0b3350'),('#f2761b','#ff9138','#ffb866','#5a2500'),('#12977f','#2cae96','#6fd6c2','#063c33'),('#d6336c','#e2547f','#ff9dbd','#4d0b24'),('#3b3f98','#4e53b3','#8f95f0','#15173f'),('#e0a100','#efb626','#ffd75e','#4a3300'),('#a1307f','#b64994','#f08fd0','#3d0b2e'),('#2f6fdb','#4a86ec','#8db8ff','#0c2657'),('#c8442f','#dc5f49','#ff9a80','#4a120a'),('#46892f','#5fa147','#a5dc8a','#173309')]
 PATS=['rays','dots','bars','grid'];MUS=['v1','a36','a38','a39','a37','n13','n24','n48','b34','v4','v5','s2']
 KO='五四三二一'
@@ -8,8 +10,9 @@ def clean(s):return re.sub(r'<br>','',s)
 def spk(s):
     s=clean(s);s=re.sub(r'[（）「」]','、',s).strip('、');s=re.sub(r'、+','、',s).replace('…','、').replace('？？','？');s=re.sub('[！!]+','！',s);s=s.replace('、。','。')
     for a,b in RD:s=s.replace(a,b)
+    s=re.sub('(?<![恋大別本何友主美達名職個他老一二三四五0-9])人(?![気数生形間物類格前])','ひと',s)
     return s
-RD=[('じっくり型','じっくりがた'),('空なの','からなの'),('行こ','いこ'),('1行','いちぎょう'),('飯、','めし、'),('の人','のひと'),('人の','ひとの'),('た人','たひと'),('んだ人','んだひと'),('る人','るひと'),('会お会お会お','会お、会お、会お'),('TOP5','トップファイブ'),('MBTI','エムビーティーアイ'),('OK','オーケー'),('そっち','そっち')]
+RD=[('素の','すの'),('じっくり型','じっくりがた'),('空なの','からなの'),('行こ','いこ'),('1行','いちぎょう'),('飯、','めし、'),('仕こむ','しこむ'),('返しかた','かえしかた'),('いちばん話','いちばん、はなし'),('何色','なにいろ'),('た色','たいろ'),('角を','かどを'),('る型','るがた'),('込み型','こみがた'),('会お会お会お','会お、会お、会お'),('TOP5','トップファイブ'),('MBTI','エムビーティーアイ'),('OK','オーケー'),('そっち','そっち')]
 os.makedirs('k/v',exist_ok=True);LOG=open('k/kana.log','a')
 def tts(s,sp=1.24):
     s=spk(s);f=f'k/v/{hashlib.md5(f"{s}{sp}".encode()).hexdigest()}.npy'
@@ -24,22 +27,22 @@ class B:
         d=round(d*10+.49)/10;s.seg.append(dict(t=round(s.t,2),d=d,**g));s.t=round(s.t+d,2)
 LIST=[]
 def L(kind,data,i,gi=0,idea=0):LIST.append((kind,data,i,gi,idea))
-for i,q in enumerate(QZ):L('quiz',q,i)
-for i,q in enumerate(PT):L('test',q,i)
+for i,q in enumerate(QZ):L('quiz',q,i,0,q[4] if len(q)>4 else 0)
+for i,q in enumerate(PT):L('test',q,i,0,q[3] if len(q)>3 else 0)
 for i,q in enumerate(RL):L('roul',q,i)
 for i,q in enumerate(RA):L('ranka',q,i,0,q[5])
 for i,q in enumerate(RM):L('rankm',q,i)
 for i,q in enumerate(RE):
-    for g in range(4):L('react',q,i,g,q[4]+g if q[4] else 0)
+    for g in range(4):L('react',q,i,g,q[4]+g if len(q)>4 and q[4] else 0)
 for i,q in enumerate(RB):
     for g in range(4):L('reacta',q,i,g)
 # 似た型が続かないように、種類ごとに順番に並べる
 from collections import defaultdict,deque
-D=defaultdict(deque);[D[x[0]].append(x) for x in LIST];ORD=[];tot={k:len(v) for k,v in D.items()}
+D=defaultdict(deque);[D[x[0]].append(x) for x in LIST];ORD=[('素の','すの'),];tot={k:len(v) for k,v in D.items()}
 while any(D.values()):
     last=ORD[-1][0] if ORD else ''
     k=max((k for k in D if D[k] and (k!=last or sum(map(bool,D.values()))==1)),key=lambda k:len(D[k])/tot[k]);ORD.append(D[k].popleft())
-nid=51;ITEMS=[]
+nid=141 if SET2 else 51;ITEMS=[]
 for n,x in enumerate(ORD):
     i=x[4]
     if not i:i=nid;nid+=1
