@@ -38,7 +38,7 @@ for i,q in enumerate(RB):
     for g in range(4):L('reacta',q,i,g)
 # 似た型が続かないように、種類ごとに順番に並べる
 from collections import defaultdict,deque
-D=defaultdict(deque);[D[x[0]].append(x) for x in LIST];ORD=[('素の','すの'),];tot={k:len(v) for k,v in D.items()}
+D=defaultdict(deque);[D[x[0]].append(x) for x in LIST];ORD=[];tot={k:len(v) for k,v in D.items()}
 while any(D.values()):
     last=ORD[-1][0] if ORD else ''
     k=max((k for k in D if D[k] and (k!=last or sum(map(bool,D.values()))==1)),key=lambda k:len(D[k])/tot[k]);ORD.append(D[k].popleft())
