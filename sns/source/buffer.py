@@ -8,6 +8,9 @@ CH = {'instagram': '6b2e189e01be4a856ceee96f', 'tiktok': '6b2e197f01be4a856ceef2
 d = json.load(open(P)); R = [q for q in d['posts'] if q['status'] in ('ready', 'posted') and q.get('schedule')]
 at = lambda q, c: D.datetime.fromisoformat(q['schedule'][c])
 now = D.datetime.now(D.timezone.utc)
+for q in R:  # 同じ動画を2つのTikTokに出さない
+    x = q.get('buffer') or {}
+    assert not ('tiktok' in q['schedule'] and 'tiktok2' in q['schedule']) and not (x.get('tiktok') and x.get('tiktok2')), f"{q['id']}番が2つのTikTokで重複"
 def wants(q, c): return c in q['schedule']  # TikTokは同じ動画を片方だけに出す
 def save(): json.dump(d, open(P, 'w'), ensure_ascii=False, indent=2); open(P, 'a').write('\n')
 cmd = sys.argv[1]
@@ -25,7 +28,7 @@ if cmd == 'next':
 elif cmd == 'mark':
     q = next(q for q in R if q['id'] == int(sys.argv[2])); b = q.setdefault('buffer', {k: None for k in ('asset', *CH)})
     for a in sys.argv[3:]:
-        k, v = a.split('='); assert k in b and len(v) == 24, a; b[k] = v
+        k, v = a.split('='); assert k in b and len(v) == 24 and (k == 'asset' or k in q['schedule']), a; b[k] = v
     save()
 elif cmd == 'sent':
     n = 0

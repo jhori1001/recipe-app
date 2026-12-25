@@ -21,6 +21,13 @@ Instagram（リール）とTikTok（2つのアカウント）に出す動画の�
 3. 投稿できたら、`posted.instagram`・`posted.tiktok`・`posted.tiktok2` のうち出したものに投稿日時（日本時間）を書いて保存する。予定のSNS全部に出たら `status` を `posted` にする
 4. 失敗したら何も書きかえず、理由を持ち主に伝えて止まる。同じ動画を続けて投稿し直さない
 
+## 動画の使い分け（決まり）
+
+- TikTokの2つのアカウント（koy_type_lab・mbti5108）には、**同じ動画を絶対に出さない**。1本の動画はどちらか片方だけ
+- 「1/4〜4/4」のシリーズは、同じアカウントにまとめる
+- Instagram（koi_type_lab）には、どちらのTikTokで使った動画も再利用してよい
+- 新しい動画を足すときも、先にどちらのTikTokに出すかを決めて `schedule` に入れる（`tiktok` か `tiktok2` の片方だけ）
+
 ## Bufferでの予約
 
 - 予約したものは `posts.json` の `buffer` に番号が入る。`null` のSNSはまだ予約していない。番号があるものを、もう一度予約しない
