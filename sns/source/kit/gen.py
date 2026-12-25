@@ -57,7 +57,7 @@ def build(it):
         ask=q[3];art=ak[:3];cap=f"{clean(q[0])}、これ脈あり？🤔\n何問わかった？コメントで教えてね";tag='#恋愛 #脈あり #脈ありサイン #恋愛あるある #好きな人';ttl=f"これ脈あり？ {clean(q[0])}"
     elif kind=='test':
         d=b.say(.05,f'直感テスト！{q[0]}が、わかる。');b.add(max(2,d+.3),type='hook',pre='直感テスト',h=q[0],big='がわかる',art=mk[:3])
-        d=b.say(.05,q[1]);b.say(d+.35,'直感で、選んでね。');b.add(max(4.6,d+2.7),type='pick',q=re.sub('([？。、])(?=.)',r'\1<br>',q[1]) if len(q[1])>11 else q[1],o=[o[:2] for o in q[2]])
+        d=b.say(.05,q[1]);b.say(d+.35,'直感で、選んでね。');b.add(max(4.6,d+2.7),type='pick',q=re.sub('([？。、]」?)(?=[^」])',r'\1<br>',q[1]) if len(q[1])>11 else q[1],o=[o[:2] for o in q[2]])
         for j,o in enumerate(q[2]):
             d=b.say(.1,f"{'エー ビー シー ディー'.split()[j]}を選んだ人は、{o[2]}。{o[3]}。");b.add(d+.45,type='res',j=j,e=o[0],ti=o[2],x=o[3],a=('fcpe','lcro','fcre','lare')[j] if '動物に' in q[1] else ak[j])
         ask='どれを<br>選んだ？';art=ak[:4];N='お楽しみ用です。結果には個人差があります';cap=f"直感で選んでね👀 {clean(q[0])}がわかる心理テスト\nどれを選んだ？コメントで教えてね";tag='#心理テスト #恋愛心理テスト #恋愛 #診断 #直感テスト';ttl=f"心理テスト {clean(q[0])}"
