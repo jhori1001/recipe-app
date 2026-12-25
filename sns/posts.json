@@ -365,6 +365,12 @@
       "schedule": {
         "instagram": "2027-01-02T12:00:00+09:00",
         "tiktok2": "2026-12-27T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33ef1d8c8e1d2d306552",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34001190b2fe8485aaaf"
       }
     },
     {
@@ -389,6 +395,12 @@
       "schedule": {
         "instagram": "2027-01-02T19:00:00+09:00",
         "tiktok2": "2026-12-27T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f037cd74197965d9be",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34021190b2fe8485aab5"
       }
     },
     {
@@ -413,6 +425,12 @@
       "schedule": {
         "instagram": "2027-01-03T12:00:00+09:00",
         "tiktok2": "2026-12-28T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f2ba3fcb910bbba210",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34056a8dfd2bf7b4f2f0"
       }
     },
     {
@@ -457,6 +475,12 @@
       "schedule": {
         "instagram": "2027-01-04T12:00:00+09:00",
         "tiktok2": "2026-12-28T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f337cd74197965d9c1",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34071190b2fe8485ab10"
       }
     },
     {
@@ -481,6 +505,12 @@
       "schedule": {
         "instagram": "2027-01-04T19:00:00+09:00",
         "tiktok2": "2026-12-29T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f437cd74197965d9c2",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34092b0a871074c02d2a"
       }
     },
     {
@@ -505,6 +535,12 @@
       "schedule": {
         "instagram": "2027-01-05T12:00:00+09:00",
         "tiktok2": "2026-12-29T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f6ba3fcb910bbba218",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e340c2b0a871074c02d2e"
       }
     },
     {
@@ -553,6 +589,12 @@
       "schedule": {
         "instagram": "2027-01-06T12:00:00+09:00",
         "tiktok2": "2026-12-30T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f76744d51de744ca64",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e340e6a8dfd2bf7b4f50a"
       }
     },
     {
@@ -601,6 +643,12 @@
       "schedule": {
         "instagram": "2027-01-07T12:00:00+09:00",
         "tiktok2": "2026-12-30T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33f97a06cb8c397fb131",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34101190b2fe8485ac7f"
       }
     },
     {
@@ -649,6 +697,12 @@
       "schedule": {
         "instagram": "2027-01-08T12:00:00+09:00",
         "tiktok2": "2026-12-31T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33fbc7a957245202064b",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34151444d0e1aa3a232d"
       }
     },
     {
@@ -697,6 +751,12 @@
       "schedule": {
         "instagram": "2027-01-09T12:00:00+09:00",
         "tiktok2": "2026-12-31T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b2e33fa514d5c2662e2f22d",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b2e34133b7750b7ea7cd28e"
       }
     },
     {

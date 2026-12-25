@@ -4,7 +4,7 @@ python3 sns/source/buffer.py mark <番号> asset=… instagram=… tiktok=… ti
 python3 sns/source/buffer.py sent <Bufferの番号> …    … 投稿されたものに印をつける"""
 import json, sys, datetime as D
 P = 'sns/posts.json'
-CH = {'instagram': '6b2e189e01be4a856ceee96f', 'tiktok': '6b2e197f01be4a856ceef287', 'tiktok2': None}  # 2つめは、つないだら番号を入れる
+CH = {'instagram': '6b2e189e01be4a856ceee96f', 'tiktok': '6b2e197f01be4a856ceef287', 'tiktok2': '6b2e33a701be4a856cf0478a'}  # koi_type_lab・koy_type_lab・mbti5108
 d = json.load(open(P)); R = [q for q in d['posts'] if q['status'] in ('ready', 'posted') and q.get('schedule')]
 at = lambda q, c: D.datetime.fromisoformat(q['schedule'][c])
 now = D.datetime.now(D.timezone.utc)
