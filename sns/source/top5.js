@@ -1,0 +1,35 @@
+// V={bg,bg2,ink,ttl,sub,ask,scene,k:[[キー,ひとこと]x5]}
+const S=Math.sin,rnd=i=>{const x=S(i*127.1+3)*43758.5;return x-Math.floor(x)},rep=(n,f)=>[...Array(n)].map((_,i)=>f(i)).join('');
+const N={lape:['キャプテンライオン',572],lapo:['パーフェクトカメレオン',524],lare:['カリスマバランサー',640],laro:['憧れの先輩',531],lcpe:['ツンデレヤンキー',545],lcpo:['主役体質',777],lcre:['隠れベイビー',536],lcro:['ボス猫',597],fape:['最後の恋人',461],fapo:['デビル天使',632],fare:['敏腕マネージャー',471],faro:['不思議生命体',685],fcpe:['忠犬ハチ公',551],fcpo:['恋愛モンスター',763],fcre:['ちゃっかりうさぎ',408],fcro:['ロマンスマジシャン',579]};
+const T0=2.4,L=3.7,R=1.05,TE=T0+5*L,SCN={
+ // バレバレ：ハートが漏れ出す
+ leak:{html:rep(18,i=>`<div class=q style="width:${50+i%4*24}px"><svg viewBox="0 0 24 22"><path fill="${['#ff2f6d','#fff','#ff8fb3'][i%3]}" d="M12 21C4 15 1 11 1 6.800 1 3.400 3.600 1 6.700 1 9 1 11 2.300 12 4.300 13 2.300 15 1 17.300 1 20.400 1 23 3.400 23 6.800 23 11 20 15 12 21z"/></svg></div>`),
+  fr(t,on,r){$$('.q').forEach((e,i)=>{const f=(t*.6+rnd(i))%1,a=i*2.4;e.style.opacity=on&&i<4+r*3?1:0;e.style.transform=`translate(${515+Math.cos(a)*(150+f*480)}px,${1010+S(a)*(100+f*430)}px) scale(${S(f*Math.PI)*1.2}) rotate(${S(t*4+i)*18}deg)`})}},
+ // 沼：足もとが沼。「あなた」が沈んでいく
+ swamp:{html:`<div id=you style="position:absolute;left:800px;width:180px;height:180px;border-radius:50%;background:#fff;color:#7a1fa2;text-align:center;line-height:180px;font-size:50px;font-family:Pop;font-weight:400">あなた</div><svg viewBox="0 0 1080 1920" class=abs style="left:0;top:0"><path id=w1 fill="#b94fd8"/><path id=w2 fill="#8f2fb8"/></svg>`+rep(7,i=>`<div class=q style="width:${30+i%3*26}px;height:${30+i%3*26}px;border-radius:50%;border:6px solid #e6a8f5"></div>`),
+  fr(t,on,r,all){const w=(y,a,s)=>{let d=`M0 1920V${y}`;for(let x=0;x<=1080;x+=60)d+=`L${x} ${y+S(x/140+t*s)*a}`;return d+'V1920z'};$('#w1').setAttribute('d',w(1400,16,2));$('#w2').setAttribute('d',w(1500,14,-1.7));const p=cl((t-T0)/(5*L));$('#you').style.transform=`translate(${S(t*2)*14}px,${1190+p*250+S(t*3)*10}px) rotate(${S(t*2.4)*8}deg)`;$$('.q').forEach((e,i)=>{const f=(t*.5+rnd(i))%1;e.style.transform=`translate(${40+rnd(i+5)*960}px,${1640-f*220}px) scale(${S(f*Math.PI)})`})}},
+ // さみしがり：雨
+ rain:{html:rep(46,i=>`<div class=q style="width:5px;height:${50+i%3*26}px;border-radius:5px;background:#cfe4ff88"></div>`)+rep(6,i=>`<div class=rp style="position:absolute;width:200px;height:44px;border-radius:50%;border:5px solid #cfe4ff"></div>`),
+  fr(t){$$('.q').forEach((e,i)=>{const f=(t*1.5+rnd(i))%1;e.style.transform=`translate(${rnd(i+40)*1100-10-f*40}px,${-120+f*(1560+rnd(i+80)*200)}px) rotate(3deg)`});$$('.rp').forEach((e,i)=>{const f=(t*.9+i/6)%1;e.style.opacity=1-f;e.style.transform=`translate(${rnd(i+3)*900}px,${1470+rnd(i+13)*230}px) scale(${.2+f})`})}}};
+document.head.insertAdjacentHTML('beforeend',`<style>body{background:${V.bg};color:#fff;font-weight:900}
+#sn,.sc{position:absolute;inset:0;overflow:hidden}.q{position:absolute;left:0;top:0}
+.t{position:absolute;width:1080px;text-align:center;font-family:Pop;font-weight:400;-webkit-text-stroke:14px ${V.ink};paint-order:stroke fill}
+.an{position:absolute;left:540px;top:1470px;width:0;height:0}.an img{position:absolute;bottom:0;transform-origin:50% 100%}
+.no{font-size:150px;color:#fff04d;top:165px;line-height:1.1}</style>`);
+document.body.innerHTML=`<div id=b2 style="position:absolute;inset:0;background:${V.bg2}"></div><div id=an class=an style="z-index:1"><img id=im></div><div id=sn style="z-index:2">${SCN[V.scene].html}</div>
+<div style="position:absolute;inset:0;z-index:3">
+<div class=sc data-t="0,${T0}" data-sfx=hit><div class=t style="top:215px;font-size:${V.fs||138}px;line-height:1.2"><div data-in="-.2,fade,.03">${V.ttl}</div><div data-in=".3,stamp,.3" data-sfx=hit style="color:#fff04d;font-size:190px">TOP5</div></div><div class=t style="top:${V.st||760}px;font-size:62px"><div data-in="-.2,fade,.03">${V.sub}</div></div></div>
+${V.k.map(([k,x],i)=>`<div class=sc data-t="${T0+i*L},${T0+i*L+L}"><div class="t no"><div data-in="0,pop,.25">${5-i}位</div></div><div class=t style="top:360px;font-size:110px"><div data-in=".12,pop,.25" data-out="${R-.3}">だれ？</div></div><div class=t style="top:332px;font-size:${N[k][0].length>10?86:N[k][0].length>8?98:116}px;white-space:nowrap"><div data-in="${R},stamp,.22">${N[k][0]}</div></div><div class="abs c" style="top:548px;width:1080px;font-size:62px"><div data-in="${R+.45},pop,.25" data-sfx=pop><span style="background:#fff;color:#2a1622;border-radius:30px;padding:12px 34px;white-space:nowrap">${x}</span></div></div></div>`).join('')}
+<div class=sc data-t="${TE},24.3" data-sfx=whoosh style="background:${V.bg}"><div class=t style="top:230px;font-size:124px;line-height:1.25"><div data-in=".05,pop,.3" data-sfx=hit>${V.ask}</div></div><div class="abs c" style="top:600px;width:1080px"><div data-in=".5,pop,.3" data-sfx=pop style="font-size:60px"><span style="background:#fff;color:#2a1622;border-radius:60px;padding:14px 44px">コメントで教えて</span></div></div><div id=ek></div><div class="abs c" style="top:1235px;width:1080px"><div data-in=".9,up,.3" data-sfx=ding style="font-size:44px;line-height:1.4">タイプ別の恋愛を無料で読める<div style="font-size:78px">恋のタイプ分析室</div>koi-type-lab.com</div></div><div class="abs c nt" style="top:1490px;width:1080px">※順位は独自の考察で、個人差があります<br>音声 VOICEVOX:春日部つむぎ</div></div></div>`;
+$('#ek').innerHTML=V.k.map(([k],i)=>`<div class=an style="left:${[130,335,540,745,950][i]}px;top:1190px"><img src="an/${k}.webp" style="width:${N[k][1]*Math.min(.42,205/N[k][1])}px;left:${-N[k][1]*Math.min(.42,205/N[k][1])/2}px"></div>`).join('');
+V.k.forEach((_,i)=>{const a=T0+i*L;CUES.push([a,'whoosh'],[a+.35,'tick'],[a+.6,'tick'],[a+.85,'tick'],[a+R,i==4?'right':'hit'])});init();
+V.k.forEach(([k])=>{const m=new Image();m.src=`an/${k}.webp`});
+let cur='';window.frame=t=>{const m=$('#im'),i=Math.floor((t-T0)/L),end=t>=TE;$('#an').style.display=end?'none':'';$('#sn').style.display=end?'none':'';
+ $$('#ek img').forEach((e,n)=>{const u=t-TE,p=back(cl((u-.15-n*.07)/.35));e.style.transform=`translateY(${(1-p)*500-Math.abs(S(t*6+n))*20}px) rotate(${S(t*4+n)*3}deg)`});if(end)return;
+ const n=i<0?Math.floor(t*6)%5:i,k=V.k[n][0],w=N[k][1]*.9;if(cur!=k){cur=k;m.src=`an/${k}.webp`;m.style.width=w+'px';m.style.left=-w/2+'px'}
+ const u=i<0?0:t-T0-i*L,v=u-R,on=i>=0&&v>=0;$('#b2').style.opacity=on?1:0;
+ m.style.filter=on?`drop-shadow(0 0 5px #fff) drop-shadow(0 12px 12px #0005) brightness(${1+cl(1-v/.25)*1.5})`:`brightness(0) drop-shadow(0 0 6px #fff)`;
+ if(i<0)m.style.transform=`scale(.72) rotate(${S(t*20)*3}deg)`;
+ else if(!on)m.style.transform=`translateX(${(1-eo(cl(u/.3)))*(i%2?-900:900)}px) scale(.9) rotate(${S(u*16)*2.5}deg)`;
+ else{const b=Math.abs(S(v*(5+i*.7))),g=1+.35*Math.exp(-v*7);const M=[`translateY(${-b*34}px) rotate(${S(v*5)*4}deg)`,`translateX(${S(v*60)*6*cl(1-v)}px) rotate(${S(v*3)*5}deg)`,`translateY(${-b*20}px) scale(${1+.03*S(v*8)})`,`translateX(${S(v*4)*50}px) rotate(${S(v*4)*7}deg)`,`translateY(${-b*50}px) rotate(${S(v*7)*6}deg)`][i];m.style.transform=M+` scale(${g*[.88,.9,.92,.94,.98][i]})`}
+ SCN[V.scene].fr(t,on,i)};
