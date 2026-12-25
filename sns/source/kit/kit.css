@@ -1,0 +1,14 @@
+html{lang:ja}body{font-weight:900;color:#fff}
+.sc{overflow:hidden}.P{font-family:Pop;font-weight:400}
+.w{word-break:auto-phrase;text-wrap:balance}
+.o{-webkit-text-stroke:14px var(--ink);paint-order:stroke fill}
+.ctr{position:absolute;left:60px;width:960px;text-align:center}
+.pill{display:inline-block;border-radius:60px;padding:12px 40px;background:#fff;color:#2a1622}
+.an{position:absolute;width:0;height:0}.an img{position:absolute;bottom:0;transform-origin:50% 100%}
+.an img.a{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 12px 12px #0004)}
+.pt{position:absolute;left:0;top:0}
+.bub{position:absolute;background:#fff;color:#2a1622;border-radius:46px;padding:26px 40px;font-size:62px;line-height:1.35;white-space:normal;text-align:left}
+.bub:before{content:"";position:absolute;left:-22px;top:34px;border:18px solid transparent;border-right:28px solid #fff}
+.me{background:#7fe36b}.me:before{left:auto;right:-22px;border-right-color:transparent;border-left:28px solid #7fe36b;border-right:0}
+.card{position:absolute;width:440px;height:400px;background:#fff;border-radius:44px;color:#2a1622;text-align:center;box-shadow:0 14px 0 #0003}
+.em{font-family:"Noto Color Emoji";font-weight:400}
