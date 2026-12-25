@@ -1,6 +1,6 @@
 # SNS動画
 
-Instagram（リール）とTikTokに出す動画の置き場です。サイトの公開ページには出ません。
+Instagram（リール）・TikTok・YouTube（ショート）に出す動画の置き場です。サイトの公開ページには出ません。
 
 - `posts.json` … 投稿の一覧。投稿文・動画のURL・順番・投稿済みかどうか
 - `ideas.md` … 動画の一覧と、これから作る案（人が読む用）
@@ -11,15 +11,19 @@ Instagram（リール）とTikTokに出す動画の置き場です。サイト�
 
 ## 投稿を任せるAI（Museなど）への手順
 
-1. `posts.json` を読み、`status` が `ready` で、投稿先の `posted` が `null` のものから、`order` が一番小さい1本を選ぶ
-   - `post_from`・`post_until` があるものは、その期間（日本時間）だけ投稿できる。期間中なら `order` に関係なく先に選ぶ。期間外なら飛ばす
-2. `video_url` の動画を、`caption` の文をそのまま使って投稿する
-3. 投稿できたら、`posted.instagram` か `posted.tiktok` に投稿日時（日本時間）を書いて保存する。両方に出たら `status` を `posted` にする
+投稿は2026年12月27日から、毎日12時と19時（日本時間）の2本です。同じ動画をInstagram・TikTok・YouTubeの3つに出します。
+
+1. `posts.json` を読み、`status` が `ready` で、`schedule_at` の時刻になったもののうち、投稿先の `posted` が `null` のものを1本選ぶ
+   - 予約投稿ができるなら、`schedule_at` の日時で予約する
+   - 遅れたときに、たまった分をまとめて出さない。いちばん新しい時刻の1本だけ出し、残りは持ち主に伝える
+   - `post_until` を過ぎたものは出さない
+2. `video_url` の動画を、`caption` の文をそのまま使って投稿する。YouTubeは `youtube` の `title` と `description` を使い、「子ども向けではない」を選ぶ
+3. 投稿できたら、`posted.instagram`・`posted.tiktok`・`posted.youtube` のうち出したものに投稿日時（日本時間）を書いて保存する。3つとも出たら `status` を `posted` にする
 4. 失敗したら何も書きかえず、理由を持ち主に伝えて止まる。同じ動画を続けて投稿し直さない
 
 守ること
 
-- 1つのSNSにつき1日1本まで。目安は20〜22時
+- 1つのSNSにつき1日2本まで（12時と19時）
 - `status` が `idea` のものは投稿しない（動画がまだない）
 - `caption` の「VOICEVOX:春日部つむぎ」と「個人差があります」を消さない
 - 有料の広告や、有料サービスの申し込みはしない
