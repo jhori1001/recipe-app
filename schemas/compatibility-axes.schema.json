@@ -41,7 +41,8 @@
           "required": [
             "same",
             "sameCaution",
-            "different"
+            "different",
+            "deep"
           ],
           "properties": {
             "same": {
@@ -67,6 +68,30 @@
                 },
                 "hint": {
                   "type": "string"
+                }
+              }
+            },
+            "deep": {
+              "type": "object",
+              "required": [
+                "same",
+                "different"
+              ],
+              "additionalProperties": false,
+              "properties": {
+                "same": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 10
+                  }
+                },
+                "different": {
+                  "type": "object",
+                  "additionalProperties": {
+                    "type": "string",
+                    "minLength": 10
+                  }
                 }
               }
             }

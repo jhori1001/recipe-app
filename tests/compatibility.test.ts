@@ -120,3 +120,15 @@ describe("詳細相性チェック", () => {
     expect(decodeAnswers(null)).toEqual([null, null, null, null, null]);
   });
 });
+
+describe("相性結果の深掘り文", () => {
+  it("一致・不一致のどの組み合わせでも8軸すべてに文がある", () => {
+    for (const a of TYPE_MASTER) {
+      for (const b of [TYPE_MASTER[0], TYPE_MASTER[255], a]) {
+        const items = explainQuick(computeQuick(a, b)).deep.flatMap((g) => g.items);
+        expect(items).toHaveLength(8);
+        for (const i of items) expect(i.text?.length ?? 0).toBeGreaterThan(40);
+      }
+    }
+  });
+});

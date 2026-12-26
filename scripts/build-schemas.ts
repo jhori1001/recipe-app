@@ -109,11 +109,13 @@ const axesSchema = {
       patternProperties: {
         "^(mbti|love)_[a-z]+$": {
           type: "object",
-          required: ["same", "sameCaution", "different"],
+          required: ["same", "sameCaution", "different", "deep"],
           properties: {
             same: textMap,
             sameCaution: { type: "string", minLength: 10 },
             different: { type: "object", required: ["understanding", "hint"], properties: { understanding: { type: "string" }, hint: { type: "string" } } },
+            // 深掘り文。different は「あなた」側の極ごとに書き分ける
+            deep: { type: "object", required: ["same", "different"], additionalProperties: false, properties: { same: textMap, different: textMap } },
           },
         },
       },

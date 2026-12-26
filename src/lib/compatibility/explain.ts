@@ -12,11 +12,20 @@ interface AxisText {
   same: Record<string, string>;
   sameCaution: string;
   different: { understanding: string; hint: string };
+  /** 深掘り文。different は「あなた」側の極ごとに書き分ける */
+  deep: { same: Record<string, string>; different: Record<string, string> };
 }
 
 const AXES = axesData.axes as Record<string, AxisText>;
 
+/** 深掘り文を表示するまとまりと、担当する分類軸 */
+const DEEP_GROUPS = [
+  { title: "学校や仕事が忙しいときの2人", emoji: "📚", axes: ["mbti_energy", "mbti_judgement", "mbti_lifestyle", "love_cuddle"] },
+  { title: "長く続けるために", emoji: "🌱", axes: ["mbti_perception", "love_lead", "love_passion", "love_outlook"] },
+];
+
 export interface Explanation {
+  deep: { title: string; emoji: string; items: { axisName: string; match: boolean; text: string }[] }[];
   commons: { axisName: string; text: string }[];
   differences: { axisName: string; selfLabel: string; partnerLabel: string; text: string }[];
   scenes: { id: string; title: string; text: string; hint: string }[];
@@ -65,7 +74,19 @@ export function explainQuick(q: QuickResult): Explanation {
     .map((a) => AXES[a.axis.key]?.sameCaution)
     .filter(Boolean) as string[];
 
-  return { commons, differences, scenes, hints: [...hints.slice(0, 4), ...sameCautions].slice(0, 5) };
+  const deep = DEEP_GROUPS.map((g) => ({
+    title: g.title,
+    emoji: g.emoji,
+    items: q.axes
+      .filter((a) => g.axes.includes(a.axis.key))
+      .map((a) => ({
+        axisName: a.axis.name,
+        match: a.match,
+        text: AXES[a.axis.key].deep[a.match ? "same" : "different"][a.selfPole],
+      })),
+  }));
+
+  return { deep, commons, differences, scenes, hints: [...hints.slice(0, 4), ...sameCautions].slice(0, 5) };
 }
 
 export function detailedComment(item: DetailedItemResult): string {

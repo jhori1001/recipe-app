@@ -199,6 +199,21 @@ export function CompatResult({ summaries }: { summaries: TypeSummary[] }) {
         </Section>
       )}
 
+      {explanation.deep.map((g) => (
+        <Section key={g.title} title={g.title} emoji={g.emoji}>
+          <ul className="space-y-3">
+            {g.items.map((d) => (
+              <li key={d.axisName} className="text-[0.875rem] leading-relaxed">
+                <span className={`chip mb-1 ${d.match ? "bg-pink-50 text-pink-700" : "bg-lavender-50 text-lavender-600"}`}>
+                  {d.axisName}：{d.match ? "同じ" : "ちがう"}
+                </span>
+                <p>{d.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Section>
+      ))}
+
       <Section title="すれ違いが起きやすいかもしれない場面" emoji="💭">
         <ul className="space-y-3">
           {explanation.scenes.map((s) => (

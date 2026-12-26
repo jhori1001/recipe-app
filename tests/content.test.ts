@@ -50,7 +50,7 @@ describe("記事 Markdown の解析", () => {
     const raw = fs.readFileSync(path.join(ROOT, "content/articles/self/enfp-lcro.md"), "utf8");
     const { article, issues } = parseArticle(raw, { expectedId: "ENFP-LCRO", expectedMode: "self" });
     expect(issues.filter((i) => i.level === "error")).toEqual([]);
-    expect(article?.sections).toHaveLength(9);
+    expect(article?.sections).toHaveLength(12);
     expect(article?.sections[0].title).toBe("基本性格");
   });
 
@@ -119,7 +119,7 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
     expect(v.displayable).toBe(true);
     expect(v.indexable).toBe(true);
     expect(v.image).toBe("/images/types/isfj-fare.png");
-    expect(loader.loadArticle("isfj-fare", "self")?.sections.length).toBe(9);
+    expect(loader.loadArticle("isfj-fare", "self")?.sections.length).toBe(12);
     expect(loader.loadArticle("isfj-fare", "partner")).toBeNull();
   });
 
@@ -153,5 +153,26 @@ describe("ローダー（ファイル追加で反映・準備中・note表示条
 
   it("全256件のビューが作れる", () => {
     expect(loader.getAllTypeViews()).toHaveLength(256);
+  });
+});
+
+describe("深掘りの見出し（学生・社会人など）", () => {
+  it("512記事すべてにあり、同じ文を使い回していない", () => {
+    const seen = new Map<string, string>();
+    const titles = { self: ["学生の場合", "社会人の場合", "付き合ってからの変化"], partner: ["学生の場合", "社会人の場合", "元気がないときの様子"] };
+    for (const mode of ["self", "partner"] as const) {
+      const dir = path.join(ROOT, "content/articles", mode);
+      for (const f of fs.readdirSync(dir).filter((x) => x.endsWith(".md"))) {
+        const { article } = parseArticle(fs.readFileSync(path.join(dir, f), "utf8"), { expectedMode: mode });
+        for (const t of titles[mode]) {
+          const body = article?.sections.find((s) => s.title === t)?.markdown;
+          expect(body, `${mode}/${f} ${t}`).toBeTruthy();
+          for (const line of body!.split(/(?<=。)/).map((x) => x.trim()).filter(Boolean)) {
+            expect(seen.get(line), `${mode}/${f} と重複: ${line}`).toBeUndefined();
+            seen.set(line, `${mode}/${f}`);
+          }
+        }
+      }
+    }
   });
 });
