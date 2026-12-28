@@ -64,11 +64,11 @@
       "outline": "",
       "memo": null,
       "posted": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-28T12:00:00+09:00",
+        "tiktok": "2026-12-28T12:00:00+09:00",
         "tiktok2": null
       },
-      "status": "ready",
+      "status": "posted",
       "order": 3,
       "title": "心理テスト あなたの恋の弱点",
       "hook": "あなたの恋の弱点",
@@ -91,7 +91,7 @@
     },
     {
       "id": 34,
-      "status": "ready",
+      "status": "posted",
       "order": 4,
       "title": "好きがバレバレTOP5",
       "hook": "本人だけ、隠せてると思ってる",
@@ -104,8 +104,8 @@
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/34-obvious-crush-top5.mp4",
       "caption": "好きがバレバレTOP5💗\nシルエットで、だれかわかった？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※順位は独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛あるある #ラブタイプ #好きな人 #恋愛診断",
       "posted": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-28T19:00:00+09:00",
+        "tiktok": "2026-12-28T19:00:00+09:00",
         "tiktok2": null
       },
       "buffer": {
@@ -380,7 +380,7 @@
       },
       "buffer": {
         "asset": "6b2e33ef1d8c8e1d2d306552",
-        "instagram": null,
+        "instagram": "6b323cfc292e10551fd1ef8b",
         "tiktok": null,
         "tiktok2": "6b2e34001190b2fe8485aaaf"
       }
@@ -410,7 +410,7 @@
       },
       "buffer": {
         "asset": "6b2e33f037cd74197965d9be",
-        "instagram": null,
+        "instagram": "6b323cfdc62895d0de666b08",
         "tiktok": null,
         "tiktok2": "6b2e34021190b2fe8485aab5"
       }
@@ -422,7 +422,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2026-12-28T12:00:00+09:00"
       },
       "status": "ready",
       "order": 15,
@@ -463,6 +463,12 @@
       "schedule": {
         "instagram": "2027-01-03T19:00:00+09:00",
         "tiktok": "2027-01-02T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b323cf5dfde51dd694a23bf",
+        "instagram": null,
+        "tiktok": "6b323d01db0813d082c5da31",
+        "tiktok2": null
       }
     },
     {
@@ -482,7 +488,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2026-12-28T19:00:00+09:00"
       },
       "schedule": {
         "instagram": "2027-01-04T12:00:00+09:00",
@@ -577,6 +583,12 @@
       "schedule": {
         "instagram": "2027-01-05T19:00:00+09:00",
         "tiktok": "2027-01-02T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b323cf7923432d2f63baf8d",
+        "instagram": null,
+        "tiktok": "6b323d04566862e1b5c22ee3",
+        "tiktok2": null
       }
     },
     {
@@ -853,6 +865,12 @@
       "schedule": {
         "instagram": "2027-01-10T19:00:00+09:00",
         "tiktok2": "2027-01-02T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b323cf8455aafac3417ca17",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b323d06c62895d0de6671f8"
       }
     },
     {
@@ -901,6 +919,12 @@
       "schedule": {
         "instagram": "2027-01-11T19:00:00+09:00",
         "tiktok2": "2027-01-02T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b323cfadfde51dd694a23c5",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b323d08292e10551fd1f5f9"
       }
     },
     {
