@@ -124,11 +124,11 @@
       "outline": "",
       "memo": null,
       "posted": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-29T12:00:00+09:00",
+        "tiktok": "2026-12-29T12:00:00+09:00",
         "tiktok2": null
       },
-      "status": "ready",
+      "status": "posted",
       "order": 5,
       "title": "画面を止めて あなたの恋のタイプ",
       "hook": "あなたの恋のタイプ",
@@ -151,7 +151,7 @@
     },
     {
       "id": 10,
-      "status": "ready",
+      "status": "posted",
       "order": 6,
       "title": "既読スルーされたら？ 2/4（INFJ・INFP・ENFJ・ENFP）",
       "file": "sns/videos/10-read-ignored-2.mp4",
@@ -160,8 +160,8 @@
       "voice": "春日部つむぎ",
       "caption": "好きな人に既読スルーされたら、どうする？\nINFJ・INFP・ENFJ・ENFP編\nあなたのタイプをコメントで教えて👇\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※性格分類をもとにした独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #あるある #MBTI #mbtiあるある #恋愛あるある",
       "posted": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-29T19:00:00+09:00",
+        "tiktok": "2026-12-29T19:00:00+09:00",
         "tiktok2": null
       },
       "buffer": {
@@ -440,7 +440,7 @@
       },
       "buffer": {
         "asset": "6b2e33f2ba3fcb910bbba210",
-        "instagram": null,
+        "instagram": "6b338e7bb7d19f5a76e6cf09",
         "tiktok": null,
         "tiktok2": "6b2e34056a8dfd2bf7b4f2f0"
       }
@@ -466,7 +466,7 @@
       },
       "buffer": {
         "asset": "6b323cf5dfde51dd694a23bf",
-        "instagram": null,
+        "instagram": "6b338e7dac03a6e03cea7a96",
         "tiktok": "6b323d01db0813d082c5da31",
         "tiktok2": null
       }
@@ -518,7 +518,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2026-12-29T12:00:00+09:00"
       },
       "schedule": {
         "instagram": "2027-01-04T19:00:00+09:00",
@@ -538,7 +538,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2026-12-29T19:00:00+09:00"
       },
       "status": "ready",
       "order": 19,
@@ -643,6 +643,12 @@
       "schedule": {
         "instagram": "2027-01-06T19:00:00+09:00",
         "tiktok": "2027-01-03T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b338e75112672c74f275147",
+        "instagram": null,
+        "tiktok": "6b338e819a64ce964d906f1a",
+        "tiktok2": null
       }
     },
     {
@@ -895,6 +901,12 @@
       "schedule": {
         "instagram": "2027-01-11T12:00:00+09:00",
         "tiktok": "2027-01-03T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b338e761503a7f086c6328d",
+        "instagram": null,
+        "tiktok": "6b338e83763edd3dfbab5223",
+        "tiktok2": null
       }
     },
     {
@@ -949,6 +961,12 @@
       "schedule": {
         "instagram": "2027-01-12T12:00:00+09:00",
         "tiktok2": "2027-01-03T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b338e781503a7f086c63290",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b338e86b7d19f5a76e6d2c8"
       }
     },
     {
@@ -973,6 +991,12 @@
       "schedule": {
         "instagram": "2027-01-12T19:00:00+09:00",
         "tiktok2": "2027-01-03T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b338e79e05e7fe9f70e7e8a",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b338e88b7d19f5a76e6d375"
       }
     },
     {
