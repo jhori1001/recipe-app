@@ -177,7 +177,7 @@
     },
     {
       "id": 31,
-      "status": "ready",
+      "status": "posted",
       "order": 7,
       "title": "好きな人にだけ返信が早い TOP5（ラブタイプ）",
       "hook": "好きな人にだけ返信が早い",
@@ -190,8 +190,8 @@
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/031-love-top5.mp4",
       "caption": "好きな人にだけ返信が早いタイプ TOP5👑\n返信が早いのはだれ？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※順位は独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛あるある #ラブタイプ #恋愛診断 #好きな人",
       "posted": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-30T12:00:00+09:00",
+        "tiktok": "2026-12-30T12:00:00+09:00",
         "tiktok2": null
       },
       "buffer": {
@@ -207,7 +207,7 @@
     },
     {
       "id": 40,
-      "status": "ready",
+      "status": "posted",
       "order": 8,
       "title": "送信取り消し",
       "hook": "「メッセージの送信を取り消しました」",
@@ -220,8 +220,8 @@
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/40-unsent-line.mp4",
       "caption": "「メッセージの送信を取り消しました」\n消したLINE、ある？\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※この物語はフィクションです。感じ方には個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #片思い #LINE #ショートドラマ #恋愛あるある",
       "posted": {
-        "instagram": null,
-        "tiktok": null,
+        "instagram": "2026-12-30T19:00:00+09:00",
+        "tiktok": "2026-12-30T19:00:00+09:00",
         "tiktok2": null
       },
       "buffer": {
@@ -496,7 +496,7 @@
       },
       "buffer": {
         "asset": "6b2e33f337cd74197965d9c1",
-        "instagram": null,
+        "instagram": "6b34e003131484acae74b27f",
         "tiktok": null,
         "tiktok2": "6b2e34071190b2fe8485ab10"
       }
@@ -526,7 +526,7 @@
       },
       "buffer": {
         "asset": "6b2e33f437cd74197965d9c2",
-        "instagram": null,
+        "instagram": "6b34e004ea7c68aecb141ed9",
         "tiktok": null,
         "tiktok2": "6b2e34092b0a871074c02d2a"
       }
@@ -598,7 +598,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2026-12-30T12:00:00+09:00"
       },
       "status": "ready",
       "order": 21,
@@ -668,7 +668,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2026-12-30T19:00:00+09:00"
       },
       "schedule": {
         "instagram": "2027-01-07T12:00:00+09:00",
@@ -703,6 +703,12 @@
       "schedule": {
         "instagram": "2027-01-07T19:00:00+09:00",
         "tiktok": "2027-01-04T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b34dffc9f76bf9ccc52ec11",
+        "instagram": null,
+        "tiktok": "6b34e008929979eff7bb063f",
+        "tiktok2": null
       }
     },
     {
@@ -1021,6 +1027,12 @@
       "schedule": {
         "instagram": "2027-01-13T12:00:00+09:00",
         "tiktok2": "2027-01-04T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b34dffe2a84d7a2711ecdfb",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b34e00bee76f8b08e6dc132"
       }
     },
     {
@@ -1045,6 +1057,12 @@
       "schedule": {
         "instagram": "2027-01-13T19:00:00+09:00",
         "tiktok": "2027-01-04T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b34dfff87c7f094fe881d9f",
+        "instagram": null,
+        "tiktok": "6b34e00df825697b22b7c989",
+        "tiktok2": null
       }
     },
     {
@@ -1117,6 +1135,12 @@
       "schedule": {
         "instagram": "2027-01-15T12:00:00+09:00",
         "tiktok2": "2027-01-04T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b34e00118d990040cb3c99d",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b34e00f816c717eb7985afa"
       }
     },
     {
