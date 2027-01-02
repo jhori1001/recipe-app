@@ -34,13 +34,13 @@ cta:
 noteUrl: null
 createdAt: '2026-12-17T09:00:00+09:00'
 publishAt: '2027-01-02T12:00:00+09:00'
-publishedAt: null
-updatedAt: '2026-12-17T09:00:00+09:00'
-status: scheduled
+publishedAt: '2027-01-02T12:00:00+09:00'
+updatedAt: '2027-01-02T12:00:00+09:00'
+status: published
 quality:
   passed: true
   score: 100
-  checkedAt: '2026-12-16T23:44:55.291Z'
+  checkedAt: '2027-01-02T03:03:38.987Z'
   errors: []
   warnings: []
 ---
