@@ -357,7 +357,7 @@
     },
     {
       "id": 16,
-      "status": "ready",
+      "status": "posted",
       "order": 13,
       "title": "ドタキャンされたら？ 1/4（INTJ・INTP・ENTJ・ENTP）",
       "hook": "ドタキャンされたら？",
@@ -370,7 +370,7 @@
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/016-mbti-react.mp4",
       "caption": "好きな人にドタキャンされたとき、どうなる？👀\nINTJ・INTP・ENTJ・ENTP\nあなたはどのタイプ？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛あるある #MBTI #mbtiあるある #INTJ #INTP #ENTJ #ENTP",
       "posted": {
-        "instagram": null,
+        "instagram": "2027-01-02T12:00:00+09:00",
         "tiktok": null,
         "tiktok2": "2026-12-27T12:00:00+09:00"
       },
@@ -387,7 +387,7 @@
     },
     {
       "id": 35,
-      "status": "ready",
+      "status": "posted",
       "order": 14,
       "title": "実はさみしがりTOP5",
       "hook": "「平気」って言うけど",
@@ -400,7 +400,7 @@
       "video_url": "https://raw.githubusercontent.com/jhori1001/recipe-app/claude/gracious-goodall-6aoe9o/sns/videos/35-secretly-lonely-top5.mp4",
       "caption": "「平気」って言うけど、実はさみしがりTOP5☔️\nあなたは何位だった？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※順位は独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛あるある #ラブタイプ #好きな人 #恋愛診断",
       "posted": {
-        "instagram": null,
+        "instagram": "2027-01-02T19:00:00+09:00",
         "tiktok": null,
         "tiktok2": "2026-12-27T19:00:00+09:00"
       },
@@ -457,7 +457,7 @@
       "caption": "好きな人に既読スルーされたら、どうする？\nISTP・ISFP・ESTP・ESFP編\nあなたのタイプをコメントで教えて👇\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※性格分類をもとにした独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #あるある #MBTI #mbtiあるある #恋愛あるある",
       "posted": {
         "instagram": null,
-        "tiktok": null,
+        "tiktok": "2027-01-02T19:00:00+09:00",
         "tiktok2": null
       },
       "schedule": {
@@ -577,7 +577,7 @@
       "caption": "頼れるあの人も、好きな人の前だとこうなる🦁🦎🦉🦌\nあなたの好きな人はどのタイプ？コメントで教えてね\n\nタイプ別の恋愛は「恋のタイプ分析室」で無料で読めます\n※独自の考察で、個人差があります\nVOICEVOX:春日部つむぎ\n\n#恋愛 #恋愛あるある #ラブタイプ #好きな人 #恋愛診断",
       "posted": {
         "instagram": null,
-        "tiktok": null,
+        "tiktok": "2027-01-02T12:00:00+09:00",
         "tiktok2": null
       },
       "schedule": {
@@ -676,7 +676,7 @@
       },
       "buffer": {
         "asset": "6b2e33f97a06cb8c397fb131",
-        "instagram": null,
+        "instagram": "6b38d9ba392b2fb2d33a7f80",
         "tiktok": null,
         "tiktok2": "6b2e34101190b2fe8485ac7f"
       }
@@ -706,7 +706,7 @@
       },
       "buffer": {
         "asset": "6b34dffc9f76bf9ccc52ec11",
-        "instagram": null,
+        "instagram": "6b38d9ba57624d7ef746fc05",
         "tiktok": "6b34e008929979eff7bb063f",
         "tiktok2": null
       }
@@ -868,7 +868,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2027-01-02T12:00:00+09:00"
       },
       "status": "ready",
       "order": 30,
@@ -928,7 +928,7 @@
       "posted": {
         "instagram": null,
         "tiktok": null,
-        "tiktok2": null
+        "tiktok2": "2027-01-02T19:00:00+09:00"
       },
       "status": "ready",
       "order": 32,
@@ -1243,6 +1243,12 @@
       "schedule": {
         "instagram": "2027-01-16T19:00:00+09:00",
         "tiktok": "2027-01-07T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b38d9b46e8ec2f4b15597ba",
+        "instagram": null,
+        "tiktok": "6b38d9c257624d7ef746fddd",
+        "tiktok2": null
       }
     },
     {
@@ -1327,6 +1333,12 @@
       "schedule": {
         "instagram": "2027-01-18T12:00:00+09:00",
         "tiktok": "2027-01-07T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b38d9b6ab26feef8bb61c24",
+        "instagram": null,
+        "tiktok": "6b38d9c44ded4d9c91792c88",
+        "tiktok2": null
       }
     },
     {
@@ -1453,6 +1465,12 @@
       "schedule": {
         "instagram": "2027-01-20T19:00:00+09:00",
         "tiktok2": "2027-01-07T12:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b38d9b74d8747557a1dbe44",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b38d9c657624d7ef7470255"
       }
     },
     {
@@ -1501,6 +1519,12 @@
       "schedule": {
         "instagram": "2027-01-21T19:00:00+09:00",
         "tiktok2": "2027-01-07T19:00:00+09:00"
+      },
+      "buffer": {
+        "asset": "6b38d9b88396a525d2aef95c",
+        "instagram": null,
+        "tiktok": null,
+        "tiktok2": "6b38d9c885d68a419cbc42ab"
       }
     },
     {
